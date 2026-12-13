@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Space Central</title>
+<meta name="theme-color" content="#070b18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Space Central">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b18;--panel:#0f1630;--panel2:#141d3d;--line:#22305a;--ink:#e9eefc;--dim:#93a0c6;--accent:#5ee0ff;--go:#57e389;--hold:#ff7a6b;--tbd:#ffd166}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:radial-gradient(1200px 600px at 80% -10%,#1b2a5c 0,transparent 60%),var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:860px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(30px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+h1,h2{font-family:"Barlow Condensed",Inter,sans-serif;line-height:1.05;margin:0}
+header{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+header img{width:48px;height:48px;border-radius:12px}
+header h1{font-size:34px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;color:var(--ink);text-decoration:none}
+a.card:hover{background:var(--panel2)}
+a.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.k{color:var(--dim);font-size:14px}
+#next h2{font-size:32px;margin:6px 0 2px}
+#next .sub{color:#c9d3f0;font-size:15px}
+.cd{display:flex;gap:8px;margin-top:14px}
+.cd div{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 4px;text-align:center}
+.cd b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:40px;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.cd span{font-size:12px;color:var(--dim)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tile{min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.tile h2{font-size:30px}
+.tile .ic{position:absolute;top:14px;right:16px;font-size:40px;opacity:.9}
+.tile p{margin:4px 0 0;padding-right:44px;color:var(--dim);font-size:14px}
+.tip{color:var(--dim);font-size:13px;line-height:1.5;margin-top:18px}
+@media(max-width:520px){.tiles{grid-template-columns:1fr}.tile{min-height:120px}.cd b{font-size:34px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><img src="icons/icon-192.png" alt=""><h1>Space Central</h1></header>
+
+<a class="card" id="next" href="launches.html">
+  <div class="k">Next launch</div>
+  <h2 id="nM">Checking…</h2>
+  <div class="sub" id="nS"></div>
+  <div class="cd" id="nC"></div>
+</a>
+
+<div class="tiles">
+  <a class="card tile" href="launches.html"><span class="ic" aria-hidden="true">🚀</span><h2>Launches</h2><p>Every watchable launch worldwide, with NSF streams, countdowns and details.</p></a>
+  <a class="card tile" href="sky.html"><span class="ic" aria-hidden="true">🔭</span><h2>Sky over Tigard</h2><p>Tonight's viewing, station passes, planets, aurora and meteor showers.</p></a>
+</div>
+
+<p class="tip" id="tip">Tip: add this page to your home screen to open Space Central like an app. On iPhone, tap the Share button, then <b>Add to Home Screen</b>. On Android, tap the ⋮ menu, then <b>Add to Home screen</b>.</p>
+</div>
+<script>
+{
+const TZ='America/Los_Angeles';
+const API='https://ll.thespacedevs.com/2.3.0/launches/upcoming/?limit=15&mode=normal&ordering=net';
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+const fmt=(d,o)=>new Intl.DateTimeFormat('en-US',{timeZone:TZ,...o}).format(new Date(d));
+const cc=o=>{if(!o)return '';const c=Array.isArray(o.country)?o.country[0]:o.country;return c?.alpha_3_code||o.country_code||''};
+const isChina=l=>cc(l.launch_service_provider)==='CHN'||cc(l.pad)==='CHN'||cc(l.pad?.location)==='CHN'||/china/i.test(l.pad?.location?.name||'');
+const precise=l=>['SEC','MIN','HR'].includes(l.net_precision?.abbrev)||!l.net_precision;
+const mission=l=>l.mission?.name||l.name.split('|')[1]?.trim()||l.name;
+const rocket=l=>l.rocket?.configuration?.name||l.name.split('|')[0].trim();
+let net=null;
+function show(list){
+  const now=Date.now();
+  const n=(list||[]).filter(l=>!isChina(l)&&precise(l)&&![3,4,7].includes(l.status?.id)&&new Date(l.net)>now-3*3600e3)[0];
+  if(!n){$('nM').textContent='No launch with a set time yet';$('nS').textContent='Open the launch calendar for everything coming up.';$('nC').innerHTML='';net=null;return}
+  net=new Date(n.net).getTime();
+  $('nM').textContent=mission(n);
+  $('nS').textContent=`${rocket(n)} · ${n.launch_service_provider?.name||''} · ${fmt(n.net,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'})}`;
+  tick();
+}
+function tick(){if(!net)return;let s=Math.round((net-Date.now())/1e3);const neg=s<0;s=Math.abs(s);const p=n=>String(n).padStart(2,'0');
+  const v=[[Math.floor(s/86400),'days'],[p(Math.floor(s%86400/3600)),'hrs'],[p(Math.floor(s%3600/60)),'min'],[p(s%60),'sec']];
+  $('nC').innerHTML=(neg?[['T+','since liftoff']]:[]).concat(v).map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}
+async function go(){
+  // Reuse what the launch page already downloaded so we don't spend the 15-an-hour API limit.
+  const full=load('sc.cache'), mine=load('sc.home');
+  const fresh=[full,mine].filter(c=>c&&Date.now()-c.t<20*60e3).sort((a,b)=>b.t-a.t)[0];
+  if(fresh)return show(fresh.r);
+  try{const r=await fetch(API);if(!r.ok)throw 0;const j=await r.json();
+    try{localStorage.setItem('sc.home',JSON.stringify({t:Date.now(),r:j.results}))}catch{}
+    show(j.results)}
+  catch{const old=[full,mine].filter(Boolean).sort((a,b)=>b.t-a.t)[0];if(old)show(old.r);else{$('nM').textContent='Open the launch calendar';$('nS').textContent='Could not reach the launch database just now.'}}
+}
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('tip').hidden=true;
+setInterval(tick,1000);
+go();setInterval(go,20*60e3);
+}
+</script>
+</body>
+</html>

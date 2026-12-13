@@ -2,7 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Launches">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Space Central launches</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -141,12 +149,64 @@ footer{color:var(--dim);font-size:13px;padding:30px 0 40px}
 @media(max-width:860px){#over{grid-template-columns:1fr}#week{grid-template-columns:repeat(7,minmax(110px,1fr));overflow-x:auto}}
 @media(max-width:700px){#hero .in{grid-template-columns:1fr;padding:20px}#hero h2{font-size:34px}.cd b{font-size:34px}
  .row{grid-template-columns:64px minmax(0,1fr)}.thumb{width:64px;height:64px;grid-row:span 2}.row .go-b{grid-column:1/-1}.time{font-size:20px}dl{grid-template-columns:1fr}dt{margin-top:6px}}
+/* ---------- phone layout ---------- */
+html{-webkit-text-size-adjust:100%}
+.wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+header nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#mini{position:sticky;top:0;z-index:5;display:none;align-items:center;gap:10px;margin:0 -16px;padding:8px 16px;padding-top:max(8px,env(safe-area-inset-top));background:rgba(7,11,24,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);cursor:pointer}
+#mini .mn{flex:1;font-size:14px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mini .mn span{display:block;color:var(--dim);font-size:12px}
+#mini b{font-family:"Barlow Condensed",sans-serif;font-size:24px;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:600px){
+ body{background-attachment:scroll}
+ header{padding:calc(14px + env(safe-area-inset-top)) 0 6px}
+ header h1{font-size:26px}
+ #meta{flex-basis:100%;order:2}
+ #mini.on{display:flex}
+ #hero{min-height:0;margin-top:6px}
+ #hero .in{min-height:0;gap:14px;padding:16px}
+ #hero .in>div:last-child{order:-1}
+ #hero h2{font-size:30px}
+ .cd{gap:6px}.cd b{font-size:32px}
+ .btn{min-height:44px;font-size:15px}
+ #hero .btns .btn{flex:1 1 auto;justify-content:center}
+ .card{padding:14px}
+ #week{grid-template-columns:1fr;overflow:visible}
+ #week .d{min-height:0;padding:10px}
+ #week .dn,#week .dd{display:inline;margin-right:8px}
+ #week .d>.dn:last-child{display:block}
+ .chip{min-height:44px;font-size:14px;padding:8px 10px}
+ .chip b{font-size:12px}
+ .rw{min-height:44px;padding:10px 12px}
+ .tog,#provs .tog,.newshead .tog{min-height:44px}
+ #bar input[type=search]{flex:1 1 100%}
+ #bar .tog{flex:1 1 auto;justify-content:center}
+ .row{padding:10px}
+ .row .go-b .btn{width:100%;justify-content:center}
+ .gr,.gh{grid-template-columns:minmax(0,1fr);gap:2px}
+ .gr{margin:10px 0;min-height:44px}
+ .gh>div:first-child{display:none}
+ .tbl thead{display:none}
+ .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+ .tbl tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;background:var(--panel2);border-radius:12px;padding:12px;margin-bottom:8px}
+ .tbl td,.tbl .hm{display:block;padding:0;border:0}
+ .tbl td[data-l]::before{content:attr(data-l);display:block;font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+ .tbl tr[data-id]:hover td{background:none}
+ dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0}
+ dialog .img{height:180px}
+ dialog .body{padding:4px 16px calc(28px + env(safe-area-inset-bottom))}
+ dialog h2{font-size:30px}
+ .close{margin-top:max(12px,env(safe-area-inset-top))}
+ .links a{display:block;padding:10px 0;margin:0;border-bottom:1px solid var(--line)}
+ footer{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><h1>Space Central launches</h1><div style="display:flex;gap:16px;align-items:baseline;flex-wrap:wrap"><div id="meta">Loading launches…</div><a class="btn ghost" href="sky.html">Sky over Tigard →</a></div></header>
+<header><h1>Space Central launches</h1><nav><div id="meta">Loading launches…</div><a class="btn ghost" href="./">Home</a><a class="btn ghost" href="sky.html">Sky over Tigard →</a></nav></header>
+<div id="mini" role="button" tabindex="0" aria-label="Next launch, tap for details"><div class="mn"></div><b id="miniT"></b></div>
 <section id="hero" tabindex="0" aria-label="Next launch"><div class="in"><div class="empty">Loading the next launch…</div></div></section>
 <section id="over">
   <div class="card"><h3>The week ahead</h3><div id="week"></div></div>
@@ -169,7 +229,7 @@ footer{color:var(--dim);font-size:13px;padding:30px 0 40px}
 </div>
 <div id="provs"></div>
 <main id="list"></main>
-<footer>Times are Pacific. Launch data from <a href="https://thespacedevs.com/llapi" target="_blank" rel="noopener">The Space Devs Launch Library 2</a>, checked every 5 minutes while this tab is open (free limit is 15 checks an hour). Chinese launches are hidden. Events (rollouts, static fires, spacewalks, dockings, landings, flybys) also come from Launch Library 2, and news from the <a href="https://spaceflightnewsapi.net" target="_blank" rel="noopener">Spaceflight News API</a>. Stream buttons prefer NASASpaceflight.</footer>
+<footer>Times are Pacific. Launch data from <a href="https://thespacedevs.com/llapi" target="_blank" rel="noopener">The Space Devs Launch Library 2</a>, checked every 6 minutes while the page is open (free limit is 15 checks an hour). Chinese launches are hidden. Events (rollouts, static fires, spacewalks, dockings, landings, flybys) also come from Launch Library 2, and news from the <a href="https://spaceflightnewsapi.net" target="_blank" rel="noopener">Spaceflight News API</a>. Stream buttons prefer NASASpaceflight.</footer>
 </div>
 <dialog id="dlg"></dialog>
 <script>
@@ -179,7 +239,7 @@ const NSF='https://www.youtube.com/@NASASpaceflight/streams';
 const EV_API='https://ll.thespacedevs.com/2.3.0/events/upcoming/?limit=40&ordering=date';
 const NEWS_API='https://api.spaceflightnewsapi.net/v4/articles/?limit=24';
 const EV_EVERY=30*60e3, NEWS_EVERY=15*60e3;
-const EVERY=5*60e3, DAYS=30, TZ='America/Los_Angeles';
+const EVERY=6*60e3, DAYS=30, TZ='America/Los_Angeles';
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
@@ -347,9 +407,9 @@ function renderStats(){
   const pads={};for(const l of firm)for(const b of boosters(l)){const loc=b.landing?.landing_location;if(loc?.name&&loc.successful_landings!=null)pads[loc.abbrev||loc.name]=loc}
   const leaders=(stats?.fleet||[]).filter(b=>b.status?.name==='active').slice(0,5);
   $('#fleet').innerHTML=(rows.length?`<table class="tbl"><thead><tr><th>Booster</th><th>This flight</th><th class="hm">Landings</th><th class="hm">Turnaround</th><th>Next mission</th></tr></thead><tbody>${rows.map(([l,b])=>{const L=b.launcher||{},n=b.launcher_flight_number||0;
-      return `<tr data-id="${esc(l.id)}"><td><b>${esc(bName(b))}</b><div class="info" style="font-size:12px">${esc(rocketShort(l))}</div></td><td>${n?ord(n):'—'}<div class="meter"><i style="width:${pct(n,fm)}%"></i></div></td>
-      <td class="hm">${L.attempted_landings?esc(L.successful_landings)+' / '+esc(L.attempted_landings):'New'}</td><td class="hm">${dur(b.turn_around_time)>0?durTxt(dur(b.turn_around_time)):'—'}${dur(L.fastest_turnaround)>0?`<div class="info" style="font-size:12px">best ${durTxt(dur(L.fastest_turnaround))}</div>`:''}</td>
-      <td>${esc(mission(l))}<div class="info" style="font-size:12px">${precise(l)?esc(fmt(l.net,{month:'short',day:'numeric'})):'TBD'}${landTxt(b)?' · '+esc(landTxt(b)):''}</div></td></tr>`}).join('')}</tbody></table>`:'<div class="info">No named boosters in the next 30 days yet.</div>')
+      return `<tr data-id="${esc(l.id)}"><td data-l="Booster"><b>${esc(bName(b))}</b><div class="info" style="font-size:12px">${esc(rocketShort(l))}</div></td><td data-l="This flight">${n?ord(n):'—'}<div class="meter"><i style="width:${pct(n,fm)}%"></i></div></td>
+      <td class="hm" data-l="Landings">${L.attempted_landings?esc(L.successful_landings)+' / '+esc(L.attempted_landings):'New'}</td><td class="hm" data-l="Turnaround">${dur(b.turn_around_time)>0?durTxt(dur(b.turn_around_time)):'—'}${dur(L.fastest_turnaround)>0?`<div class="info" style="font-size:12px">best ${durTxt(dur(L.fastest_turnaround))}</div>`:''}</td>
+      <td data-l="Next mission">${esc(mission(l))}<div class="info" style="font-size:12px">${precise(l)?esc(fmt(l.net,{month:'short',day:'numeric'})):'TBD'}${landTxt(b)?' · '+esc(landTxt(b)):''}</div></td></tr>`}).join('')}</tbody></table>`:'<div class="info">No named boosters in the next 30 days yet.</div>')
     +(leaders.length?`<h4 style="margin:14px 0 6px;font-size:13px;color:var(--dim);font-weight:500">Most-flown active boosters</h4><div class="bars">${leaders.map(b=>`<div><span>${esc(b.serial_number)}</span><i style="width:${pct(b.flights,fm)}%"></i><em>${esc(b.flights)}</em></div>`).join('')}</div>`:'')
     +(Object.keys(pads).length?`<h4 style="margin:14px 0 6px;font-size:13px;color:var(--dim);font-weight:500">Landing sites in use</h4><div class="bigs">${Object.entries(pads).map(([k,p])=>`<div><b>${esc(p.successful_landings)}</b>landings on ${esc(k)}${p.failed_landings?` (${esc(p.failed_landings)} failed)`:''}</div>`).join('')}</div>`:'');
   // mix
@@ -375,7 +435,9 @@ function render(){
       <div class="tags">${tags(next)}</div><div class="btns">${streamBtn(next)}${next.flightclub_url?ext(next.flightclub_url,'Flight Club'):''}<button class="btn ghost">Details</button></div></div>
       <div><div class="cd" id="count" data-net="${esc(next.net)}"></div>
       <div class="sub" style="margin-top:8px">${esc(fmt(next.net,{weekday:'long',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}))}</div></div></div>`;
-  }else{delete hero.dataset.id;hero.style.backgroundImage='';hero.innerHTML=`<div class="in"><div class="empty">${data.length?'No launches match these filters.':'Waiting for launch data…'}</div></div>`}
+    $('#mini').dataset.id=next.id;$('#mini').dataset.net=next.net;
+    $('#mini .mn').innerHTML=`${esc(mission(next))}<span>${esc(rocketShort(next))} · ${esc(fmt(next.net,{weekday:'short',hour:'numeric',minute:'2-digit'}))}</span>`;
+  }else{delete hero.dataset.id;delete $('#mini').dataset.id;$('#mini .mn').textContent='No launch with a set time';hero.style.backgroundImage='';hero.innerHTML=`<div class="in"><div class="empty">${data.length?'No launches match these filters.':'Waiting for launch data…'}</div></div>`}
   tick();
   renderOverview(list);
   renderStats();
@@ -400,6 +462,7 @@ function render(){
 }
 function tick(){const c=$('#count');if(!c)return;let s=Math.round((new Date(c.dataset.net)-Date.now())/1e3);
   const neg=s<0;s=Math.abs(s);const v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];const p=n=>String(n).padStart(2,'0');
+  const mt=$('#miniT');if(mt)mt.textContent=(neg?'T+ ':'T− ')+(v[0]?v[0]+'d ':'')+p(v[1])+':'+p(v[2])+':'+p(v[3]);
   c.innerHTML=(neg?[['T+','since liftoff']]:[]).concat([[v[0],'days'],[p(v[1]),'hrs'],[p(v[2]),'min'],[p(v[3]),'sec']]).map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}
 
 function newsFor(kind,id){const box=$('#dlgnews');if(!box)return;
@@ -499,6 +562,9 @@ $('#tShip').onclick=()=>{prefs.ship=!prefs.ship;save('sc.prefs',prefs);render()}
 $('#refresh').onclick=()=>{if(Date.now()-fetchedAt<60e3){$('#meta').textContent='Just checked, try again in a minute.';return}refresh(true)};
 $('#q').addEventListener('input',render);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()>=nextAt)refresh()});
+$('#mini').addEventListener('click',()=>{if($('#mini').dataset.id)open($('#mini').dataset.id)});
+$('#mini').addEventListener('keydown',e=>{if(e.key==='Enter'&&$('#mini').dataset.id)open($('#mini').dataset.id)});
+if('IntersectionObserver' in window)new IntersectionObserver(([e])=>$('#mini').classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0)).observe($('#hero'));
 setInterval(tick,1000);
 refresh();side();
 }

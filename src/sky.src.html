@@ -2,7 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sky">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Space Central sky over Tigard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -84,13 +92,48 @@ header nav{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
 .status{color:var(--dim);font-size:14px;padding:10px 0}
 .err{color:var(--hold)}
 footer{color:var(--dim);font-size:13px;margin-top:10px;line-height:1.6}
+/* ---------- phone layout ---------- */
+html{-webkit-text-size-adjust:100%}
+.wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.navb{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;background:rgba(7,11,24,.5);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+#mLock{display:none}
+@media(pointer:coarse){#mLock{display:inline-flex}}
+@media(max-width:600px){
+ body{background-attachment:scroll}
+ header{padding:calc(14px + env(safe-area-inset-top)) 0 6px}
+ header h1{font-size:26px}
+ header nav{gap:8px;align-items:center}
+ #meta{flex-basis:100%;order:2}
+ .tbl td:first-child::before{display:none!important}
+ .navb{min-height:44px}
+ .card{padding:14px}
+ .card h2{font-size:24px}
+ .big{font-size:46px}
+ #nights{grid-template-columns:1fr;gap:6px}
+ #nights .n{display:grid;grid-template-columns:6.5em 4.5em minmax(0,1fr);align-items:center;gap:8px;border-top:0;border-left:4px solid var(--line);font-size:13px}
+ #nights .n.great{border-left-color:var(--go)}#nights .n.good{border-left-color:var(--accent)}#nights .n.fair{border-left-color:var(--tbd)}#nights .n.poor{border-left-color:var(--hold)}
+ .tog{min-height:44px;font-size:15px}
+ .bar .tog{flex:1 1 auto;justify-content:center}
+ #map{height:62vh;min-height:320px}
+ .slider input{flex:1 1 100%;height:36px}
+ .slider .tog{margin-left:auto}
+ .tbl .hd{display:none}
+ .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+ .tbl tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;background:var(--panel2);border-radius:12px;padding:12px;margin-bottom:8px}
+ .tbl td{padding:0;border:0}
+ .tbl td:first-child{grid-column:1/-1}
+ .tbl td[data-l]::before{content:attr(data-l);display:block;font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+ .tbl .hot td{background:none}.tbl tr.hot{outline:1px solid var(--accent)}
+ .wide{overflow:visible}
+ footer{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
   <h1>Space Central · Sky over Tigard</h1>
-  <nav><a href="launches.html">Launch calendar →</a><span id="meta">Loading…</span></nav>
+  <nav><span id="meta">Loading…</span><a class="navb" href="./">Home</a><a class="navb" href="launches.html">Launch calendar →</a></nav>
 </header>
 
 <section class="card" id="tonight">
@@ -113,12 +156,13 @@ footer{color:var(--dim);font-size:13px;margin-top:10px;line-height:1.6}
 
 <section class="card">
   <h2>Where things are right now</h2>
-  <p class="sub">Live positions, updated every second. The shaded side of the map is night. Click any dot to see its path and the circle of places that can see it.</p>
+  <p class="sub">Live positions, updated every second. The shaded side of the map is night. Click or tap any dot to see its path and the circle of places that can see it. On a phone, tap Move map to drag it around.</p>
   <div class="bar">
     <button class="tog" id="mStarlink" aria-pressed="true">Fresh Starlink trains</button>
     <button class="tog" id="mBright" aria-pressed="false">Other bright satellites</button>
     <button class="tog" id="mFollow" aria-pressed="false">Follow selected</button>
     <button class="tog" id="mHome">Zoom to Tigard</button>
+    <button class="tog" id="mLock" aria-pressed="false">Move map</button>
   </div>
   <div id="map"></div>
   <div id="selinfo"></div>
@@ -267,7 +311,7 @@ function renderTonight(){
     ['Moon',mi.name+'<br><small style="font:13px Inter;color:var(--dim)">'+Math.round(mi.il*100)+'% lit</small>'],['Moonrise / set',tm(mr)+' / '+tm(ms)],['Right now',cur]]
     .map(([k,v])=>'<div>'+k+'<b>'+v+'</b></div>').join('');
   $('nights').innerHTML=NIGHTS.map((n,i)=>{const m=moonUpShare(n),c=cloudsFor(n.naut,n.nautEnd),r=rateNight(c,m);
-    return '<div class="n '+r.cls+'"><b>'+(i===0?'Tonight':fD.format(n.sunset))+'</b><i>'+(r.r==='?'?'—':r.r)+'</i>'+(c?Math.round(c.c)+'% clouds':'no forecast')+'<br>Moon '+Math.round(m.lit*100)+'%</div>'}).join('');
+    return '<div class="n '+r.cls+'"><b>'+(i===0?'Tonight':fD.format(n.sunset))+'</b><i>'+(r.r==='?'?'—':r.r)+'</i><span>'+(c?Math.round(c.c)+'% clouds':'no forecast')+'<br>Moon '+Math.round(m.lit*100)+'%</span></div>'}).join('');
 }
 
 /* ---------- satellites ---------- */
@@ -380,7 +424,8 @@ function renderNextPass(){
 /* ---------- map ---------- */
 let map,lay={},sel=25544,track=null,trackPast=null,foot=null,night=null,follow=false,show={starlink:true,bright:false};
 function initMap(){
-  map=L.map('map',{worldCopyJump:true,minZoom:1,zoomSnap:.5}).setView([30,-110],2);
+  const touch=matchMedia('(pointer:coarse)').matches;
+  map=L.map('map',{worldCopyJump:true,minZoom:1,zoomSnap:.5,dragging:!touch}).setView([30,-110],2);
   L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:10,attribution:'© OpenStreetMap contributors © CARTO'}).addTo(map);
   night=L.polygon([],{stroke:false,fillColor:'#000',fillOpacity:.38,interactive:false}).addTo(map);
   L.marker([HOME.lat,HOME.lon],{icon:L.divIcon({className:'',html:'<div class="lbl home"><span></span>Tigard</div>',iconSize:[0,0],iconAnchor:[6,6]}),interactive:false}).addTo(map);
@@ -471,8 +516,8 @@ function renderSky(){
   const rows=PL.map(p=>{const h=bodyHz(p.b,d);const up=h.altitude>0;const w=p.w;
     const win=w.a?tm(new Date(w.a))+' to '+(w.b>=slB-15*60e3?'dawn':tm(new Date(w.b))):'Not well placed tonight';
     const where=up?Math.round(h.altitude)+'°, '+height(h.altitude)+' in the '+DIRW[dir(h.azimuth)]:'Below the horizon';
-    return '<tr class="'+(w.a?'':'dimrow')+(up&&w.a&&h.altitude>10?' hot':'')+'"><td><b>'+p.n+'</b><small>'+(p.aid?'needs '+p.aid:brightWord(p.mag))+' · '+(p.mag<0?'−':'+')+Math.abs(p.mag).toFixed(1)+'</small></td><td>'+win+'<small>'+(p.upSun?'Up at sunset':'Rises '+tm(p.rise))+' · sets '+tm(p.set)+'</small></td><td>'+where+'<small>in '+esc(p.con)+'</small></td></tr>'}).join('');
-  $('planets').innerHTML='<tr><th>Planet</th><th>Good viewing tonight</th><th>At '+tm(d)+'</th></tr>'+rows;
+    return '<tr class="'+(w.a?'':'dimrow')+(up&&w.a&&h.altitude>10?' hot':'')+'"><td data-l="Planet"><b>'+p.n+'</b><small>'+(p.aid?'needs '+p.aid:brightWord(p.mag))+' · '+(p.mag<0?'−':'+')+Math.abs(p.mag).toFixed(1)+'</small></td><td data-l="Good viewing tonight">'+win+'<small>'+(p.upSun?'Up at sunset':'Rises '+tm(p.rise))+' · sets '+tm(p.set)+'</small></td><td data-l="At '+tm(d)+'">'+where+'<small>in '+esc(p.con)+'</small></td></tr>'}).join('');
+  $('planets').innerHTML='<tr class="hd"><th>Planet</th><th>Good viewing tonight</th><th>At '+tm(d)+'</th></tr>'+rows;
   const mi=moonInfo(d),mh=bodyHz(A.Body.Moon,d);
   const nf=A.SearchMoonPhase(180,new Date(),40),nn=A.SearchMoonPhase(0,new Date(),40);
   $('moon').innerHTML='<div class="facts" style="margin-top:0"><div>The Moon<b>'+mi.name+'</b>'+Math.round(mi.il*100)+'% lit</div><div>At '+tm(d)+'<b>'+(mh.altitude>0?Math.round(mh.altitude)+'° '+dir(mh.azimuth):'Not up')+'</b>'+(mh.altitude>0?height(mh.altitude)+' in the '+DIRW[dir(mh.azimuth)]:'below the horizon')+'</div><div>Next full moon<b>'+(nf?fD.format(nf.date):'—')+'</b></div><div>Next new moon<b>'+(nn?fD.format(nn.date):'—')+'</b>darkest skies</div></div>';
@@ -525,8 +570,8 @@ function renderShowers(){
     const mood=il<.3||!mup?'good':il<.6?'fair':'poor';
     const days=Math.round((new Date(k+'T12:00:00Z')-new Date(tk+'T12:00:00Z'))/864e5);
     if(!first)first={n,k,days,rate,mood};
-    return '<tr class="'+(days<=2?'hot':'')+'"><td><b>'+n+'</b><small>'+esc(note)+'</small></td><td>'+keyLabel(k)+' night<small>'+(days===0?'Tonight!':days===1?'Tomorrow night':'in '+days+' days')+'</small></td><td>Up to ~'+rate+'/hr<small>best around '+tm(bt)+'</small></td><td>'+moonTxt+'<small>'+(mood==='good'?'Good year for it':mood==='fair'?'Some moonlight':'Moon gets in the way')+'</small></td></tr>'}).join('');
-  $('showers').innerHTML='<tr><th>Shower</th><th>Peak night</th><th>From a dark spot</th><th>Moon</th></tr>'+rows;
+    return '<tr class="'+(days<=2?'hot':'')+'"><td data-l="Shower"><b>'+n+'</b><small>'+esc(note)+'</small></td><td data-l="Peak night">'+keyLabel(k)+' night<small>'+(days===0?'Tonight!':days===1?'Tomorrow night':'in '+days+' days')+'</small></td><td data-l="From a dark spot">Up to ~'+rate+'/hr<small>best around '+tm(bt)+'</small></td><td data-l="Moon">'+moonTxt+'<small>'+(mood==='good'?'Good year for it':mood==='fair'?'Some moonlight':'Moon gets in the way')+'</small></td></tr>'}).join('');
+  $('showers').innerHTML='<tr class="hd"><th>Shower</th><th>Peak night</th><th>From a dark spot</th><th>Moon</th></tr>'+rows;
   if(first)$('nextShower').querySelector('.v').innerHTML=esc(first.n)+', '+(first.days===0?'tonight':first.days===1?'tomorrow night':keyLabel(first.k)+' night')+'<div style="font-size:14px;font-weight:400;color:#c9d3f0">Up to ~'+first.rate+' an hour from a dark spot'+(first.mood==='good'?', with little moonlight in the way':'')+'</div>';
 }
 
@@ -544,6 +589,7 @@ async function main(){
   const tb=(id,fn)=>{const b=$(id);b.onclick=()=>{const v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',v);fn(v)}};
   tb('mStarlink',v=>{show.starlink=v;applyShow();tick(true)});tb('mBright',v=>{show.bright=v;applyShow();tick(true)});tb('mFollow',v=>{follow=v});
   $('mHome').onclick=()=>map.setView([HOME.lat,HOME.lon],5);
+  tb('mLock',v=>{v?map.dragging.enable():map.dragging.disable();$('mLock').textContent=v?'Done moving':'Move map'});
   setInterval(tick,1000);setInterval(drawNight,60e3);
   setInterval(()=>{renderNextPass();},30e3);
   setInterval(async()=>{const k0=TONIGHT&&+TONIGHT.sunrise;await loadWeather();renderTonight();renderShowers();if(+TONIGHT.sunrise!==k0){setupSlider();computePlanets();renderSky()}$('meta').textContent='Updated '+tm(new Date())},30*60e3);
