@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Space Central launches</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b18;--panel:#0f1630;--panel2:#141d3d;--line:#22305a;--ink:#e9eefc;--dim:#93a0c6;--accent:#5ee0ff;--go:#57e389;--hold:#ff7a6b;--tbd:#ffd166;--ev:#c3a6ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#1b2a5c 0,transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+a{color:var(--accent)}
+img{display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;line-height:1.05;margin:0}
+h3{font-size:22px;margin:22px 0 10px}
+header{padding:24px 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+header h1{font-size:30px}
+#meta{color:var(--dim);font-size:14px}
+#hero{position:relative;margin:10px 0 18px;border-radius:20px;overflow:hidden;border:1px solid var(--line);min-height:340px;background:#0a1230 center/cover no-repeat;cursor:pointer}
+#hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,11,24,.96) 0,rgba(7,11,24,.85) 45%,rgba(7,11,24,.35) 100%)}
+#hero .in{position:relative;padding:28px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end;min-height:340px}
+#hero .label{color:var(--dim);font-size:14px;display:flex;align-items:center;gap:10px}
+#hero .label img{height:28px;max-width:90px;object-fit:contain;background:#fff;border-radius:6px;padding:3px}
+#hero h2{font-size:48px;margin:8px 0}
+#hero .sub{color:#c9d3f0}
+.cd{display:flex;gap:8px}
+.cd div{background:rgba(15,22,48,.85);border:1px solid var(--line);border-radius:12px;padding:10px 4px;text-align:center;flex:1}
+.cd b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:46px;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.cd span{font-size:12px;color:var(--dim)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;background:var(--accent);color:#04121a;font-weight:600;text-decoration:none;border:0;font-size:15px;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:rgba(7,11,24,.5);color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,.row:focus-visible,#hero:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#over{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;margin-bottom:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card h3{margin:0 0 12px;font-size:20px}
+#week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+#week .d{background:var(--panel2);border-radius:10px;padding:8px 6px;min-height:120px}
+#week .d.today{outline:1px solid var(--accent)}
+#week .dn{font-size:12px;color:var(--dim)}#week .dd{font-family:"Barlow Condensed",sans-serif;font-size:22px;line-height:1}
+.chip{display:block;width:100%;text-align:left;margin-top:6px;padding:5px 6px;border-radius:8px;border:0;border-left:3px solid var(--tbd);background:#1b2650;color:var(--ink);font-size:12px;line-height:1.25;cursor:pointer}
+.chip b{display:block;font-size:11px;color:var(--dim);font-weight:500}
+.chip.go{border-left-color:var(--go)}.chip.hold{border-left-color:var(--hold)}.chip.fly{border-left-color:var(--accent)}
+.bars div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars i{display:block;height:12px;border-radius:6px;background:var(--accent)}
+.bars em{font-style:normal;color:var(--dim);text-align:right}
+.stat{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.stat div{font-size:13px;color:var(--dim)}.stat b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:30px;color:var(--ink);line-height:1}
+#bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+#bar input[type=search]{flex:1 1 220px;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:16px}
+.tog{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:15px;cursor:pointer}
+.tog[aria-pressed=true]{background:var(--accent);color:#04121a;border-color:var(--accent);font-weight:600}
+#provs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+#provs .tog{flex:none;min-height:36px;font-size:14px}
+.day{margin:22px 0 8px;font-family:"Barlow Condensed",sans-serif;font-size:22px;color:var(--dim)}
+.row{display:grid;grid-template-columns:92px 96px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 14px 10px 10px;border:1px solid var(--line);border-left:4px solid var(--tbd);border-radius:14px;background:var(--panel);margin-bottom:8px;cursor:pointer}
+.row.go{border-left-color:var(--go)}.row.hold{border-left-color:var(--hold)}.row.fly{border-left-color:var(--accent)}
+.row:hover{background:var(--panel2)}
+.thumb{width:92px;height:92px;border-radius:10px;object-fit:cover;background:#0a1230}
+.time{font-family:"Barlow Condensed",sans-serif;font-size:26px;font-weight:700;line-height:1}
+.time small{display:block;font:12px Inter,sans-serif;color:var(--dim);margin-top:4px}
+.mis{font-weight:600;font-size:17px}
+.info{color:var(--dim);font-size:14px}
+.extra{font-size:13px;color:#c9d3f0;margin-top:2px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tag{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--dim)}
+.s-go{color:#04121a;background:var(--go);border-color:var(--go)}
+.s-hold,.s-bad{color:#1a0503;background:var(--hold);border-color:var(--hold)}
+.s-tbd{color:#1a1200;background:var(--tbd);border-color:var(--tbd)}
+.s-fly{color:#04121a;background:var(--accent);border-color:var(--accent)}
+.moved{color:#1a0503;background:#ffb4a8;border-color:#ffb4a8}
+.live{color:#fff;background:#e5484d;border-color:#e5484d}
+.s-ev{color:#140a24;background:var(--ev);border-color:var(--ev)}
+.row.ev{border-left-color:var(--ev)}.chip.ev{border-left-color:var(--ev)}
+#news{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,280px);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.nw{scroll-snap-align:start;display:block;background:var(--panel2);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--ink)}
+.nw img,.nw .ph{width:100%;height:130px;object-fit:cover;background:#0a1230}
+.nw div{padding:10px 12px;font-size:14px;line-height:1.35;font-weight:600}
+.nw span{display:block;font-size:12px;color:var(--dim);font-weight:400;margin-top:6px}
+.nl{display:flex;gap:10px;align-items:flex-start;margin:8px 0;text-decoration:none;color:var(--ink);font-size:14px}
+.nl img{width:72px;height:48px;object-fit:cover;border-radius:6px;flex:none}
+.nl span{display:block;color:var(--dim);font-size:12px}
+.newshead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.newshead .tog{min-height:36px;font-size:14px}
+.rec{color:#1a1200;background:#ffcf5a;border-color:#ffcf5a}
+#stats2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
+#stats2 .w2{grid-column:span 2}#stats2 .w3{grid-column:1/-1}
+.sub2{color:var(--dim);font-size:13px;margin:-6px 0 10px}
+.bigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.bigs div{background:var(--panel2);border-radius:12px;padding:12px;font-size:13px;color:var(--dim)}
+.bigs b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:38px;line-height:1;color:var(--ink)}
+.up{color:var(--go)!important}.down{color:var(--hold)!important}
+.rw{display:block;width:100%;text-align:left;background:var(--panel2);border:0;border-left:3px solid #ffcf5a;border-radius:10px;padding:8px 10px;margin-bottom:6px;color:var(--ink);font-size:14px;cursor:pointer}
+.rw span{display:block;color:var(--dim);font-size:12px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;color:var(--dim);font-weight:500;font-size:12px;padding:6px 8px;border-bottom:1px solid var(--line)}
+.tbl td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr[data-id]{cursor:pointer}.tbl tr[data-id]:hover td{background:var(--panel2)}
+.meter{height:8px;border-radius:4px;background:#1b2650;min-width:60px}.meter i{display:block;height:100%;border-radius:4px;background:var(--accent)}
+.gantt{position:relative}
+.gr{display:grid;grid-template-columns:13em minmax(0,1fr);gap:10px;align-items:center;margin:4px 0;font-size:13px;cursor:pointer}
+.gr .lb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trk{position:relative;height:22px;background:#111a38;border-radius:6px}
+.trk .tk{position:absolute;top:0;bottom:0;width:1px;background:#2a3a6a}
+.trk .tk.mid{background:#4a5c94}
+.trk .bar{position:absolute;top:4px;bottom:4px;border-radius:4px;background:var(--tbd);min-width:6px;opacity:.85}
+.trk .bar.go{background:var(--go)}.trk .bar.hold{background:var(--hold)}.trk .bar.ev{background:var(--ev)}
+.trk .t0{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:#fff;border-radius:2px}
+.gh{display:grid;grid-template-columns:13em minmax(0,1fr);gap:10px;font-size:11px;color:var(--dim)}
+.gh .ax{position:relative;height:16px}.gh .ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.mix h4{margin:10px 0 4px;font-size:13px;color:var(--dim);font-weight:500}
+@media(max-width:860px){#stats2{grid-template-columns:1fr}#stats2 .w2{grid-column:auto}.gr,.gh{grid-template-columns:8em minmax(0,1fr)}}
+@media(max-width:600px){.tbl .hm{display:none}}
+.empty,.err{padding:24px;text-align:center;color:var(--dim)}
+.err{color:var(--hold)}
+dialog{width:min(820px,95vw);max-height:92vh;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--ink)}
+dialog::backdrop{background:rgba(3,6,15,.8)}
+dialog .img{height:240px;background:#0a1230 center/cover no-repeat;position:relative}
+dialog .img::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,var(--panel))}
+dialog .body{padding:4px 24px 26px}
+dialog h2{font-size:38px;margin:6px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:14px 0}
+.grid2 div{background:var(--panel2);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--dim)}
+.grid2 b{display:block;color:var(--ink);font-size:16px;font-weight:600}
+dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:6px 14px;margin:8px 0}
+dt{color:var(--dim)}dd{margin:0}
+.tl{position:relative;margin:6px 0 0 6px;padding-left:18px;border-left:2px solid var(--line)}
+.tl div{position:relative;margin:0 0 10px;font-size:14px}
+.tl div::before{content:"";position:absolute;left:-24px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.tl div.t0::before{background:var(--go);width:14px;height:14px;left:-26px;top:4px}
+.tl b{display:inline-block;min-width:5.5em;font-family:"Barlow Condensed",sans-serif;font-size:17px}
+.tl span{color:var(--dim);font-size:12px;display:block}
+.padmap{width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-top:8px}
+.close{position:sticky;top:0;float:right;margin:12px;z-index:2;background:rgba(7,11,24,.85);color:var(--ink);border:1px solid var(--line);border-radius:999px;width:44px;height:44px;font-size:20px;cursor:pointer}
+.upd{border-left:2px solid var(--line);padding-left:10px;margin:8px 0;font-size:14px}
+.upd span{color:var(--dim);display:block;font-size:12px}
+.links a{display:inline-block;margin:0 14px 8px 0}
+footer{color:var(--dim);font-size:13px;padding:30px 0 40px}
+@media(max-width:860px){#over{grid-template-columns:1fr}#week{grid-template-columns:repeat(7,minmax(110px,1fr));overflow-x:auto}}
+@media(max-width:700px){#hero .in{grid-template-columns:1fr;padding:20px}#hero h2{font-size:34px}.cd b{font-size:34px}
+ .row{grid-template-columns:64px minmax(0,1fr)}.thumb{width:64px;height:64px;grid-row:span 2}.row .go-b{grid-column:1/-1}.time{font-size:20px}dl{grid-template-columns:1fr}dt{margin-top:6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Space Central launches</h1><div style="display:flex;gap:16px;align-items:baseline;flex-wrap:wrap"><div id="meta">Loading launches…</div><a class="btn ghost" href="sky.html">Sky over Tigard →</a></div></header>
+<section id="hero" tabindex="0" aria-label="Next launch"><div class="in"><div class="empty">Loading the next launch…</div></div></section>
+<section id="over">
+  <div class="card"><h3>The week ahead</h3><div id="week"></div></div>
+  <div class="card"><h3>Next 30 days by provider</h3><div class="bars" id="bars"></div><div class="stat" id="stats"></div></div>
+</section>
+<section id="stats2">
+  <div class="card w2"><h3>2026 scoreboard</h3><div class="sub2">Orbital launch attempts worldwide, China included</div><div id="score"></div></div>
+  <div class="card"><h3>Record watch</h3><div class="sub2">Upcoming launches that could set a record or hit a milestone</div><div id="records"></div></div>
+  <div class="card w3"><h3>Next 72 hours</h3><div class="sub2">Each bar is a launch window, the white tick is the target time. Lines mark every 6 hours, brighter at midnight Pacific.</div><div id="gantt"></div></div>
+  <div class="card w2"><h3>Booster fleet board</h3><div class="sub2">Every known booster flying in the next 30 days, most-flown first</div><div id="fleet"></div></div>
+  <div class="card mix"><h3>Mission mix</h3><div class="sub2">Next 30 days, launches with a firm date</div><div id="mix"></div></div>
+</section>
+<section class="card" style="margin-bottom:18px"><div class="newshead"><h3 style="margin:0">Space news</h3><div><button class="tog" id="nAll" aria-pressed="true">All news</button> <button class="tog" id="nLaunch" aria-pressed="false">Launch news only</button></div></div><div id="news" style="margin-top:12px"><div class="info">Loading news…</div></div></section>
+<div id="bar">
+  <input type="search" id="q" placeholder="Search rocket, mission, pad, booster">
+  <button class="tog" id="tUS" aria-pressed="false">US only</button>
+  <button class="tog" id="tShip" aria-pressed="false">Starship only</button>
+  <button class="tog" id="tEv" aria-pressed="true">Show events</button>
+  <button class="tog" id="refresh">Refresh</button>
+</div>
+<div id="provs"></div>
+<main id="list"></main>
+<footer>Times are Pacific. Launch data from <a href="https://thespacedevs.com/llapi" target="_blank" rel="noopener">The Space Devs Launch Library 2</a>, checked every 5 minutes while this tab is open (free limit is 15 checks an hour). Chinese launches are hidden. Events (rollouts, static fires, spacewalks, dockings, landings, flybys) also come from Launch Library 2, and news from the <a href="https://spaceflightnewsapi.net" target="_blank" rel="noopener">Spaceflight News API</a>. Stream buttons prefer NASASpaceflight.</footer>
+</div>
+<dialog id="dlg"></dialog>
+<script>
+{
+const API='https://ll.thespacedevs.com/2.3.0/launches/upcoming/?limit=100&mode=detailed&ordering=net';
+const NSF='https://www.youtube.com/@NASASpaceflight/streams';
+const EV_API='https://ll.thespacedevs.com/2.3.0/events/upcoming/?limit=40&ordering=date';
+const NEWS_API='https://api.spaceflightnewsapi.net/v4/articles/?limit=24';
+const EV_EVERY=30*60e3, NEWS_EVERY=15*60e3;
+const EVERY=5*60e3, DAYS=30, TZ='America/Los_Angeles';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const fmt=(d,o)=>new Intl.DateTimeFormat('en-US',{timeZone:TZ,...o}).format(new Date(d));
+const dayKey=d=>new Date(d).toLocaleDateString('en-CA',{timeZone:TZ});
+const ord=n=>{n=+n;const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])};
+const dur=s=>{const m=/^(-)?P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:([\d.]+)S)?)?$/.exec(s||'');if(!m)return null;return (m[1]?-1:1)*((+m[2]||0)*86400+(+m[3]||0)*3600+(+m[4]||0)*60+(+m[5]||0))};
+const durTxt=sec=>{if(sec==null)return '';sec=Math.abs(sec);const d=Math.floor(sec/86400),h=Math.floor(sec%86400/3600),m=Math.floor(sec%3600/60),x=Math.round(sec%60);return [d&&d+'d',h&&h+'h',m&&m+'m',(!d&&!h&&x)&&x+'s'].filter(Boolean).join(' ')||'0s'};
+const tPlus=sec=>{const a=Math.abs(sec),h=Math.floor(a/3600),m=Math.floor(a%3600/60),x=Math.round(a%60);return (sec<0?'T−':'T+')+(h?h+':':'')+String(m).padStart(h?2:1,'0')+':'+String(x).padStart(2,'0')};
+
+let events=[], news=[], newsMode='all', data=[], fetchedAt=0, nextAt=0, timer=null, errMsg='';
+const prefs=Object.assign({us:false,ship:false,provs:[],ev:true},load('sc.prefs',{}));
+let seen=load('sc.seen',{}), moved=load('sc.moved',{}), first=load('sc.first',{}), slips=load('sc.slips',{}), stats=null;
+
+const cc=o=>{if(!o)return '';const c=Array.isArray(o.country)?o.country[0]:o.country;return c?.alpha_3_code||o.country_code||''};
+const isChina=l=>cc(l.launch_service_provider)==='CHN'||cc(l.pad)==='CHN'||cc(l.pad?.location)==='CHN'||/china/i.test(l.pad?.location?.name||'');
+const isUS=l=>cc(l.launch_service_provider)==='USA'||cc(l.pad)==='USA'||cc(l.pad?.location)==='USA';
+const rocket=l=>l.rocket?.configuration?.full_name||l.rocket?.configuration?.name||l.name.split('|')[0].trim();
+const rocketShort=l=>l.rocket?.configuration?.name||rocket(l);
+const mission=l=>l.mission?.name||l.name.split('|')[1]?.trim()||l.name;
+const prov=l=>l.launch_service_provider?.name||'Unknown';
+const provShort=l=>{const p=l.launch_service_provider||{};return (p.name||'').length>18&&p.abbrev?p.abbrev:p.name||'Unknown'};
+const logo=l=>{const g=l.launch_service_provider?.logo;return g?.thumbnail_url||g?.image_url||''};
+const pic=(l,big)=>{const i=l.image;if(!i)return '';if(typeof i==='string')return i;return big?i.image_url||i.thumbnail_url:i.thumbnail_url||i.image_url};
+const precise=l=>['SEC','MIN','HR'].includes(l.net_precision?.abbrev)||!l.net_precision;
+const dayOnly=l=>l.net_precision?.abbrev==='DAY';
+const loose=l=>!precise(l)&&!dayOnly(l);
+const when=l=>{const a=l.net_precision?.abbrev||'',d=new Date(l.net);if(a==='M')return d.toLocaleString('en-US',{month:'short',timeZone:'UTC'});if(/^Q\d$/.test(a))return a+' '+d.getUTCFullYear();if(a==='Y')return String(d.getUTCFullYear());if(a.startsWith('H'))return a+' '+d.getUTCFullYear();return l.net_precision?.name||'TBD'};
+const padTxt=l=>{const n=l.pad?.name||'',loc=l.pad?.location?.name||'';return /unknown/i.test(n)?loc:n+(loc?', '+loc:'')};
+const pub=v=>typeof v.publisher==='string'?v.publisher:v.publisher?.name||'';
+const isNSF=v=>/nasaspaceflight|\bnsf\b/i.test(pub(v)+' '+(v.title||'')+' '+(v.source||'')+' '+(v.url||''));
+function streams(l){const v=[...(l.vid_urls||[])].sort((a,b)=>(a.priority??99)-(b.priority??99));return{nsf:v.find(isNSF),other:v.filter(x=>!isNSF(x))}}
+function status(l){if(l.kind==='ev')return['Event','s-ev','ev'];const a=l.status?.abbrev||'',id=l.status?.id;
+  if(id===6)return['In flight','s-fly','fly'];if(id===3)return['Success','s-go','go'];if(id===4||id===7)return[l.status.name,'s-bad','hold'];
+  if(a==='Go')return['Go','s-go','go'];if(a==='Hold')return['Hold','s-hold','hold'];if(a==='TBC')return['To be confirmed','s-tbd',''];return['TBD','s-tbd','']}
+const ship=l=>/starship|super heavy|booster \d|ship \d/i.test((l.kind==='ev'?'':rocket(l))+' '+l.name);
+const boosters=l=>l.rocket?.launcher_stage||[];
+const bName=b=>b.launcher?.serial_number||b.serial_number||'';
+const landTxt=b=>{const ld=b.landing;if(!ld)return '';if(ld.attempt===false)return 'No landing attempt';const loc=ld.landing_location||ld.location||{};return 'Landing on '+(loc.abbrev||loc.name||ld.type?.abbrev||'TBD')};
+const boostLine=l=>boosters(l).filter(bName).map(b=>`${bName(b)}${b.launcher_flight_number?' · '+ord(b.launcher_flight_number)+' flight':''}${landTxt(b)?' · '+landTxt(b):''}`).join(' | ');
+const dk=l=>dayOnly(l)?new Date(l.net).toISOString().slice(0,10):dayKey(l.net);
+
+function track(list){
+  const now=Date.now();
+  for(const l of list){if(!first[l.id])first[l.id]=l.net;if(seen[l.id]&&seen[l.id]!==l.net){moved[l.id]={from:seen[l.id],at:now};slips[l.id]=(slips[l.id]||0)+1}seen[l.id]=l.net}
+  for(const k in moved)if(now-moved[k].at>48*3600e3)delete moved[k];
+  save('sc.seen',seen);save('sc.moved',moved);save('sc.first',first);save('sc.slips',slips);
+}
+
+async function refresh(force){
+  clearTimeout(timer);
+  const cache=load('sc.cache',null);
+  if(!force&&cache&&Date.now()-cache.t<EVERY){use(cache.r,cache.t);return schedule(cache.t+EVERY)}
+  $('#meta').textContent='Checking for updates…';
+  try{
+    const r=await fetch(API+'&net__lte='+new Date(Date.now()+DAYS*864e5).toISOString());
+    if(r.status===429){errMsg='Hit the free hourly limit. Trying again in 15 minutes.';if(cache)use(cache.r,cache.t);return schedule(Date.now()+15*60e3)}
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const j=await r.json();errMsg='';
+    save('sc.cache',{t:Date.now(),r:j.results});track(j.results);use(j.results,Date.now());
+  }catch(e){errMsg='Could not reach the launch database ('+e.message+'). Showing the last saved list.';if(cache)use(cache.r,cache.t);else render()}
+  schedule(Date.now()+EVERY);
+}
+async function getCached(key,url,every,map){
+  const c=load(key,null);if(c&&Date.now()-c.t<every)return c.r;
+  try{const r=await fetch(url);if(!r.ok)throw 0;const j=await r.json();const v=map(j);save(key,{t:Date.now(),r:v});return v}catch{return c?c.r:null}}
+const okNum=v=>typeof v==='number'&&!Array.isArray(v);
+const normEv=e=>({...e,kind:'ev',id:'ev'+e.id,eid:e.id,net:e.date,net_precision:e.date_precision});
+async function side(){
+  const horizon=Date.now()+DAYS*864e5;
+  const ev=await getCached('sc.ev',EV_API,EV_EVERY,j=>j.results||[]);
+  events=(ev||[]).map(normEv).filter(e=>new Date(e.net)<=horizon&&new Date(e.net)>Date.now()-12*3600e3);
+  track(events);
+  news=(await getCached('sc.news',NEWS_API,NEWS_EVERY,j=>j.results||[]))||[];
+  if(!stats){const Y=new Date().getUTCFullYear(),md=new Date().toISOString().slice(5,10),B='https://ll.thespacedevs.com/2.3.0/',P=B+'launches/previous/?limit=1&mode=list&include_suborbital=false',H=12*3600e3,cnt=j=>j.count;
+    stats={Y,fleet:await getCached('sc.fleet',B+'launchers/?flights__gte=10&ordering=-flights&limit=10&mode=normal',H,j=>j.results||[]),
+      ytd:await getCached('sc.ytd',P+`&net__gte=${Y}-01-01T00:00:00Z`,H,cnt),
+      lytd:await getCached('sc.lytd',P+`&net__gte=${Y-1}-01-01T00:00:00Z&net__lte=${Y-1}-${md}T23:59:59Z`,24*H,cnt),
+      ly:await getCached('sc.ly',P+`&net__gte=${Y-1}-01-01T00:00:00Z&net__lte=${Y-1}-12-31T23:59:59Z`,24*7*H,cnt)};}
+  render();setTimeout(side,NEWS_EVERY);
+}
+function schedule(t){nextAt=t;clearTimeout(timer);timer=setTimeout(()=>{if(!document.hidden)refresh()},Math.max(1e3,t-Date.now()));meta()}
+function use(r,t){data=(r||[]).filter(l=>!isChina(l));fetchedAt=t;render()}
+function meta(){$('#meta').textContent=errMsg||(fetchedAt?`Updated ${fmt(fetchedAt,{hour:'numeric',minute:'2-digit'})} · next check ${fmt(nextAt,{hour:'numeric',minute:'2-digit'})}`:'')}
+
+function shown(){
+  const q=$('#q').value.trim().toLowerCase();
+  const evs=prefs.ev&&!prefs.provs.length?events.filter(e=>(!prefs.ship||ship(e))&&(!prefs.us||/usa|united states|florida|texas|california|\b(fl|tx|ca)\b/i.test(e.location||''))&&(!q||[e.name,e.location,e.type?.name].join(' ').toLowerCase().includes(q))):[];
+  return [...data.filter(l=>(!prefs.us||isUS(l))&&(!prefs.ship||ship(l))&&(!prefs.provs.length||prefs.provs.includes(prov(l)))
+    &&(!q||[l.name,rocket(l),mission(l),padTxt(l),prov(l),boostLine(l)].join(' ').toLowerCase().includes(q))),...evs].sort((a,b)=>new Date(a.net)-new Date(b.net));
+}
+const ext=(u,t,cls='btn ghost')=>`<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+function streamBtn(l,cls='btn'){const s=streams(l);
+  return s.nsf?ext(s.nsf.url,'Watch on NSF',cls):`<a class="${cls} ghost" href="${NSF}" target="_blank" rel="noopener" title="NSF hasn't posted this one yet">NSF streams</a>`}
+function tags(l){const [s,c]=status(l);let t=`<span class="tag ${c}">${esc(l.kind==='ev'?l.type?.name||'Event':s)}</span>`;
+  if(l.webcast_live)t+='<span class="tag live">Live now</span>';
+  if(moved[l.id])t+=`<span class="tag moved">Moved from ${esc(fmt(moved[l.id].from,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))}</span>`;
+  if(l.mission?.orbit?.abbrev)t+=`<span class="tag">${esc(l.mission.orbit.abbrev)}</span>`;
+  if(l.mission?.type)t+=`<span class="tag">${esc(l.mission.type)}</span>`;
+  if(l.probability!=null)t+=`<span class="tag">Weather ${esc(l.probability)}% go</span>`;
+  if(l.kind!=='ev'&&records(l).length)t+='<span class="tag rec">Record watch</span>';
+  return t}
+
+function renderOverview(list){
+  const days=[];for(let i=0;i<7;i++){const t=Date.now()+i*864e5;days.push({k:dayKey(t),t})}
+  const dated=list.filter(l=>!loose(l));
+  $('#week').innerHTML=days.map((d,i)=>{const ls=dated.filter(l=>dk(l)===d.k);
+    return `<div class="d${i?'':' today'}"><div class="dn">${i?esc(fmt(d.t,{weekday:'short'})):'Today'}</div><div class="dd">${esc(fmt(d.t,{month:'short',day:'numeric'}))}</div>
+     ${ls.map(l=>`<button class="chip ${status(l)[2]}" data-id="${esc(l.id)}"><b>${precise(l)?esc(fmt(l.net,{hour:'numeric',minute:'2-digit'})):'Time TBD'}</b>${l.kind==='ev'?esc(l.name):esc(rocketShort(l))+' · '+esc(mission(l))}</button>`).join('')||'<div class="dn" style="margin-top:8px">No launches</div>'}</div>`}).join('');
+  const firm=data.filter(l=>!loose(l)), by={};
+  firm.forEach(l=>by[provShort(l)]=(by[provShort(l)]||0)+1);
+  const rows=Object.entries(by).sort((a,b)=>b[1]-a[1]), max=rows[0]?.[1]||1;
+  $('#bars').innerHTML=rows.map(([p,n])=>`<div><span>${esc(p)}</span><i style="width:${n/max*100}%"></i><em>${n}</em></div>`).join('')||'<div class="info">No dated launches yet</div>';
+  const wk=firm.filter(l=>new Date(l.net)-Date.now()<7*864e5).length, usN=firm.filter(isUS).length, nsfN=firm.filter(l=>streams(l).nsf).length;
+  $('#stats').innerHTML=`<div><b>${firm.length}</b>dated launches</div><div><b>${wk}</b>this week</div><div><b>${usN}</b>from the US</div><div><b>${nsfN}</b>NSF streams posted</div><div><b>${events.filter(e=>!loose(e)).length}</b>other events</div>`;
+  renderNews();
+}
+
+const pct=(a,b)=>Math.max(0,Math.min(100,a/b*100));
+function records(l){const out=[],P=provShort(l),lsp=l.launch_service_provider||{},pad=l.pad||{};
+  const fleetMax=Math.max(0,...((stats?.fleet)||[]).map(b=>b.flights||0));
+  for(const b of boosters(l)){const n=b.launcher_flight_number,sn=bName(b),L=b.launcher||{};if(!sn||!n)continue;
+    if(fleetMax&&n>fleetMax)out.push(`${sn} would set a new booster record: ${ord(n)} flight (record is ${fleetMax})`);
+    else if(fleetMax&&n===fleetMax)out.push(`${sn} would tie the booster flight record: ${ord(n)} flight`);
+    else if(fleetMax&&n>=fleetMax-2)out.push(`${sn} closing in on the record: ${ord(n)} flight (record is ${fleetMax})`);
+    const ta=dur(b.turn_around_time),pb=dur(L.fastest_turnaround);if(ta>0&&pb>0&&ta<pb)out.push(`${sn} personal-best turnaround: ${durTxt(ta)} (was ${durTxt(pb)})`);
+    const ld=b.landing,loc=ld?.landing_location||{};if(ld?.attempt&&loc.successful_landings!=null&&(loc.successful_landings+1)%25===0)out.push(`Would be the ${ord(loc.successful_landings+1)} landing on ${loc.abbrev||loc.name}`);}
+  const pt=dur(l.pad_turnaround),pf=dur(pad.fastest_turnaround);if(pt>0&&pf>0&&pt<pf&&!/unknown/i.test(pad.name||''))out.push(`Pad turnaround record for ${pad.name}: ${durTxt(pt)} (was ${durTxt(pf)})`);
+  const firstOfProv=data.find(x=>prov(x)===prov(l)&&![3,4,7].includes(x.status?.id));
+  if(firstOfProv===l&&lsp.consecutive_successful_launches!=null){const n=lsp.consecutive_successful_launches+1;if(n%50===0)out.push(`${P}'s ${ord(n)} success in a row if it goes well`)}
+  const y=l.agency_launch_attempt_count_year;if(y&&y%25===0&&new Date(l.net).getUTCFullYear()===(stats?.Y||2026))out.push(`${P}'s ${ord(y)} launch of the year`);
+  if(l.orbital_launch_attempt_count_year&&l.orbital_launch_attempt_count_year%50===0)out.push(`The world's ${ord(l.orbital_launch_attempt_count_year)} orbital launch attempt this year`);
+  if(stats?.ly&&l.orbital_launch_attempt_count_year===stats.ly+1)out.push(`Breaks last year's total of ${stats.ly} orbital launches`);
+  if(l.pad_launch_attempt_count&&l.pad_launch_attempt_count%50===0&&!/unknown/i.test(pad.name||''))out.push(`${ord(l.pad_launch_attempt_count)} launch from ${pad.name}`);
+  return out}
+function renderStats(){
+  const firm=data.filter(l=>!loose(l)), Y=stats?.Y||new Date().getUTCFullYear();
+  // scoreboard
+  const ytd=stats?.ytd, lytd=stats?.lytd, ly=stats?.ly;
+  const y0=Date.UTC(Y,0,1), frac=(Date.now()-y0)/(Date.UTC(Y+1,0,1)-y0), proj=ytd?Math.round(ytd/frac):null, diff=ytd!=null&&lytd!=null?ytd-lytd:null;
+  const so={};for(const l of data){if(new Date(l.net).getUTCFullYear()!==Y||!l.agency_launch_attempt_count_year)continue;const k=provShort(l);so[k]=Math.min(so[k]??1e9,l.agency_launch_attempt_count_year-1)}
+  const sr=Object.entries(so).filter(([,n])=>n>0).sort((a,b)=>b[1]-a[1]).slice(0,8),smax=sr[0]?.[1]||1;
+  $('#score').innerHTML=(ytd==null?'<div class="info">Loading season stats…</div>':`<div class="bigs"><div><b>${ytd}</b>launches so far in ${Y}</div>
+    <div><b class="${diff>=0?'up':'down'}">${diff>=0?'+':''}${diff??'—'}</b>vs this date in ${Y-1} (${lytd??'—'})</div>
+    <div><b>~${proj}</b>projected ${Y} total</div><div><b>${ly??'—'}</b>${Y-1} full-year total</div></div>`)
+    +(sr.length?`<div class="bars">${sr.map(([p,n])=>`<div><span>${esc(p)}</span><i style="width:${pct(n,smax)}%"></i><em>${n}</em></div>`).join('')}</div><div class="info" style="font-size:12px">Launches so far this year by provider (providers with a launch coming up; China not shown)</div>`:'');
+  // records
+  const rl=data.filter(l=>!loose(l)).flatMap(l=>records(l).map(t=>[l,t]));
+  $('#records').innerHTML=rl.slice(0,10).map(([l,t])=>`<button class="rw" data-id="${esc(l.id)}">${esc(t)}<span>${esc(rocketShort(l))} · ${esc(mission(l))} · ${precise(l)?esc(fmt(l.net,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})):'date TBD'}</span></button>`).join('')||'<div class="info">No records on deck in the next 30 days.</div>';
+  // gantt
+  const now=Date.now(),end=now+72*3600e3,X=t=>pct(t-now,end-now);
+  const g=[...firm.filter(precise),...events.filter(precise)].filter(l=>{const t=new Date(l.net);return t>now-3600e3&&t<end}).sort((a,b)=>new Date(a.net)-new Date(b.net));
+  const ticks=[];{const d=new Date(now);let t=Math.ceil(now/(3600e3))*3600e3;for(;t<end;t+=3600e3){const h=+fmt(t,{hour:'numeric',hour12:false})%24;if(h%6===0)ticks.push([t,h===0])}}
+  $('#gantt').innerHTML=g.length?`<div class="gh"><div></div><div class="ax">${ticks.map(([t,m])=>`<span style="left:${X(t)}%">${m?esc(fmt(t,{weekday:'short'})):esc(fmt(t,{hour:'numeric'}))}</span>`).join('')}</div></div>`
+    +g.map(l=>{const t0=new Date(l.net).getTime(),ws=l.window_start?new Date(l.window_start).getTime():t0,we=l.window_end?new Date(l.window_end).getTime():t0;
+      return `<div class="gr" data-id="${esc(l.id)}"><div class="lb">${esc(fmt(t0,{weekday:'short',hour:'numeric',minute:'2-digit'}))} · ${esc(l.kind==='ev'?l.name:rocketShort(l)+' '+mission(l))}</div><div class="trk">${ticks.map(([t,m])=>`<i class="tk${m?' mid':''}" style="left:${X(t)}%"></i>`).join('')}
+      <i class="bar ${status(l)[2]}" style="left:${X(Math.max(ws,now))}%;width:${Math.max(.6,X(Math.min(we,end))-X(Math.max(ws,now)))}%"></i><i class="t0" style="left:${X(t0)}%"></i></div></div>`}).join('')
+    :'<div class="info">Nothing with a set time in the next 72 hours.</div>';
+  // fleet
+  const seenB=new Set(),rows=[];
+  for(const l of firm)for(const b of boosters(l)){const sn=bName(b);if(!sn||/unknown/i.test(sn)||seenB.has(sn))continue;seenB.add(sn);rows.push([l,b])}
+  rows.sort((a,b)=>(b[1].launcher_flight_number||0)-(a[1].launcher_flight_number||0));
+  const fm=Math.max(1,...(stats?.fleet||[]).map(b=>b.flights||0),...rows.map(r=>r[1].launcher_flight_number||0));
+  const pads={};for(const l of firm)for(const b of boosters(l)){const loc=b.landing?.landing_location;if(loc?.name&&loc.successful_landings!=null)pads[loc.abbrev||loc.name]=loc}
+  const leaders=(stats?.fleet||[]).filter(b=>b.status?.name==='active').slice(0,5);
+  $('#fleet').innerHTML=(rows.length?`<table class="tbl"><thead><tr><th>Booster</th><th>This flight</th><th class="hm">Landings</th><th class="hm">Turnaround</th><th>Next mission</th></tr></thead><tbody>${rows.map(([l,b])=>{const L=b.launcher||{},n=b.launcher_flight_number||0;
+      return `<tr data-id="${esc(l.id)}"><td><b>${esc(bName(b))}</b><div class="info" style="font-size:12px">${esc(rocketShort(l))}</div></td><td>${n?ord(n):'—'}<div class="meter"><i style="width:${pct(n,fm)}%"></i></div></td>
+      <td class="hm">${L.attempted_landings?esc(L.successful_landings)+' / '+esc(L.attempted_landings):'New'}</td><td class="hm">${dur(b.turn_around_time)>0?durTxt(dur(b.turn_around_time)):'—'}${dur(L.fastest_turnaround)>0?`<div class="info" style="font-size:12px">best ${durTxt(dur(L.fastest_turnaround))}</div>`:''}</td>
+      <td>${esc(mission(l))}<div class="info" style="font-size:12px">${precise(l)?esc(fmt(l.net,{month:'short',day:'numeric'})):'TBD'}${landTxt(b)?' · '+esc(landTxt(b)):''}</div></td></tr>`}).join('')}</tbody></table>`:'<div class="info">No named boosters in the next 30 days yet.</div>')
+    +(leaders.length?`<h4 style="margin:14px 0 6px;font-size:13px;color:var(--dim);font-weight:500">Most-flown active boosters</h4><div class="bars">${leaders.map(b=>`<div><span>${esc(b.serial_number)}</span><i style="width:${pct(b.flights,fm)}%"></i><em>${esc(b.flights)}</em></div>`).join('')}</div>`:'')
+    +(Object.keys(pads).length?`<h4 style="margin:14px 0 6px;font-size:13px;color:var(--dim);font-weight:500">Landing sites in use</h4><div class="bigs">${Object.entries(pads).map(([k,p])=>`<div><b>${esc(p.successful_landings)}</b>landings on ${esc(k)}${p.failed_landings?` (${esc(p.failed_landings)} failed)`:''}</div>`).join('')}</div>`:'');
+  // mix
+  const cnt=(arr,f)=>{const o={};arr.forEach(x=>{const k=f(x);o[k]=(o[k]||0)+1});return Object.entries(o).sort((a,b)=>b[1]-a[1])};
+  const purpose=l=>{const n=l.name,t=l.mission?.type||'';if(/starlink/i.test(n))return 'Starlink';if(/amazon leo|kuiper|oneweb|globalstar|ast |bluebird|sda tranche/i.test(n))return /sda/i.test(n)?'Military / government':'Other constellations';
+    if(/human|crew/i.test(t)||/crew/i.test(n))return 'Crew';if(/top secret|government|military/i.test(t))return 'Military / government';if(/science|planetary|astrophysics|heliophysics|astronomy/i.test(t))return 'Science';
+    if(/resupply|cargo/i.test(t))return 'Cargo';if(/test/i.test(t))return 'Test flights';if(/communications/i.test(t))return 'Communications';if(/technology|dedicated rideshare|rideshare/i.test(t))return 'Tech and rideshare';if(/suborbital/i.test(t))return 'Suborbital';return 'Other'};
+  const orb=l=>l.mission?.orbit?.abbrev&&l.mission.orbit.abbrev!=='N/A'?l.mission.orbit.abbrev:'Unknown';
+  const bar=rows2=>{const m=rows2[0]?.[1]||1;return `<div class="bars">${rows2.map(([k,n])=>`<div><span>${esc(k)}</span><i style="width:${pct(n,m)}%"></i><em>${n}</em></div>`).join('')}</div>`};
+  $('#mix').innerHTML=firm.length?`<h4>By purpose</h4>${bar(cnt(firm,purpose))}<h4>By orbit</h4>${bar(cnt(firm,orb))}`:'<div class="info">No dated launches yet.</div>';
+}
+function render(){
+  const ps=[...new Set(data.map(prov))].sort();
+  $('#provs').innerHTML=ps.map(p=>`<button class="tog" data-p="${esc(p)}" aria-pressed="${prefs.provs.includes(p)}">${esc(p)}</button>`).join('');
+  $('#tUS').setAttribute('aria-pressed',prefs.us);$('#tEv').setAttribute('aria-pressed',prefs.ev);$('#tShip').setAttribute('aria-pressed',prefs.ship);
+  const list=shown(), now=Date.now();
+  const next=list.filter(l=>l.kind!=='ev'&&precise(l)).find(l=>![3,4,7].includes(l.status?.id)&&new Date(l.net)>now-3*3600e3);
+  const hero=$('#hero');
+  if(next){hero.dataset.id=next.id;const bg=pic(next,true);hero.style.backgroundImage=bg?`url("${encodeURI(bg)}")`:'';
+    const lg=logo(next), bl=boostLine(next);
+    hero.innerHTML=`<div class="shade"></div><div class="in"><div><div class="label">${lg?`<img src="${esc(lg)}" alt="">`:''}Next launch · ${esc(prov(next))}</div><h2>${esc(mission(next))}</h2>
+      <div class="sub">${esc(rocket(next))} · ${esc(padTxt(next))}</div>${bl?`<div class="sub">${esc(bl)}</div>`:''}
+      <div class="tags">${tags(next)}</div><div class="btns">${streamBtn(next)}${next.flightclub_url?ext(next.flightclub_url,'Flight Club'):''}<button class="btn ghost">Details</button></div></div>
+      <div><div class="cd" id="count" data-net="${esc(next.net)}"></div>
+      <div class="sub" style="margin-top:8px">${esc(fmt(next.net,{weekday:'long',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}))}</div></div></div>`;
+  }else{delete hero.dataset.id;hero.style.backgroundImage='';hero.innerHTML=`<div class="in"><div class="empty">${data.length?'No launches match these filters.':'Waiting for launch data…'}</div></div>`}
+  tick();
+  renderOverview(list);
+  renderStats();
+  let out='',last='';
+  const dl=l=>dayOnly(l)?new Date(l.net).toLocaleString('en-US',{weekday:'long',month:'long',day:'numeric',timeZone:'UTC'}):fmt(l.net,{weekday:'long',month:'long',day:'numeric'});
+  const ordered=[...list.filter(l=>!loose(l)),...list.filter(loose)];
+  for(const l of ordered){const k=loose(l)?'loose':dk(l);
+    if(k!==last){last=k;out+=`<div class="day">${k==='loose'?'Date not locked in yet':esc(dl(l))}</div>`}
+    const im=pic(l), bl=l.kind==='ev'?'':boostLine(l);
+    if(l.kind==='ev'){const sv=streams(l);out+=`<div class="row ev" data-id="${esc(l.id)}" tabindex="0" role="button">
+      ${im?`<img class="thumb" src="${esc(im)}" alt="" loading="lazy">`:'<div class="thumb"></div>'}
+      <div class="time">${precise(l)?esc(fmt(l.net,{hour:'numeric',minute:'2-digit'})):loose(l)?esc(when(l)):'TBD'}<small>${precise(l)?'Pacific':loose(l)?'No earlier than':'Time TBD'}</small></div>
+      <div><div class="mis">${esc(l.name)}</div><div class="info">${esc(l.location||'')}</div><div class="tags">${tags(l)}</div></div>
+      <div class="go-b">${sv.nsf?ext(sv.nsf.url,'Watch on NSF','btn'):sv.other[0]?ext(sv.other[0].url,'Watch'):''}</div></div>`;continue}
+    out+=`<div class="row ${status(l)[2]}" data-id="${esc(l.id)}" tabindex="0" role="button">
+      ${im?`<img class="thumb" src="${esc(im)}" alt="" loading="lazy">`:'<div class="thumb"></div>'}
+      <div class="time">${precise(l)?esc(fmt(l.net,{hour:'numeric',minute:'2-digit'})):loose(l)?esc(when(l)):'TBD'}<small>${precise(l)?'Pacific':loose(l)?'No earlier than':'Time TBD'}</small></div>
+      <div><div class="mis">${esc(mission(l))}</div><div class="info">${esc(rocket(l))} · ${esc(provShort(l))} · ${esc(padTxt(l))}</div>${bl?`<div class="extra">${esc(bl)}</div>`:''}<div class="tags">${tags(l)}</div></div>
+      <div class="go-b">${streamBtn(l,'btn')}</div></div>`}
+  $('#list').innerHTML=out||(errMsg?`<div class="err">${esc(errMsg)}</div>`:`<div class="empty">${data.length?'No launches match these filters.':'Loading…'}</div>`);
+  meta();
+}
+function tick(){const c=$('#count');if(!c)return;let s=Math.round((new Date(c.dataset.net)-Date.now())/1e3);
+  const neg=s<0;s=Math.abs(s);const v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];const p=n=>String(n).padStart(2,'0');
+  c.innerHTML=(neg?[['T+','since liftoff']]:[]).concat([[v[0],'days'],[p(v[1]),'hrs'],[p(v[2]),'min'],[p(v[3]),'sec']]).map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}
+
+function newsFor(kind,id){const box=$('#dlgnews');if(!box)return;
+  fetch(`https://api.spaceflightnewsapi.net/v4/articles/?limit=6&${kind}=${encodeURIComponent(id)}`).then(r=>r.json()).then(j=>{
+    const a=j.results||[];if(!$('#dlgnews'))return;
+    $('#dlgnews').innerHTML=a.length?'<h3>In the news</h3>'+a.map(n=>`<a class="nl" href="${esc(n.url)}" target="_blank" rel="noopener">${n.image_url?`<img src="${esc(n.image_url)}" alt="" loading="lazy">`:''}<div>${esc(n.title)}<span>${esc(n.news_site)} · ${esc(ago(n.published_at))}</span></div></a>`).join(''):''}).catch(()=>{})}
+const ago=d=>{const m=Math.round((Date.now()-new Date(d))/60e3);return m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':fmt(d,{month:'short',day:'numeric'})};
+function renderNews(){
+  const ids=new Set(data.map(l=>l.id)), evIds=new Set(events.map(e=>e.eid));
+  let a=news;if(newsMode==='launch')a=a.filter(n=>(n.launches||[]).length||(n.events||[]).length);
+  $('#nAll').setAttribute('aria-pressed',newsMode==='all');$('#nLaunch').setAttribute('aria-pressed',newsMode==='launch');
+  $('#news').innerHTML=a.slice(0,16).map(n=>{const lk=(n.launches||[]).find(x=>ids.has(x.launch_id));
+    return `<a class="nw" href="${esc(n.url)}" target="_blank" rel="noopener">${n.image_url?`<img src="${esc(n.image_url)}" alt="" loading="lazy">`:'<div class="ph"></div>'}<div>${esc(n.title)}<span>${esc(n.news_site)} · ${esc(ago(n.published_at))}${lk?' · about an upcoming launch':''}</span></div></a>`}).join('')||'<div class="info">No news loaded yet.</div>'}
+function openEvent(e){
+  const s=streams(e), img=pic(e,true);
+  const tm=d=>d?esc(fmt(d,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'})):'—';
+  const links=[s.nsf&&[s.nsf.url,'NASASpaceflight stream'],...s.other.map(v=>[v.url,(pub(v)||'Stream')+(v.title?': '+v.title:'')]),
+    ...(e.info_urls||[]).map(u=>[u.url,u.title||u.source||'More info']),e.news_url&&[e.news_url,'News']].filter(Boolean);
+  const upd=(e.updates||[]).slice(0,5).map(u=>`<div class="upd">${esc(u.comment)}<span>${tm(u.created_on)}${u.created_by?' · '+esc(u.created_by):''}</span></div>`).join('');
+  $('#dlg').innerHTML=`<button class="close" aria-label="Close">×</button>${img?`<div class="img" style="background-image:url('${esc(encodeURI(img))}')"></div>`:'<div style="height:56px"></div>'}
+   <div class="body"><div class="tags">${tags(e)}</div><h2>${esc(e.name)}</h2><div class="info">${esc(e.location||'')}</div>
+   <div class="btns">${s.nsf?ext(s.nsf.url,'Watch on NSF','btn'):''}</div>
+   <div class="grid2"><div>When (Pacific)<b>${precise(e)?tm(e.net):'No earlier than '+esc(loose(e)?when(e):new Date(e.net).toLocaleString('en-US',{month:'long',day:'numeric',timeZone:'UTC'}))}</b></div>
+   <div>Type<b>${esc(e.type?.name||'Event')}</b></div>${e.duration&&dur(e.duration)?`<div>Expected length<b>${durTxt(dur(e.duration))}</b></div>`:''}</div>
+   <p>${esc(e.description||'')}</p>${upd?'<h3>Latest updates</h3>'+upd:''}<div id="dlgnews"></div>
+   ${links.length?`<h3>Links</h3><div class="links">${links.map(([u,t])=>ext(u,t,'')).join('')}</div>`:''}</div>`;
+  $('#dlg').showModal();$('#dlg').scrollTop=0;newsFor('event',e.eid)}
+function open(id){const ev=events.find(x=>x.id===id);if(ev)return openEvent(ev);const l=data.find(x=>String(x.id)===String(id));if(!l)return;
+  const s=streams(l), lsp=l.launch_service_provider||{}, pad=l.pad||{}, P=provShort(l), knownPad=!/unknown/i.test(pad.name||'');
+  const tm=d=>d?esc(fmt(d,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'})):'—';
+  const clock=d=>esc(fmt(d,{hour:'numeric',minute:'2-digit',second:'2-digit'}));
+  const winLen=l.window_start&&l.window_end?(new Date(l.window_end)-new Date(l.window_start))/1e3:null;
+  const facts=[
+    ['Launch (Pacific)',precise(l)?tm(l.net):'No earlier than '+esc(loose(l)?when(l):new Date(l.net).toLocaleString('en-US',{month:'long',day:'numeric',timeZone:'UTC'}))],
+    ['Window',winLen==null?'—':winLen<60?'Instantaneous':durTxt(winLen)],
+    ['Weather',l.probability!=null?esc(l.probability)+'% go':'No forecast yet'],
+    ['Orbit',esc(l.mission?.orbit?.name||'—')],
+    ['Mission type',esc(l.mission?.type||'—')],
+    ['Customer',esc((l.mission?.agencies||[]).map(a=>a.name).join(', ')||'—')]];
+  const rec=[
+    l.agency_launch_attempt_count_year&&[ord(l.agency_launch_attempt_count_year),`${esc(P)} launch of the year`],
+    l.orbital_launch_attempt_count_year&&[ord(l.orbital_launch_attempt_count_year),'orbital launch attempt worldwide this year'],
+    knownPad&&l.pad_launch_attempt_count&&[ord(l.pad_launch_attempt_count),'launch from this pad'],
+    knownPad&&dur(l.pad_turnaround)>0&&[durTxt(dur(l.pad_turnaround)),'pad turnaround since its last launch'],
+    lsp.consecutive_successful_launches!=null&&[esc(lsp.consecutive_successful_launches),`${esc(P)} successes in a row`],
+    lsp.total_launch_count!=null&&[esc(lsp.successful_launches)+' / '+esc(lsp.total_launch_count),`${esc(P)} successful / total launches`],
+    lsp.attempted_landings&&[esc(lsp.successful_landings)+' / '+esc(lsp.attempted_landings),`${esc(P)} successful / attempted landings`]].filter(Boolean);
+  const bs=boosters(l).map(b=>{const L=b.launcher||{},ld=b.landing||{},loc=ld.landing_location||ld.location||{};
+    return `<dl><dt>Booster</dt><dd>${esc(bName(b)||'TBD')}${b.reused?' (flight-proven)':b.reused===false?' (new)':''}</dd>
+    ${b.launcher_flight_number?`<dt>This flight</dt><dd>${ord(b.launcher_flight_number)} flight of this booster</dd>`:''}
+    ${b.turn_around_time&&dur(b.turn_around_time)!=null?`<dt>Turnaround</dt><dd>${durTxt(dur(b.turn_around_time))} since its last flight${b.previous_flight?.name?' ('+esc(b.previous_flight.name.split('|')[1]?.trim()||b.previous_flight.name)+')':''}</dd>`:''}
+    ${L.attempted_landings?`<dt>Track record</dt><dd>${esc(L.successful_landings)} of ${esc(L.attempted_landings)} landings successful</dd>`:''}
+    ${b.landing?`<dt>Landing</dt><dd>${ld.attempt===false?'No landing attempt':esc(loc.name||'TBD')+(ld.type?.name?' · '+esc(ld.type.name):'')+(ld.downrange_distance?' · '+esc(ld.downrange_distance)+' km downrange':'')}${loc.successful_landings!=null?`<br><span class="info">${esc(loc.successful_landings)} successful landings on ${esc(loc.abbrev||loc.name)} so far</span>`:''}</dd>`:''}</dl>`}).join('');
+  const tl=(l.timeline||[]).map(e=>({s:dur(e.relative_time),n:e.type?.abbrev||'',d:e.type?.description||''})).filter(e=>e.s!=null);
+  if(tl.length&&!tl.some(e=>e.s===0))tl.push({s:0,n:'Liftoff',d:''});
+  tl.sort((a,b)=>a.s-b.s);
+  const t0=new Date(l.net).getTime();
+  const tlHtml=tl.length?`<h3>Mission timeline</h3><div class="tl">${tl.map(e=>`<div class="${e.s===0?'t0':''}"><b>${tPlus(e.s)}</b>${esc(e.n)}<span>${precise(l)?clock(t0+e.s*1e3)+' Pacific':''}${precise(l)&&e.d&&e.d!==e.n?' · ':''}${e.d&&e.d!==e.n?esc(e.d):''}</span></div>`).join('')}</div>`:'';
+  const links=[s.nsf&&[s.nsf.url,'NASASpaceflight stream'],...s.other.map(v=>[v.url,(pub(v)||'Stream')+(v.title?': '+v.title:'')]),
+    !s.nsf&&[NSF,'NSF live streams page'],l.flightclub_url&&[l.flightclub_url,'Flight Club: trajectory and live telemetry'],
+    ...(l.info_urls||[]).map(u=>[u.url,u.title||u.source||'More info']),
+    pad.latitude&&[`https://www.google.com/maps?q=${pad.latitude},${pad.longitude}`,'Pad on Google Maps'],
+    pad.wiki_url&&[pad.wiki_url,'Pad on Wikipedia'],lsp.wiki_url&&[lsp.wiki_url,(lsp.name||'Provider')+' on Wikipedia']].filter(Boolean);
+  const upd=(l.updates||[]).slice(0,5).map(u=>`<div class="upd">${esc(u.comment)}<span>${tm(u.created_on)}${u.created_by?' · '+esc(u.created_by):''}${u.info_url?' · '+ext(u.info_url,'source',''):''}</span></div>`).join('');
+  const img=pic(l,true), patch=(l.mission_patches||[])[0]?.image_url;
+  $('#dlg').innerHTML=`<button class="close" aria-label="Close">×</button>${img?`<div class="img" style="background-image:url('${esc(encodeURI(img))}')"></div>`:'<div style="height:56px"></div>'}
+   <div class="body"><div class="tags">${tags(l)}</div>
+   <div style="display:flex;gap:14px;align-items:center">${patch?`<img src="${esc(patch)}" alt="Mission patch" style="width:64px;height:64px;object-fit:contain">`:''}<div><h2>${esc(mission(l))}</h2>
+   <div class="info">${esc(rocket(l))} · ${esc(prov(l))} · ${esc(padTxt(l))}</div></div></div>
+   <div class="btns">${streamBtn(l)}${l.flightclub_url?ext(l.flightclub_url,'Track on Flight Club'):''}</div>
+   <div class="grid2">${facts.map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('')}</div>
+   ${precise(l)&&l.window_start?`<div class="info">Window opens ${tm(l.window_start)}, closes ${tm(l.window_end)}</div>`:''}
+   ${l.weather_concerns?`<div class="info">Weather concerns: ${esc(l.weather_concerns)}</div>`:''}
+   <h3>The mission</h3><p>${esc(l.mission?.description||'No mission description yet.')}</p>
+   ${bs?`<h3>Booster and landing</h3>${bs}`:''}
+   ${tlHtml}
+   ${records(l).length?`<h3>Record watch</h3>${records(l).map(t=>`<div class="rw" style="cursor:default">${esc(t)}</div>`).join('')}`:''}
+   ${rec.length?`<h3>By the numbers</h3><div class="grid2">${rec.map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('')}</div>`:''}
+   ${upd?'<h3>Latest updates</h3>'+upd:''}
+   <h3>The pad</h3><div>${esc(padTxt(l))}${knownPad&&pad.total_launch_count?` · ${esc(pad.total_launch_count)} launches all-time`:''}</div>
+   ${pad.map_image?`<img class="padmap" src="${esc(pad.map_image)}" alt="Map of the launch pad" loading="lazy">`:''}
+   <div id="dlgnews"></div>
+   <h3>Links</h3><div class="links">${links.map(([u,t])=>ext(u,t,'')).join('')}</div></div>`;
+  $('#dlg').showModal();$('#dlg').scrollTop=0;newsFor('launch',l.id)}
+
+const pick=e=>{if(e.target.closest('a'))return;const r=e.target.closest('[data-id]');if(r)open(r.dataset.id)};
+$('#list').addEventListener('click',pick);$('#stats2').addEventListener('click',pick);$('#week').addEventListener('click',pick);
+$('#list').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('row'))open(e.target.dataset.id)});
+$('#hero').addEventListener('click',e=>{if(!e.target.closest('a')&&$('#hero').dataset.id)open($('#hero').dataset.id)});
+$('#hero').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target===$('#hero')&&$('#hero').dataset.id)open($('#hero').dataset.id)});
+$('#dlg').addEventListener('click',e=>{if(e.target.closest('.close')||e.target===$('#dlg'))$('#dlg').close()});
+$('#provs').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=b.dataset.p,i=prefs.provs.indexOf(p);i<0?prefs.provs.push(p):prefs.provs.splice(i,1);save('sc.prefs',prefs);render()});
+$('#tUS').onclick=()=>{prefs.us=!prefs.us;save('sc.prefs',prefs);render()};
+$('#tEv').onclick=()=>{prefs.ev=!prefs.ev;save('sc.prefs',prefs);render()};
+$('#nAll').onclick=()=>{newsMode='all';renderNews()};$('#nLaunch').onclick=()=>{newsMode='launch';renderNews()};
+$('#tShip').onclick=()=>{prefs.ship=!prefs.ship;save('sc.prefs',prefs);render()};
+$('#refresh').onclick=()=>{if(Date.now()-fetchedAt<60e3){$('#meta').textContent='Just checked, try again in a minute.';return}refresh(true)};
+$('#q').addEventListener('input',render);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()>=nextAt)refresh()});
+setInterval(tick,1000);
+refresh();side();
+}
+</script>
+</body>
+</html>
