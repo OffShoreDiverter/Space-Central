@@ -1,6 +1,6 @@
 # Space Central
 
-Cooper's space pages, hosted on GitHub Pages at https://offshorediverter.github.io/space-central/
+Cooper's space pages, hosted on GitHub Pages at https://offshorediverter.github.io/Space-Central/
 
 - `index.html`: home screen with the next launch countdown and links to both pages
 - `launches.html`: upcoming launches worldwide (China excluded), Pacific time, NSF streams
