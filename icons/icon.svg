@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="70%" cy="20%" r="90%">
+      <stop offset="0" stop-color="#1b2a5c"/>
+      <stop offset="1" stop-color="#070b18"/>
+    </radialGradient>
+    <linearGradient id="pl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5ee0ff"/>
+      <stop offset="1" stop-color="#2c4790"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="120" cy="130" r="5" fill="#e9eefc"/>
+  <circle cx="400" cy="110" r="4" fill="#e9eefc" opacity=".8"/>
+  <circle cx="420" cy="380" r="5" fill="#e9eefc" opacity=".7"/>
+  <circle cx="95" cy="390" r="3.5" fill="#e9eefc" opacity=".7"/>
+  <circle cx="256" cy="262" r="92" fill="url(#pl)"/>
+  <ellipse cx="256" cy="262" rx="160" ry="52" fill="none" stroke="#e9eefc" stroke-width="12" transform="rotate(-24 256 262)" stroke-dasharray="330 90" stroke-dashoffset="-40"/>
+  <g transform="translate(378 160) rotate(42)">
+    <path d="M0-34c10 10 14 26 14 44v16h-28V10c0-18 4-34 14-44z" fill="#e9eefc"/>
+    <path d="M-14 14l-10 16h10zM14 14l10 16h-10z" fill="#ff7a6b"/>
+    <path d="M-7 28h14l-7 16z" fill="#ffd166"/>
+  </g>
+</svg>
