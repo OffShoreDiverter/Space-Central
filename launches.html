@@ -320,8 +320,9 @@ async function side(){
       ytd:await getCached('sc.ytd',P+`&net__gte=${Y}-01-01T00:00:00Z`,H,cnt),
       lytd:await getCached('sc.lytd',P+`&net__gte=${Y-1}-01-01T00:00:00Z&net__lte=${Y-1}-${md}T23:59:59Z`,24*H,cnt),
       ly:await getCached('sc.ly',P+`&net__gte=${Y-1}-01-01T00:00:00Z&net__lte=${Y-1}-12-31T23:59:59Z`,24*7*H,cnt)};}
-  render();setTimeout(side,NEWS_EVERY);
+  render();setTimeout(()=>{if(document.hidden)sidePending=true;else side()},NEWS_EVERY);
 }
+let sidePending=false;
 function schedule(t){nextAt=t;clearTimeout(timer);timer=setTimeout(()=>{if(!document.hidden)refresh()},Math.max(1e3,t-Date.now()));meta()}
 function use(r,t){data=(r||[]).filter(l=>!isChina(l));fetchedAt=t;render()}
 function meta(){$('#meta').textContent=errMsg||(fetchedAt?`Updated ${fmt(fetchedAt,{hour:'numeric',minute:'2-digit'})} · next check ${fmt(nextAt,{hour:'numeric',minute:'2-digit'})}`:'')}
@@ -561,7 +562,8 @@ $('#nAll').onclick=()=>{newsMode='all';renderNews()};$('#nLaunch').onclick=()=>{
 $('#tShip').onclick=()=>{prefs.ship=!prefs.ship;save('sc.prefs',prefs);render()};
 $('#refresh').onclick=()=>{if(Date.now()-fetchedAt<60e3){$('#meta').textContent='Just checked, try again in a minute.';return}refresh(true)};
 $('#q').addEventListener('input',render);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()>=nextAt)refresh()});
+// Only talk to the servers while the page is on screen. Coming back catches up on anything overdue.
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(Date.now()>=nextAt)refresh();if(sidePending){sidePending=false;side()}});
 $('#mini').addEventListener('click',()=>{if($('#mini').dataset.id)open($('#mini').dataset.id)});
 $('#mini').addEventListener('keydown',e=>{if(e.key==='Enter'&&$('#mini').dataset.id)open($('#mini').dataset.id)});
 if('IntersectionObserver' in window)new IntersectionObserver(([e])=>$('#mini').classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0)).observe($('#hero'));

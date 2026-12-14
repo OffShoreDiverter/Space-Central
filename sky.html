@@ -1517,10 +1517,12 @@ async function main(){
   tb('mLock',v=>{v?map.dragging.enable():map.dragging.disable();$('mLock').textContent=v?'Done moving':'Move map'});
   setInterval(tick,1000);setInterval(drawNight,60e3);
   setInterval(()=>{renderNextPass();},30e3);
-  setInterval(async()=>{const k0=TONIGHT&&+TONIGHT.sunrise;await loadWeather();renderTonight();renderShowers();if(+TONIGHT.sunrise!==k0){setupSlider();computePlanets();renderSky()}$('meta').textContent='Updated '+tm(new Date())},30*60e3);
-  setInterval(loadAurora,15*60e3);
-  setInterval(()=>{const old=sel;refreshSats().then(()=>select(old))},3*3600e3);
-  setInterval(()=>{if(passState==='err')refreshSats()},15*60e3);
+  // Network refreshes only run while the page is on screen; when you come back to it, anything overdue runs right away.
+  const bg=(fn,ms)=>{let last=Date.now();const run=()=>{last=Date.now();fn()};setInterval(()=>{if(!document.hidden)run()},ms);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>=ms)run()})};
+  bg(async()=>{const k0=TONIGHT&&+TONIGHT.sunrise;await loadWeather();renderTonight();renderShowers();if(+TONIGHT.sunrise!==k0){setupSlider();computePlanets();renderSky()}$('meta').textContent='Updated '+tm(new Date())},30*60e3);
+  bg(loadAurora,15*60e3);
+  bg(()=>{const old=sel;refreshSats().then(()=>select(old))},3*3600e3);
+  bg(()=>{if(passState==='err')refreshSats()},15*60e3);
   $('meta').textContent='Updated '+tm(new Date());
 }
 main().catch(e=>{console.error(e);$('meta').textContent='Something went wrong: '+e.message});
