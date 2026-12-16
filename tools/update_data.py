@@ -8,6 +8,8 @@ Runs hourly from GitHub Actions. Sources (all free, no keys):
   - JPL Horizons: positions and speeds of planets and deep-space probes.
   - CelesTrak: satellite orbits (ISS, Tiangong, famous satellites) and
     constellation counts. Refreshed at most every 6 hours, as CelesTrak asks.
+  - Spaceflight News API: the latest headline for each deep-space probe,
+    every 6 hours.
 
 Every item keeps its last good value if a fetch fails.
 """
@@ -77,7 +79,20 @@ def slim_launch(l):
         "country": (pad.get("country") or {}).get("alpha_2_code") if isinstance(pad.get("country"), dict) else None,
         "url": "https://www.nextspaceflight.com/launches/?search=" + urllib.parse.quote(l.get("name") or ""),
         "slug": l.get("slug"),
+        "video": video(l),
+        "live": bool(l.get("webcast_live")),
     }
+
+
+def video(l):
+    """First webcast link, if Launch Library lists one (https only)."""
+    vids = l.get("vid_urls") or l.get("vidURLs") or []
+    vids = sorted((v for v in vids if isinstance(v, dict)), key=lambda v: v.get("priority") or 99)
+    for v in vids:
+        u = v.get("url") or ""
+        if u.startswith("https://"):
+            return u
+    return None
 
 
 # ---------- Launch Library 2 tasks ----------
@@ -135,6 +150,12 @@ def t_crewed(hub):
 def t_recent(hub):
     d = getj(f"{LL2}/launches/previous/?limit=60&mode=normal")
     hub["recent"] = [slim_launch(l) for l in d.get("results", [])]
+
+
+def t_next_launches(hub):
+    """The next launches worldwide, for the Coming up list."""
+    d = getj(f"{LL2}/launches/upcoming/?limit=12&mode=normal")
+    hub["next_launches"] = [slim_launch(l) for l in d.get("results", [])]
 
 
 def t_starship(hub):
@@ -307,6 +328,56 @@ def t_celestrak(hub, curated):
         raise RuntimeError("; ".join(errs))
 
 
+def t_famous_new(hub, curated):
+    """Fetch orbits for famous satellites just added to curated.json, without waiting 6 hours."""
+    fam = dict(hub.get("famous") or {})
+    errs = []
+    for f in curated["famous"]:
+        if f["id"] in fam or f.get("group"):
+            continue
+        try:
+            g = getj(f"{CT}?CATNR={f['norad']}&FORMAT=json")
+            fam[f["id"]] = {"omm": omm(g[0]) if g else None}
+        except Exception as e:
+            errs.append(f"{f['id']}: {e}")
+        time.sleep(2)
+    hub["famous"] = fam
+    if errs:
+        raise RuntimeError("; ".join(errs))
+
+
+# ---------- Spaceflight News API ----------
+
+SNAPI = "https://api.spaceflightnewsapi.net/v4/articles/"
+
+
+def t_news(hub, curated):
+    """Latest headline for each probe, matched on its name so a loose search can't pick the wrong story."""
+    news = dict(hub.get("news") or {})
+    errs = []
+    for p in curated["probes"]:
+        q, pat = p.get("news_q"), p.get("news_match")
+        if not q:
+            continue
+        try:
+            d = getj(SNAPI + "?" + urllib.parse.urlencode({"search": q, "limit": 10, "ordering": "-published_at"}))
+            hit = None
+            for a in d.get("results", []):
+                text = (a.get("title") or "") + " " + (a.get("summary") or "")
+                if (not pat or re.search(pat, text, re.I)) and (a.get("url") or "").startswith("https://"):
+                    hit = {"title": a.get("title"), "url": a.get("url"),
+                           "site": a.get("news_site"), "date": a.get("published_at")}
+                    break
+            if hit:
+                news[p["id"]] = hit
+        except Exception as e:
+            errs.append(f"{p['id']}: {e}")
+        time.sleep(1)
+    hub["news"] = news
+    if errs:
+        raise RuntimeError("; ".join(errs))
+
+
 # ---------- runner ----------
 
 def main():
@@ -318,7 +389,8 @@ def main():
     meta = hub.setdefault("_fetched", {})
     errors = {}
 
-    ll2 = [("stations", 1, t_stations), ("astronauts", 3, t_astronauts),
+    ll2 = [("next_launches", 1, t_next_launches),
+           ("stations", 1, t_stations), ("astronauts", 3, t_astronauts),
            ("crewed", 3, t_crewed), ("recent", 3, t_recent), ("starship", 6, t_starship)]
     for rk in ROCKETS:
         ll2 += [(f"stats:{rk['id']}", 8, mk_stats(rk)),
@@ -341,7 +413,7 @@ def main():
             errors[key] = str(e)[:300]
         time.sleep(1)
 
-    for key, hours, fn in [("horizons", 6, t_horizons), ("celestrak", 6, t_celestrak)]:
+    for key, hours, fn in [("horizons", 6, t_horizons), ("celestrak", 6, t_celestrak), ("news", 6, t_news)]:
         if age_h(meta, key) >= hours:
             try:
                 fn(hub, curated)
@@ -349,6 +421,12 @@ def main():
             except Exception as e:
                 errors[key] = str(e)[:600]
                 meta[key] = NOW.isoformat()  # partial data kept; don't hammer the source
+
+    if any(f["id"] not in (hub.get("famous") or {}) and not f.get("group") for f in curated["famous"]):
+        try:
+            t_famous_new(hub, curated)
+        except Exception as e:
+            errors["famous_new"] = str(e)[:600]
 
     hub["updated"] = NOW.isoformat()
     hub["_errors"] = errors

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Space Central</title>
-<meta name="description" content="US missions in flight, satellites, an all-time rocket scoreboard, a hall of fame and a worldwide records feed.">
+<meta name="description" content="Launch countdowns, US missions in flight, satellites, an all-time rocket scoreboard and a worldwide records feed.">
 <meta name="theme-color" content="#060a14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -26,12 +26,12 @@ header{padding:20px max(16px,env(safe-area-inset-left,0px)) 0;max-width:1100px;m
 header .mock{display:inline-block;font-size:13px;color:#111;background:var(--warn);border-radius:6px;padding:2px 8px;font-weight:600}
 h1{font:700 clamp(34px,7vw,52px)/1.05 var(--hd);margin:10px 0 4px;letter-spacing:.3px}
 header p{margin:0;color:var(--dim);font-size:15px}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:rgba(8,12,24,.96);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);backdrop-filter:blur(8px)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:rgba(8,12,24,.96);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);backdrop-filter:blur(8px)}
 nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;color:var(--dim);text-decoration:none;font-size:12px;font-weight:500;white-space:nowrap}
 nav a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8}
 nav a[aria-current]{color:var(--acc)}
 nav a:focus-visible{outline:2px solid var(--ice);outline-offset:-4px}
-@media(min-width:760px){body{padding-bottom:40px}nav{position:sticky;top:0;bottom:auto;max-width:1100px;margin:16px auto 0;border:0;border-bottom:1px solid var(--line);grid-template-columns:repeat(5,max-content);gap:8px;padding:0 16px;background:var(--bg)}nav a{flex-direction:row;gap:8px;font-size:16px;padding:0 12px}nav a[aria-current]{box-shadow:inset 0 -3px var(--acc)}}
+@media(min-width:760px){body{padding-bottom:40px}nav{position:sticky;top:0;bottom:auto;max-width:1100px;margin:16px auto 0;border:0;border-bottom:1px solid var(--line);grid-template-columns:repeat(4,max-content);gap:8px;padding:0 16px;background:var(--bg)}nav a{flex-direction:row;gap:8px;font-size:16px;padding:0 12px}nav a[aria-current]{box-shadow:inset 0 -3px var(--acc)}}
 main{max-width:1100px;margin:auto;padding:0 16px}
 section{display:none;padding-top:18px}section.on{display:block}
 h2{font:600 30px/1.05 var(--hd);margin:26px 0 4px}
@@ -145,6 +145,41 @@ header{padding-top:calc(20px + env(safe-area-inset-top,0px))}
 .passes{display:grid;gap:6px;margin-top:10px;font-size:14px}
 .passes div{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:6px}
 .passes span{color:var(--dim)}
+/* what's new, countdowns, show more */
+.since{font-size:14px;margin-top:10px;padding:8px 12px;background:var(--pan2);border:1px solid var(--line);border-radius:10px;display:inline-block}
+.since a{color:var(--acc);font-weight:600;text-decoration:none}
+.new{display:inline-block;font:700 12px/1 Inter,sans-serif;color:#140800;background:var(--acc);border-radius:6px;padding:3px 6px;vertical-align:2px;margin-right:6px}
+nav a{position:relative}
+nav a.has-new::after{content:"";position:absolute;top:9px;left:calc(50% + 10px);width:8px;height:8px;border-radius:50%;background:var(--acc)}
+@media(min-width:760px){nav a.has-new::after{top:14px;left:auto;right:2px}}
+.tick{font:700 28px/1.1 var(--hd);color:var(--acc);margin-top:4px;font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.watch{display:inline-block;margin-top:8px;font-size:14px;font-weight:600}
+.badge.up{background:var(--pan2);color:var(--ink);font-size:16px}
+.badge.hs{background:#2f4a78;color:var(--ink);font-size:16px}
+.rec .meta .dot{width:8px;height:8px;box-shadow:none;margin-right:4px;vertical-align:0}
+details.more{margin-top:26px}
+details.more>summary{cursor:pointer;list-style:none;font:600 24px/1.1 var(--hd);padding:12px 16px;background:var(--pan);border:1px solid var(--line);border-radius:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px}
+details.more>summary::-webkit-details-marker,details.fl>summary::-webkit-details-marker,details.about>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:"Show";font:500 14px Inter,sans-serif;color:var(--ice);flex:none}
+details.more[open]>summary::after{content:"Hide"}
+details.more[open]>summary{margin-bottom:14px}
+details.more>summary:focus-visible,details.fl>summary:focus-visible,details.about>summary:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+details.fl{display:block}
+details.fl>summary{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;cursor:pointer;list-style:none}
+.fl .tap{font-size:13px;color:var(--ice)}
+details.fl[open] .tap{display:none}
+.fl .story{margin:8px 0 2px 64px;font-size:14px;color:var(--dim)}
+.fl.nxt{border-color:var(--acc);background:linear-gradient(90deg,#2a1608 0%,var(--pan) 70%)}
+.fl.nxt .no{color:var(--acc)}
+.fl.nxt .story{margin-left:0}
+details.about{margin:10px 16px 0}
+details.about>summary{cursor:pointer;list-style:none;font-size:13px;color:var(--ice);min-height:24px}
+details.about .news{margin:4px 0 0}
+.latest{border-top:1px solid var(--line);padding-top:10px}
+.latest a{color:var(--ink);font-weight:500}
+.latest .src{display:block;font-size:12px;color:var(--dim);margin-top:2px}
+.pcard.feat{border-color:var(--acc)}
+.pick{font-size:13px;color:var(--acc);font-weight:600}
 </style>
 </head>
 <body>
@@ -152,18 +187,22 @@ header{padding-top:calc(20px + env(safe-area-inset-top,0px))}
   <h1>Space Central</h1>
   <p>US missions, satellites and rockets, all time.</p>
   <div class="upd" id="upd">Loading live data…</div>
+  <div class="since" id="since" hidden></div>
 </header>
 
 <nav id="tabs">
   <a href="#missions" data-t="missions"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-25 12 12)"/></svg>Missions</a>
   <a href="#satellites" data-t="satellites"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="6" height="6" transform="rotate(45 12 12)"/><path d="M4 4l4 4M16 16l4 4M2 8l6-6M16 22l6-6"/><path d="M17 3a4 4 0 0 1 4 4"/></svg>Satellites</a>
   <a href="#scoreboard" data-t="scoreboard"><svg viewBox="0 0 24 24"><path d="M12 2c3 3 4 7 4 11l-2 4h-4l-2-4c0-4 1-8 4-11z"/><path d="M8 14l-3 3v3l4-2M16 14l3 3v3l-4-2"/></svg>Scoreboard</a>
-  <a href="#hall-of-fame" data-t="hall-of-fame"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8"/></svg>Hall of fame</a>
   <a href="#records" data-t="records"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Records</a>
 </nav>
 
 <main>
 <section id="missions">
+  <h2>Coming up</h2>
+  <p class="sub">The next launches worldwide, counting down live. Times are Pacific.</p>
+  <div class="feed" id="upnext"></div>
+
   <h2>Who's on the space station</h2>
   <p class="sub">Who is on the space station, how long they have been up and the next crewed launch.</p>
   <div class="card">
@@ -176,7 +215,7 @@ header{padding-top:calc(20px + env(safe-area-inset-top,0px))}
   </div>
 
   <h2>Deep space</h2>
-  <p class="sub">Where America's probes are right now, how they're doing and what's next for each one.</p>
+  <p class="sub">Where America's probes are right now, their latest news and what's next for each one.</p>
   <div class="card map"><svg id="sol" viewBox="0 0 400 400" role="img" aria-label="Top-down map of the solar system with probe positions"></svg>
     <p class="mcap">Planet spacing is squeezed so everything fits. Probes beyond Neptune sit far off the edge, so arrows point to them. Positions from NASA JPL Horizons.</p></div>
   <div class="grid" id="probes" style="margin-top:14px"></div>
@@ -198,9 +237,10 @@ header{padding-top:calc(20px + env(safe-area-inset-top,0px))}
     <div class="legend2"><span><i style="background:var(--acc)"></i>ISS</span><span><i style="background:var(--ice)"></i>Tiangong</span><span><i style="background:#fff"></i>Tigard</span></div></div>
   <div class="grid" id="pass" style="margin-top:14px"></div>
 
-  <h2>Famous satellites</h2>
-  <p class="sub">The workhorses: what each one does, how old it is and how high it flies.</p>
+  <h2>Satellite of the day</h2>
+  <p class="sub">A different famous satellite every day: what it does and where it is right now.</p>
   <div class="grid" id="fam"></div>
+  <details class="more" id="fam-more"><summary>All famous satellites</summary><div class="grid" id="fam-all"></div></details>
 
   <h2>New this month</h2>
   <p class="sub">Satellites and missions launched worldwide in the last 30 days, leaving out the big constellation batches.</p>
@@ -213,17 +253,19 @@ header{padding-top:calc(20px + env(safe-area-inset-top,0px))}
   <div class="grid" id="board"></div>
 
   <h2>Starship flight by flight</h2>
-  <p class="sub">What each flight set out to do, and what happened to the booster and the ship.</p>
+  <p class="sub">The next flight with a live countdown, then every flight so far. Tap a flight to read what happened.</p>
   <div class="ss" id="ss"></div>
-</section>
 
-<section id="hall-of-fame">
-  <h2>Hall of fame</h2>
-  <p class="sub">Retired US rockets and their career stats, from Mercury to Delta IV Heavy.</p>
-  <div class="grid hof" id="hof"></div>
+  <details class="more" id="hall-of-fame"><summary>Hall of fame: retired US rockets</summary>
+  <p class="sub">Career stats from Mercury to Delta IV Heavy.</p>
+  <div class="grid hof" id="hof"></div></details>
 </section>
 
 <section id="records">
+  <h2>This week in space history</h2>
+  <p class="sub">What happened on these days in past years, and the next anniversary coming up.</p>
+  <div class="feed" id="hist"></div>
+
   <h2>Records feed</h2>
   <p class="sub">Firsts, records and milestones from rockets worldwide, newest first.</p>
   <div class="flt" id="flt">
@@ -236,7 +278,7 @@ header{padding-top:calc(20px + env(safe-area-inset-top,0px))}
   <p class="note" style="color:var(--dim)">Hand-picked entries, plus automatic ones when a US rocket reaches a round number of launches.</p>
 </section>
 </main>
-<footer>Data: <a href="https://thespacedevs.com/llapi">Launch Library 2</a>, <a href="https://ssd.jpl.nasa.gov/horizons/">NASA JPL Horizons</a> and <a href="https://celestrak.org">CelesTrak</a>, refreshed hourly.</footer>
+<footer>Data: <a href="https://thespacedevs.com/llapi">Launch Library 2</a>, <a href="https://ssd.jpl.nasa.gov/horizons/">NASA JPL Horizons</a>, <a href="https://celestrak.org">CelesTrak</a> and <a href="https://spaceflightnewsapi.net">Spaceflight News API</a>, refreshed hourly.</footer>
 
 <script src="vendor/satellite.js"></script>
 <script>
@@ -255,6 +297,20 @@ const fmtNet=s=>{if(!s)return '';const d=new Date(s);return d.toLocaleString('en
 const fmtWhen=d=>d.toLocaleString('en-US',{timeZone:TZ,weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
 const cdTxt=n=>n>=730?Math.round(n/365.25)+' yrs':n>=60?Math.round(n/30.4)+' mo':n===0?'Today':n+(n===1?' day':' days');
 const ago=s=>{const m=Math.round((Date.now()-new Date(s))/6e4);return m<2?'just now':m<90?m+' min ago':Math.round(m/60)+' h ago'};
+const agoL=t=>{const m=Math.round((Date.now()-t)/6e4);return m<90?m+' minutes ago':m<36*60?Math.round(m/60)+' hours ago':Math.round(m/1440)+' days ago'};
+const ymd=d=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+const pl=(n,w)=>n+' '+w+(n===1?'':'s');
+// live countdowns: any element with data-net ticks every second
+const cdLive=ms=>{if(ms<=0)return 'Launch time reached';const s=Math.floor(ms/1e3),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60,p=n=>String(n).padStart(2,'0');return 'T-'+(d?d+'d ':'')+p(h)+':'+p(m)+':'+p(x)};
+const tick=()=>{for(const e of document.querySelectorAll('[data-net]'))e.textContent=cdLive(new Date(e.dataset.net)-Date.now())};
+setInterval(tick,1000);
+const firm=l=>[1,5,6].includes(l.status_id);
+const stTxt=l=>({1:'Go for launch',2:'Date not set',5:'On hold',6:'In flight',8:'Date not confirmed'})[l.status_id]||l.status||'Planned';
+const stDot=l=>({1:'',2:'g',5:'w',6:'live',8:'w'})[l.status_id]??'g';
+const watch=l=>l.video&&/^https:\/\//.test(l.video)?`<a class="watch" href="${esc(l.video)}" target="_blank" rel="noopener">${l.live?'Watch live now':'Webcast'}</a>`:'';
+// what's new since the last visit
+let NEW={launch:new Set(),rec:new Set(),crew:new Set(),ss:new Set(),news:new Set()};
+const NB='<span class="new">New</span>';
 
 function rk(o){
   const W=76,H=150,cx=38,bw=(o.w||.5)*22+8,top=o.top||14,bot=H-14;
@@ -297,6 +353,7 @@ const PI={
  ps:`<ellipse cx="34" cy="42" rx="8" ry="24" fill="#f2f4f7"/><ellipse cx="36" cy="42" rx="6" ry="22" fill="#cfd5de"/><rect x="40" y="36" width="20" height="12" fill="#bfa36a"/><rect x="52" y="26" width="16" height="6" fill="#2a56c6"/><rect x="52" y="52" width="16" height="6" fill="#2a56c6"/><circle cx="18" cy="42" r="5" fill="#ffb020" opacity=".8"/>`,
  ec:`<rect x="4" y="36" width="30" height="12" fill="#2a56c6"/><rect x="50" y="36" width="30" height="12" fill="#2a56c6"/><path d="M4 42h30M50 42h30" stroke="#5b85e6"/><rect x="34" y="30" width="16" height="26" fill="#d9dde4"/><ellipse cx="42" cy="28" rx="11" ry="4" fill="#fff"/><path d="M42 56v18" stroke="#9aa3b0" stroke-width="2"/>`,
  rov:`<rect x="20" y="40" width="44" height="14" rx="2" fill="#e7e3d6"/><rect x="24" y="34" width="22" height="7" fill="#b7b2a3"/><path d="M52 40V20" stroke="#9aa3b0" stroke-width="3"/><rect x="48" y="14" width="10" height="7" fill="#e7e3d6"/>${[22,42,62].map(x=>`<circle cx="${x}" cy="60" r="6" fill="#3a3f48"/><circle cx="${x}" cy="60" r="2.5" fill="#8f96a1"/>`).join('')}<path d="M0 68q42-6 84 0v16H0z" fill="#b5532a"/>`,
+ van:`<path d="M42 42L10 20M42 42L74 16M42 42L12 68M42 42L76 62" stroke="#9aa3b0" stroke-width="2"/><circle cx="42" cy="42" r="13" fill="#d9dde4"/><circle cx="37" cy="37" r="4" fill="#fff" opacity=".7"/>`,
  hub:`<rect x="20" y="30" width="40" height="22" rx="10" fill="#d9dde4"/><rect x="46" y="30" width="14" height="22" fill="#000" opacity=".15"/><rect x="8" y="18" width="10" height="46" fill="#2a56c6"/><rect x="62" y="18" width="10" height="46" fill="#2a56c6"/><ellipse cx="20" cy="41" rx="3" ry="11" fill="#14161b"/>`,
  goes:`<rect x="34" y="28" width="18" height="24" fill="#e7e3d6"/><rect x="52" y="34" width="28" height="12" fill="#2a56c6"/><ellipse cx="30" cy="54" rx="9" ry="4" fill="#fff"/><rect x="26" y="22" width="10" height="7" fill="#bfa36a"/>`,
  gps:`<rect x="34" y="30" width="16" height="22" fill="#bfa36a"/><rect x="6" y="32" width="26" height="16" fill="#2a56c6"/><rect x="52" y="32" width="26" height="16" fill="#2a56c6"/><path d="M38 52l-4 10h16l-4-10z" fill="#d9dde4"/>`,
@@ -308,7 +365,52 @@ const LAND='M120.4 170.0L120.1 170.5L119.8 171.0L117.7 170.9L115.5 170.9L114.3 1
 
 function boot(hub,cur){
 $('upd').textContent='Live data updated '+ago(hub.updated);
-missions(hub,cur);deep(hub,cur);sats(hub,cur);board(hub,cur);starship(hub,cur);records(hub,cur);
+since(hub,cur);
+upnext(hub);missions(hub,cur);deep(hub,cur);sats(hub,cur);board(hub,cur);starship(hub,cur);records(hub,cur);history(cur);
+tick();
+}
+
+// ---------- New since last visit ----------
+// The page keeps a small snapshot in this browser. A new visit starts after an hour away;
+// until then the page keeps comparing against the visit before, so the marks don't vanish on refresh.
+function since(hub,cur){
+const snap={t:Date.now(),
+  launch:(hub.recent||[]).filter(l=>[3,4,7].includes(l.status_id)).map(l=>l.slug),
+  rec:[...(hub.auto_records||[]),...cur.records].map(r=>r.date+'|'+r.title),
+  crew:(hub.in_space||[]).map(a=>a.id),
+  ss:(hub.starship||[]).map(f=>f.slug),
+  news:Object.entries(hub.news||{}).filter(([k,v])=>v&&Date.now()-new Date(v.date)<365*864e5).map(([k,v])=>k+'|'+v.url)};
+let st=null;try{st=JSON.parse(localStorage.getItem('sc-visit')||'null')}catch(e){}
+const base=!st||!st.snap?null:Date.now()-st.at>36e5?st.snap:st.base;
+try{localStorage.setItem('sc-visit',JSON.stringify({at:Date.now(),snap,base}))}catch(e){}
+const el=$('since');
+for(const k in NEW)NEW[k]=new Set();
+for(const a of document.querySelectorAll('nav a'))a.classList.remove('has-new');
+if(!base){el.hidden=true;return}
+const diff=k=>{if(!base[k])return [];const b=new Set(base[k]);return snap[k].filter(x=>!b.has(x))};
+NEW.launch=new Set(diff('launch'));NEW.rec=new Set(diff('rec'));NEW.ss=new Set(diff('ss'));
+NEW.news=new Set(diff('news').map(x=>x.split('|')[0]));
+const arr=diff('crew'),left=base.crew?base.crew.filter(x=>!snap.crew.includes(x)).length:0;NEW.crew=new Set(arr);
+const parts=[],tabs=new Set();
+if(NEW.launch.size){parts.push(`<a href="#satellites">${pl(NEW.launch.size,'launch').replace('launchs','launches')}</a>`);tabs.add('satellites')}
+if(NEW.ss.size){parts.push(`<a href="#scoreboard">${NEW.ss.size===1?'a Starship flight':pl(NEW.ss.size,'Starship flight')}</a>`);tabs.add('scoreboard')}
+if(NEW.rec.size){parts.push(`<a href="#records">${pl(NEW.rec.size,'new record')}</a>`);tabs.add('records')}
+if(arr.length||left){parts.push(`<a href="#missions">${arr.length&&left?'a crew swap':arr.length?pl(arr.length,'astronaut')+' launched':pl(left,'astronaut')+' home'}</a>`);tabs.add('missions')}
+if(NEW.news.size){parts.push(`<a href="#missions">news for ${pl(NEW.news.size,'probe')}</a>`);tabs.add('missions')}
+const when=agoL(base.t||st.at);
+el.innerHTML=parts.length?`Since your last visit ${esc(when)}: ${parts.length>1?parts.slice(0,-1).join(', ')+' and '+parts[parts.length-1]:parts[0]}.`:`Nothing new since your last visit ${esc(when)}.`;
+el.hidden=false;
+for(const a of document.querySelectorAll('nav a'))if(tabs.has(a.dataset.t))a.classList.add('has-new');
+}
+
+// ---------- Coming up ----------
+function upnext(hub){
+const now=Date.now(),seen=new Set();
+let L=hub.next_launches&&hub.next_launches.length?hub.next_launches:[...Object.values(hub.upcoming||{}),...(hub.crewed_next||[])];
+L=L.filter(l=>l&&l.net&&!seen.has(l.slug||l.name)&&seen.add(l.slug||l.name)&&new Date(l.net)>now-2*36e5&&![3,4,7].includes(l.status_id))
+ .sort((a,b)=>new Date(a.net)-new Date(b.net)).slice(0,5);
+$('upnext').innerHTML=L.map(l=>{const d=new Date(l.net);
+  return `<article class="rec"><div class="badge up">${esc(fmtNet(l.net))}</div><div><h3>${esc(l.mission||l.name)}</h3>${firm(l)?`<div class="tick" data-net="${esc(l.net)}"></div>`:''}<div class="meta"><span class="dot ${stDot(l)}"></span>${esc(stTxt(l))}${firm(l)?' · '+esc(fmtWhen(d)):''} · ${esc(l.rocket||'')}${l.location?' · '+esc(l.location):''}</div>${watch(l)}</div></article>`}).join('')||'<div class="card empty">Upcoming launches arrive with the next update.</div>';
 }
 
 // ---------- Missions ----------
@@ -324,7 +426,7 @@ if(iss){
   $('iss-days').textContent=up.length?Math.max(...up):'–';
   $('iss-sub').textContent=tg?`Plus ${tg.onboard??tgCrew.length} aboard China's Tiangong`:'';
   $('crew').innerHTML=crew.map(c=>{const a=ins[c.id]||{},d=a.last_flight?Math.floor((Date.now()-new Date(a.last_flight))/864e5):null;const ini=esc((c.name||'?').split(' ').map(w=>w[0]).join('').slice(0,3));const im=c.img||a.img;
-    return `<div class="pp"><div class="av">${im?`<img src="${esc(im)}" alt="" loading="lazy">`:ini}</div><div><b>${esc(c.name)}</b><span>${esc(c.agency||'')}${d!=null?' · day '+d:''}</span></div></div>`}).join('')||'<div class="empty">Crew list not available right now.</div>';
+    return `<div class="pp"><div class="av">${im?`<img src="${esc(im)}" alt="" loading="lazy">`:ini}</div><div><b>${NEW.crew.has(c.id)?NB:''}${esc(c.name)}</b><span>${esc(c.agency||'')}${d!=null?' · day '+d:''}</span></div></div>`}).join('')||'<div class="empty">Crew list not available right now.</div>';
 }else $('crew').innerHTML='<div class="empty">Station data is loading on the next update.</div>';
 const nx=(hub.crewed_next||[])[0];
 $('swap').innerHTML=nx?`<span><span class="dot w"></span>&nbsp; Next crewed launch: ${esc(nx.mission||nx.name)}</span><span class="lbl">${esc(fmtNet(nx.net))}${nx.status&&nx.status!=='Go'?' · '+esc(nx.status):''}</span>`:'';
@@ -366,11 +468,18 @@ $('probes').innerHTML=cur.probes.map(p=>{
   if(o&&E){km=Math.hypot(o.x-E.x,o.y-E.y,o.z-E.z);spd=o.v}
   let ev=(p.events||[]).filter(e=>days(e.date)>=0)[0];
   if(p.perihelion){const b=D(p.perihelion.base),per=p.perihelion.period*864e5;let t=b.getTime();while(t<today.getTime())t+=per;const d=new Date(t);ev={label:'Next close pass of the Sun',date:`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`,approx:true}}
+  if(o&&!p.body){const r=Math.hypot(o.x,o.y,o.z);if(r>4.5e9&&o.v>0){const nxt=Math.ceil(r/1e9+1e-6)*1e9,dd=new Date(Date.now()+(nxt-r)/o.v*1e3);dd.setHours(0,0,0,0);if(!ev||D(ev.date)>dd)ev={label:`${nxt/1e9} billion km from the Sun`,date:ymd(dd),approx:true}}}
   if(!ev){const L=D(p.launched);let y=today.getFullYear();let d=new Date(y,L.getMonth(),L.getDate());if(d<today)d=new Date(++y,L.getMonth(),L.getDate());ev={label:(y-L.getFullYear())+' years since launch',date:`${y}-${L.getMonth()+1}-${L.getDate()}`}}
   const n=days(ev.date);
   return `<article class="card pcard"><div class="top">${ico(p.icon)}<div class="nm"><h3>${esc(p.name)}</h3><div class="co">Launched ${fmtd(p.launched)} · ${age(p.launched)}</div></div></div>
 <dl class="dl"><dt>Status</dt><dd><span class="dot ${p.light} ${p.light?'':'live'}"></span>${esc(p.status)}</dd>${km?`<dt>From Earth</dt><dd>${dist(km)}</dd><dt>Signal time</dt><dd>${lt(km)} one way</dd>`:''}${spd&&!p.body?`<dt>Speed around the Sun</dt><dd>${fmt(Math.round(spd*3600))} km/h</dd>`:''}</dl>
-<p class="news">${esc(p.about)}</p><div class="cd"><b>${cdTxt(n)}</b><span>${esc(ev.label)}<small>${ev.approx?'About ':''}${fmtd(ev.date)}</small></span></div></article>`}).join('');
+${latest(hub,p)}<details class="about"><summary>About this mission</summary><p class="news">${esc(p.about)}</p></details><div class="cd"><b>${cdTxt(n)}</b><span>${esc(ev.label)}<small>${ev.approx?'About ':''}${fmtd(ev.date)}</small></span></div></article>`}).join('');
+}
+
+function latest(hub,p){
+const n=(hub.news||{})[p.id];if(!n||!n.title||!/^https:\/\//.test(n.url||''))return '';
+if(Date.now()-new Date(n.date)>365*864e5)return '';
+return `<p class="news latest">${NEW.news.has(p.id)?NB:''}<a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a><span class="src">${esc(n.site||'News')} · ${esc(fmtd(n.date))}</span></p>`;
 }
 
 // ---------- Satellites ----------
@@ -418,17 +527,20 @@ for(const [n,rec] of Object.entries(recs)){const ps=passes(rec,4);const f=ps[0];
   pc.push(`<div class="card pass"><h3>Next visible ${n} pass over Tigard</h3>${f?`<div class="when">${esc(fmtWhen(f.start))}</div><p>${Math.max(1,Math.round((f.end-f.start)/6e4))} minutes. Rises in the ${dir(f.az0)}, climbs to ${Math.round(f.max)}° high in the ${dir(f.azm)} and sets in the ${dir(f.az1)}.</p><div class="passes">${ps.slice(1).map(p=>`<div><b>${esc(fmtWhen(p.start))}</b><span>${Math.round(p.max)}° high</span></div>`).join('')}</div>`:`<p>No visible passes in the next 4 days. It's either overhead in daylight or too low.</p>`}</div>`)}
 $('pass').innerHTML=pc.join('')||'<div class="card empty">Orbit data arrives with the next update.</div>';
 
-// famous
-const fam=hub.famous||{};
-$('fam').innerHTML=cur.famous.map(f=>{const v=fam[f.id]||{};let alt='';if(v.omm){try{const r=satellite.json2satrec(v.omm),pv=satellite.propagate(r,new Date());const gd=satellite.eciToGeodetic(pv.position,satellite.gstime(new Date()));alt=fmt(Math.round(gd.height))+' km up'}catch(e){}}
-  return `<article class="card pcard"><div class="top">${ico(f.icon)}<div class="nm"><h3>${esc(f.name)}</h3><div class="co">${esc(f.what)}</div></div></div>
-<dl class="dl"><dt>Up since</dt><dd>${fmtd(f.launched)}</dd><dt>Age</dt><dd>${age(f.launched)}</dd>${alt?`<dt>Height right now</dt><dd>${alt}</dd>`:''}${v.count?`<dt>Working satellites</dt><dd>${v.count}</dd>`:''}</dl><p class="news" style="margin-bottom:16px">${esc(f.fact)}</p></article>`}).join('');
+// famous: one featured satellite a day, the rest behind Show
+const fam=hub.famous||{},F=cur.famous,doy=Math.floor((today-new Date(today.getFullYear(),0,0))/864e5),pick=F[doy%F.length],nxt=F[(doy+1)%F.length];
+const per=m=>m>=1440?(m/1440).toFixed(1)+' days':m>=120?(m/60).toFixed(1)+' hours':Math.round(m)+' minutes';
+const fcard=(f,feat)=>{const v=fam[f.id]||{};let alt='',orb='';if(v.omm){try{const r=satellite.json2satrec(v.omm),pv=satellite.propagate(r,new Date());const gd=satellite.eciToGeodetic(pv.position,satellite.gstime(new Date()));alt=fmt(Math.round(gd.height))+' km up'}catch(e){}if(v.omm.MEAN_MOTION)orb=per(1440/v.omm.MEAN_MOTION)}
+  return `<article class="card pcard${feat?' feat':''}"><div class="top">${ico(f.icon)}<div class="nm">${feat?'<div class="pick">Today\'s pick</div>':''}<h3>${esc(f.name)}</h3><div class="co">${esc(f.what)}</div></div></div>
+<dl class="dl"><dt>Up since</dt><dd>${fmtd(f.launched)}</dd><dt>Age</dt><dd>${age(f.launched)}</dd>${alt?`<dt>Height right now</dt><dd>${alt}</dd>`:''}${orb?`<dt>Once around Earth</dt><dd>${orb}</dd>`:''}${v.count?`<dt>Working satellites</dt><dd>${v.count}</dd>`:''}</dl><p class="news" style="margin-bottom:16px">${esc(f.fact)}</p>${feat&&nxt!==f?`<p class="news" style="margin-bottom:16px;font-size:13px">Tomorrow: ${esc(nxt.name)}</p>`:''}</article>`};
+$('fam').innerHTML=pick?fcard(pick,true):'';
+$('fam-all').innerHTML=F.filter(f=>f!==pick).map(f=>fcard(f)).join('');
 
 // new this month
 const cut=Date.now()-30*864e5,skip=/starlink|kuiper|qianfan|guowang|satnet|oneweb|hulianwang/i;
 const nl=(hub.recent||[]).filter(l=>[3,4,7].includes(l.status_id)&&new Date(l.net)>=cut&&!skip.test(l.name+' '+(l.mission||''))&&l.type!=='Test Flight');
 $('newsat').innerHTML=nl.slice(0,15).map(l=>{const d=new Date(l.net);const ok=l.status_id===3;
-  return `<article class="rec"><div class="badge ${ok?'fs':'rc'}">${MO[d.getMonth()]} ${d.getDate()}</div><div><h3>${esc(l.mission||l.name)}</h3><p>${esc((l.desc||'').slice(0,240))}${(l.desc||'').length>240?'…':''}</p><div class="meta">${esc(l.rocket)} · ${esc(l.location||'')}${l.orbit?' · '+esc(l.orbit):''}${ok?'':' · '+esc(l.status)}</div></div></article>`}).join('')||'<div class="card empty">Recent launches arrive with the next update.</div>';
+  return `<article class="rec"><div class="badge ${ok?'fs':'rc'}">${MO[d.getMonth()]} ${d.getDate()}</div><div><h3>${NEW.launch.has(l.slug)?NB:''}${esc(l.mission||l.name)}</h3><p>${esc((l.desc||'').slice(0,240))}${(l.desc||'').length>240?'…':''}</p><div class="meta">${esc(l.rocket)} · ${esc(l.location||'')}${l.orbit?' · '+esc(l.orbit):''}${ok?'':' · '+esc(l.status)}</div></div></article>`}).join('')||'<div class="card empty">Recent launches arrive with the next update.</div>';
 }
 
 // ---------- Scoreboard ----------
@@ -446,17 +558,34 @@ function starship(hub,cur){
 const O=cur.starship,fl=(hub.starship||[]).slice().sort((a,b)=>String(a.net).localeCompare(String(b.net)));fl.forEach((f,i)=>f.flight=i+1);fl.reverse();
 const map={3:'',4:'r',7:'w'};
 const chip=(lab,[s,t])=>`<span class="chip"><span class="dot ${s}"></span>${lab}: ${esc(t)}</span>`;
-$('ss').innerHTML=fl.map(f=>{const o=O[f.flight];const d=fmtNet(f.net);
-  return `<div class="fl"><div class="no">${f.flight}<small>flight</small></div><div><b>${esc(o?o.goal:(f.mission||f.name))}</b> <span class="ln">· ${esc(d)}</span><div class="chips">${o?chip('Booster',o.booster)+chip('Ship',o.ship):chip('Result',[map[f.status_id]??'g',f.status||'Unknown'])}</div></div></div>`}).join('')||'<div class="card empty">Starship flights arrive with the next update.</div>';
+const nx=(hub.upcoming||{}).starship;let next='';
+if(nx&&nx.net&&new Date(nx.net)>Date.now()-6*36e5&&!(hub.starship||[]).some(f=>f.slug===nx.slug)){
+  const m=/Flight\s*(\d+)/i.exec((nx.name||'')+' '+(nx.mission||'')),n=m?+m[1]:fl.length+1,o=O[n];
+  const ds=(nx.desc||'').split(/\n\s*\n/)[0];
+  next=`<div class="fl nxt"><div class="no">${n}<small>next</small></div><div><b>${esc(o?o.goal:(nx.mission||nx.name).replace(/\s*\(Starship Flight \d+\)/i,''))}</b> <span class="ln">· ${firm(nx)?esc(fmtWhen(new Date(nx.net)))+' Pacific':'Around '+esc(fmtNet(nx.net))}</span>${firm(nx)?`<div class="tick" data-net="${esc(nx.net)}"></div>`:`<div class="ln">${esc(stTxt(nx))}</div>`}${ds?`<p class="story">${esc(ds.slice(0,300))}${ds.length>300?'…':''}</p>`:''}${watch(nx)}</div></div>`}
+$('ss').innerHTML=next+fl.map(f=>{const o=O[f.flight];const d=fmtNet(f.net);
+  const head=`<div class="no">${f.flight}<small>flight</small></div><div>${NEW.ss.has(f.slug)?NB:''}<b>${esc(o?o.goal:(f.mission||f.name))}</b> <span class="ln">· ${esc(d)}</span><div class="chips">${o?chip('Booster',o.booster)+chip('Ship',o.ship):chip('Result',[map[f.status_id]??'g',f.status||'Unknown'])}</div>${o&&o.story?'<div class="tap">Tap to read what happened</div>':''}</div>`;
+  return o&&o.story?`<details class="fl"><summary>${head}</summary><p class="story">${esc(o.story)}</p></details>`:`<div class="fl">${head}</div>`}).join('')||'<div class="card empty">Starship flights arrive with the next update.</div>';
 }
 
 // ---------- Records ----------
 function records(hub,cur){
 const all=[...(hub.auto_records||[]),...cur.records].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
 const tn={rc:'Record',fs:'First',ms:'Milestone'};
-const draw=f=>{$('feed').innerHTML=all.filter(r=>f==='all'||r.kind===f).map(r=>`<article class="rec"><div class="badge ${r.kind}">${tn[r.kind]}</div><div><h3>${esc(r.title)}</h3><p>${esc(r.text)}</p><div class="meta">${esc(r.rocket)} · ${esc(r.country)} · ${esc(fmtd(r.date))}</div></div></article>`).join('')};
+const draw=f=>{$('feed').innerHTML=all.filter(r=>f==='all'||r.kind===f).map(r=>`<article class="rec"><div class="badge ${r.kind}">${tn[r.kind]}</div><div><h3>${NEW.rec.has(r.date+'|'+r.title)?NB:''}${esc(r.title)}</h3><p>${esc(r.text)}</p><div class="meta">${esc(r.rocket)} · ${esc(r.country)} · ${esc(fmtd(r.date))}</div></div></article>`).join('')};
 draw('all');
 $('flt').onclick=(e=>{const b=e.target.closest('button');if(!b)return;for(const x of $('flt').children)x.setAttribute('aria-pressed',x===b);draw(b.dataset.f)});
+}
+
+// ---------- This week in space history ----------
+function history(cur){
+const H=(cur.history||[]).map(([md,y,t,x])=>{const [m,d]=md.split('-').map(Number);let dt=new Date(today.getFullYear(),m-1,d),n=Math.round((dt-today)/864e5);
+  if(n<-182){dt=new Date(today.getFullYear()+1,m-1,d);n=Math.round((dt-today)/864e5)}else if(n>182){dt=new Date(today.getFullYear()-1,m-1,d);n=Math.round((dt-today)/864e5)}
+  return {dt,n,y,t,x}});
+const wk=H.filter(h=>h.n>=-3&&h.n<=3).sort((a,b)=>a.n-b.n||a.y-b.y);
+const nx=H.filter(h=>h.n>3).sort((a,b)=>a.n-b.n);const after=nx.length?nx.filter(h=>h.n===nx[0].n):[];
+const when=h=>{const yrs=h.dt.getFullYear()-h.y;return (h.n===0?'Today, ':h.n===1?'Tomorrow, ':h.n===-1?'Yesterday, ':h.n>0?`In ${h.n} days, `:`${-h.n} days ago, `)+`${yrs} years since ${h.y}`};
+$('hist').innerHTML=[...wk,...after].map(h=>`<article class="rec"><div class="badge hs">${MO[h.dt.getMonth()]} ${h.dt.getDate()}</div><div><h3>${esc(h.t)}</h3><p>${esc(h.x)}</p><div class="meta">${esc(when(h))}</div></div></article>`).join('')||'<div class="card empty">No anniversaries this week.</div>';
 }
 
 // ---------- Hall of fame (history doesn't change) ----------
@@ -476,8 +605,8 @@ $('hof').innerHTML=hof.map(h=>{const [n,co,a,y,f,ok,p,x,m]=h;return `<article cl
 <p class="moment">${m}</p></article>`}).join('');
 
 // ---------- Tabs ----------
-const tabs=['missions','satellites','scoreboard','hall-of-fame','records'];
-const show=()=>{let t=location.hash.slice(1);if(!tabs.includes(t)){try{t=localStorage.getItem('sc-tab')}catch(e){}}if(!tabs.includes(t))t='missions';try{localStorage.setItem('sc-tab',t)}catch(e){}for(const s of document.querySelectorAll('main section'))s.classList.toggle('on',s.id===t);for(const a of document.querySelectorAll('nav a'))a.dataset.t===t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')};
+const tabs=['missions','satellites','scoreboard','records'];
+const show=()=>{let t=location.hash.slice(1);if(t==='hall-of-fame'){t='scoreboard';const h=$('hall-of-fame');h.open=true;setTimeout(()=>h.scrollIntoView(),0)}if(!tabs.includes(t)){try{t=localStorage.getItem('sc-tab')}catch(e){}}if(!tabs.includes(t))t='missions';try{localStorage.setItem('sc-tab',t)}catch(e){}for(const s of document.querySelectorAll('main section'))s.classList.toggle('on',s.id===t);for(const a of document.querySelectorAll('nav a'))a.dataset.t===t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')};
 addEventListener('hashchange',()=>{show();scrollTo(0,0)});
 show();
 
