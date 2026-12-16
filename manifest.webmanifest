@@ -1,21 +1,36 @@
 {
   "name": "Space Central",
   "short_name": "Space Central",
-  "description": "Upcoming rocket launches and what to see in the sky over Tigard.",
+  "description": "US missions in flight, satellites, an all-time rocket scoreboard, a hall of fame and a records feed.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#070b18",
-  "theme_color": "#070b18",
+  "background_color": "#060a14",
+  "theme_color": "#060a14",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
-    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
-  ],
-  "shortcuts": [
-    { "name": "Launches", "url": "launches.html" },
-    { "name": "Sky over Tigard", "url": "sky.html" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
   ]
 }

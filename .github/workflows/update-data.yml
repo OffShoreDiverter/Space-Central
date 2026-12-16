@@ -25,6 +25,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Fetch live data
+        env:
+          LL2_BUDGET: ${{ github.event_name == 'push' && '3' || '12' }}
         run: python3 tools/update_data.py
       - name: Save data
         run: |
