@@ -1,0 +1,40 @@
+name: Update hub data
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # every hour, at :17
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["tools/update_data.py", "data/curated.json", ".github/workflows/update-data.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch live data
+        run: python3 tools/update_data.py
+      - name: Save data
+        run: |
+          git config user.name "space-central-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/hub.json
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Update hub data"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 5
+          done
+          exit 1
