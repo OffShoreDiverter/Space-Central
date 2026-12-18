@@ -448,7 +448,7 @@ $('veh').innerHTML=veh.map(v=>`<div class="card veh"><span class="dot live" styl
 
 // Solar system map. Distances use a square-root scale so the inner planets get room; each view sets how far out the edge is.
 const VIEWS={
- inner:{au:1.8,cap:'Out to Mars. Probes farther out sit past the edge, so arrows point to them. Positions from NASA JPL Horizons.'},
+ inner:{au:2.1,cap:'Out to just past Mars. Probes farther out sit past the edge, so arrows point to them. Positions from NASA JPL Horizons.'},
  mid:{au:5.8,cap:'Out to Jupiter. Distances are squeezed so the inner planets get room. Probes farther out sit past the edge, so arrows point to them. Positions from NASA JPL Horizons.'},
  all:{au:30,cap:'The whole solar system. Planet spacing is squeezed so everything fits, and probes near the Sun are left unnamed, so zoom in to see them. Probes beyond Neptune sit far off the edge, so arrows point to them. Positions from NASA JPL Horizons.'}};
 function solMap(P,cur,view){
