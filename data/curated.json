@@ -14,7 +14,7 @@
   ],
   "probes": [
     {"id": "voyager1", "name": "Voyager 1", "icon": "voy", "horizons": "-31", "launched": "1977-09-05", "light": "w",
-     "status": "Low power, a few instruments still on",
+     "status": "Back in touch Dec 8 after a 3-week outage; science paused for health checks",
      "about": "In interstellar space since 2012 and the most distant human-made object.",
      "events": [{"label": "50 years since launch", "date": "2027-09-05"}],
      "news_q": "Voyager 1", "news_match": "Voyager\\s*1\\b|\\bVoyagers\\b|Voyager (probes|spacecraft|mission)"},
