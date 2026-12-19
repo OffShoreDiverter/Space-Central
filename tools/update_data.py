@@ -13,7 +13,7 @@ Runs hourly from GitHub Actions. Sources (all free, no keys):
 
 Every item keeps its last good value if a fetch fails.
 """
-import json, os, re, sys, time, urllib.parse, urllib.request
+import json, math, os, re, sys, time, urllib.parse, urllib.request
 from datetime import datetime, timezone, timedelta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -240,10 +240,12 @@ def milestone(hub, rk, old, new, first):
 # ---------- JPL Horizons ----------
 
 BODIES = {"mercury": "199", "venus": "299", "earth": "399", "mars": "499", "jupiter": "599",
-          "saturn": "699", "uranus": "799", "neptune": "899"}
+          "saturn": "699", "uranus": "799", "neptune": "899", "moon": "301"}
 
 
 def horizons(cmd):
+    """Heliocentric position of one body. Returns (vector, target name), or a list of
+    (id, name) matches when cmd is a name that fits more than one body."""
     day = NOW.strftime("%Y-%m-%d")
     nxt = (NOW + timedelta(days=1)).strftime("%Y-%m-%d")
     p = {"format": "json", "COMMAND": f"'{cmd}'", "OBJ_DATA": "NO", "MAKE_EPHEM": "YES",
@@ -254,23 +256,70 @@ def horizons(cmd):
     txt = d.get("result", "")
     m = re.search(r"\$\$SOE\s*(.+?)\n", txt, re.S)
     if not m:
-        raise RuntimeError(f"Horizons {cmd}: no data: {txt[:300]}")
+        rows = re.findall(r"^\s*(-?\d+)\s{2,}(\S.*?)\s*$", txt, re.M)
+        if rows and "match" in txt.lower():
+            return [(i, n) for i, n in rows]
+        raise RuntimeError(f"Horizons {cmd}: no data: {txt[:200]}")
     f = [x.strip() for x in m.group(1).split(",")]
     x, y, z, vx, vy, vz = map(float, f[2:8])
-    return {"x": x, "y": y, "z": z, "v": (vx * vx + vy * vy + vz * vz) ** 0.5}
+    t = re.search(r"Target body name:\s*(.+?)\s*(\{|$)", txt, re.M)
+    return {"x": x, "y": y, "z": z, "v": (vx * vx + vy * vy + vz * vz) ** 0.5}, (t.group(1) if t else "")
+
+
+def hz_items(curated):
+    """Every probe or observatory the map places with Horizons, as curated entries."""
+    return [p for p in curated["probes"] + curated.get("probes_intl", []) + curated.get("probes_more", [])
+            + curated.get("lpoint", []) if p.get("horizons") or p.get("hz_find")]
+
+
+def hz_one(p, ids):
+    """Position for one curated entry. Entries can name a Horizons ID, or a search word plus
+    the name the result must carry, so a wrong or reused ID never places the wrong craft."""
+    want = re.compile(p["hz_name"], re.I) if p.get("hz_name") else None
+    cmd = ids.get(p["id"]) or p.get("horizons") or p["hz_find"]
+    r = horizons(cmd)
+    if isinstance(r, list):  # a name search that matched several bodies
+        pick = [i for i, n in r if want and want.search(n)]
+        if not pick:
+            raise RuntimeError(f"no match for {cmd}")
+        time.sleep(1)
+        cmd = pick[0]
+        r = horizons(cmd)
+        if isinstance(r, list):
+            raise RuntimeError(f"{cmd} still ambiguous")
+    vec, name = r
+    if want and not want.search(name):
+        raise RuntimeError(f"{cmd} is {name!r}, not {p['hz_name']}")
+    ids[p["id"]] = str(cmd)
+    return vec
 
 
 def t_horizons(hub, curated):
     pos = dict(hub.get("positions") or {})
-    errs = []
-    for k, c in list(BODIES.items()) + [(p["id"], p["horizons"]) for p in curated["probes"] + curated.get("probes_intl", []) if p.get("horizons")]:
+    ids = dict(hub.get("_hz_ids") or {})
+    errs, failed = [], []
+    for k, c in BODIES.items():
         try:
-            pos[k] = horizons(c)
+            pos[k] = horizons(c)[0]
         except Exception as e:  # keep last value
             errs.append(f"{k}: {e}")
         time.sleep(1)
+    for p in hz_items(curated):
+        try:
+            v = hz_one(p, ids)
+            E = pos.get("earth")
+            if p.get("lpoint") and E and math.dist((v["x"], v["y"], v["z"]), (E["x"], E["y"], E["z"])) > 3e6:
+                raise RuntimeError("not near Earth, so not at a Lagrange point")
+            pos[p["id"]] = v
+        except Exception as e:  # keep last value
+            ids.pop(p["id"], None)
+            failed.append(p["id"])
+            errs.append(f"{p['id']}: {str(e)[:120]}")
+        time.sleep(1)
     hub["positions"] = pos
     hub["positions_at"] = NOW.isoformat()
+    hub["_hz_ids"] = ids
+    hub["_hz_failed"] = failed
     if errs:
         raise RuntimeError("; ".join(errs))
 
@@ -355,7 +404,7 @@ def t_news(hub, curated):
     """Latest headline for each probe, matched on its name so a loose search can't pick the wrong story."""
     news = dict(hub.get("news") or {})
     errs = []
-    for p in curated["probes"]:
+    for p in curated["probes"] + curated.get("probes_intl", []) + curated.get("probes_more", []):
         q, pat = p.get("news_q"), p.get("news_match")
         if not q:
             continue
@@ -414,15 +463,16 @@ def main():
         time.sleep(1)
 
     for key, hours, fn in [("horizons", 6, t_horizons), ("celestrak", 6, t_celestrak), ("news", 6, t_news)]:
+        # a newly added probe gets placed on the next run, not 6 hours later; one that just failed waits
         missing = key == "horizons" and any(
-            p["id"] not in (hub.get("positions") or {}) and p["id"] not in hub.get("_errors", {}).get("horizons", "")
-            for p in curated["probes"] + curated.get("probes_intl", []) if p.get("horizons"))
+            p["id"] not in (hub.get("positions") or {}) and p["id"] not in (hub.get("_hz_failed") or [])
+            for p in hz_items(curated))
         if age_h(meta, key) >= hours or missing:
             try:
                 fn(hub, curated)
                 meta[key] = NOW.isoformat()
             except Exception as e:
-                errors[key] = str(e)[:600]
+                errors[key] = str(e)[:2000]
                 meta[key] = NOW.isoformat()  # partial data kept; don't hammer the source
 
     if any(f["id"] not in (hub.get("famous") or {}) and not f.get("group") for f in curated["famous"]):

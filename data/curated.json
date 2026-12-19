@@ -28,7 +28,7 @@
      "about": "Flew past Pluto in 2015 and Arrokoth in 2019.",
      "events": [],
      "news_q": "New Horizons", "news_match": "New Horizons"},
-    {"id": "jwst", "name": "James Webb Space Telescope", "icon": "jw", "horizons": "-170", "launched": "2021-12-25", "light": "",
+    {"id": "jwst", "name": "James Webb Space Telescope", "icon": "jw", "horizons": "-170", "hz_name": "Webb|JWST", "lpoint": "L2", "launched": "2021-12-25", "light": "",
      "status": "Healthy, observing",
      "about": "Parked near the Sun-Earth L2 point, 1.5 million km from Earth.",
      "events": [{"label": "5 years since launch", "date": "2026-12-25"}],
@@ -80,11 +80,36 @@
      "news_q": "Juno Jupiter", "news_match": "\\bJuno\\b"}
   ],
   "probes_intl": [
-    {"id": "bepi", "name": "BepiColombo", "agency": "Europe and Japan", "horizons": "-121"},
-    {"id": "solo", "name": "Solar Orbiter", "agency": "Europe", "horizons": "-144"},
-    {"id": "hera", "name": "Hera", "agency": "Europe", "horizons": "-91"},
-    {"id": "hayabusa2", "name": "Hayabusa2", "agency": "Japan", "horizons": "-37"},
-    {"id": "juice", "name": "JUICE", "agency": "Europe", "horizons": "-28"}
+    {"id": "bepi", "name": "BepiColombo", "agency": "Europe and Japan", "horizons": "-121", "launched": "2018-10-20", "status": "Orbiting Mercury since Nov 21, 2026", "about": "Two orbiters, Europe's MPO and Japan's Mio, flew to Mercury stacked together and separated in orbit in December 2026. They will map the planet and its magnetic field.", "events": [{"label": "Science phase starts", "date": "2027-04-01", "approx": true}], "news_q": "BepiColombo", "news_match": "BepiColombo"},
+    {"id": "solo", "name": "Solar Orbiter", "agency": "Europe, with NASA", "horizons": "-144", "launched": "2020-02-10", "status": "Studying the Sun, tilting its orbit to see the poles", "about": "Takes the first close-up pictures of the Sun's poles. Each pass of Venus tilts its orbit a little further out of the plane of the planets.", "events": [{"label": "Swings past Venus", "date": "2026-12-24"}, {"label": "Next close pass of the Sun", "date": "2027-02-06"}], "news_q": "Solar Orbiter", "news_match": "Solar Orbiter"},
+    {"id": "hera", "name": "Hera", "agency": "Europe", "horizons": "-91", "launched": "2024-10-07", "status": "Studying asteroids Didymos and Dimorphos", "about": "Arrived in November 2026 to inspect the crater NASA's DART spacecraft left when it hit Dimorphos in 2022, to learn how well that kind of impact could push a dangerous asteroid aside.", "events": [], "news_q": "Hera asteroid", "news_match": "\\bHera\\b"},
+    {"id": "hayabusa2", "name": "Hayabusa2", "agency": "Japan", "horizons": "-37", "launched": "2014-12-03", "status": "Cruising to asteroid 1998 KY26", "about": "Brought samples of asteroid Ryugu home in 2020. On its bonus mission it flew past asteroid Torifune in July 2026 and is heading for the tiny, fast-spinning asteroid 1998 KY26.", "events": [{"label": "Arrives at asteroid 1998 KY26", "date": "2031-07-01", "approx": true}], "news_q": "Hayabusa2", "news_match": "Hayabusa"},
+    {"id": "juice", "name": "JUICE", "agency": "Europe", "horizons": "-28", "launched": "2023-04-14", "status": "Cruising to Jupiter", "about": "Europe's Jupiter Icy Moons Explorer will study Ganymede, Callisto and Europa for hidden oceans. It swung past Earth in September 2026 for a speed boost.", "events": [{"label": "Arrives at Jupiter", "date": "2031-07-01", "approx": true}], "news_q": "JUICE Jupiter", "news_match": "\\bJuice\\b|Jupiter Icy Moons"}
+  ],
+  "probes_more": [
+    {"id": "stereoa", "name": "STEREO-A", "nasa": true, "horizons": "-234", "hz_name": "STEREO.?A|STEREO Ahead", "launched": "2006-10-26", "status": "Watching the Sun from beside Earth's orbit", "about": "One of two STEREO probes launched in 2006 to see the Sun in 3D. Its twin went silent in 2014, and STEREO-A still circles the Sun near Earth's orbit.", "events": [], "news_q": "STEREO-A", "news_match": "STEREO"},
+    {"id": "escapade", "name": "ESCAPADE", "nasa": true, "hz_find": "ESCAPADE", "hz_name": "ESCAPADE|Blue|Gold", "launched": "2025-11-13", "status": "Twin probes cruising to Mars", "about": "Two small orbiters, Blue and Gold, will study how the solar wind strips away Mars's air. They waited near Earth for a year, then swung past it in November 2026 toward Mars.", "events": [{"label": "Arrive at Mars", "date": "2027-09-07"}], "news_q": "ESCAPADE Mars", "news_match": "ESCAPADE"},
+    {"id": "mex", "name": "Mars Express", "agency": "Europe", "body": "mars", "launched": "2003-06-02", "status": "Orbiting Mars since 2003", "about": "Europe's first Mars mission. It maps the planet's surface and air, and relays data home for rovers.", "events": [], "news_q": "Mars Express", "news_match": "Mars Express"},
+    {"id": "tgo", "name": "Trace Gas Orbiter", "agency": "Europe", "body": "mars", "launched": "2016-03-14", "status": "Orbiting Mars since 2016", "about": "Sniffs Mars's thin air for methane and other trace gases, and relays rover data home.", "events": [], "news_q": "Trace Gas Orbiter", "news_match": "Trace Gas Orbiter|ExoMars"},
+    {"id": "hope", "name": "Hope", "agency": "UAE", "body": "mars", "launched": "2020-07-19", "status": "Orbiting Mars since 2021", "about": "The United Arab Emirates' first planetary mission, watching Mars's weather and climate from high orbit.", "events": [], "news_q": "Hope Mars orbiter", "news_match": "Hope (probe|orbiter|spacecraft)|Emirates Mars"},
+    {"id": "tianwen1", "name": "Tianwen-1", "agency": "China", "body": "mars", "launched": "2020-07-23", "status": "Orbiting Mars since 2021", "about": "China's first Mars mission. It landed the Zhurong rover in 2021, and the orbiter keeps mapping the planet.", "events": [], "news_q": "Tianwen-1", "news_match": "Tianwen-1"},
+    {"id": "tianwen2", "name": "Tianwen-2", "agency": "China", "horizons": "469219;", "hz_name": "Kamo|2016 HO3", "launched": "2025-05-28", "status": "At asteroid Kamoʻoalewa, collecting samples", "about": "Touched down on Kamoʻoalewa, a small asteroid that travels alongside Earth, on Dec 5, 2026 to grab a sample. The sample is due back on Earth by the end of 2027. Its position here is the asteroid's.", "events": [], "news_q": "Tianwen-2", "news_match": "Tianwen-2"},
+    {"id": "lro", "name": "Lunar Reconnaissance Orbiter", "nasa": true, "body": "moon", "status": "Mapping the Moon since 2009"},
+    {"id": "artemisp", "name": "ARTEMIS", "nasa": true, "body": "moon", "status": "Twin probes, P1 and P2, studying the space around the Moon since 2011"},
+    {"id": "chandrayaan2", "name": "Chandrayaan-2", "agency": "India", "body": "moon", "status": "Orbiting the Moon since 2019"},
+    {"id": "danuri", "name": "Danuri", "agency": "South Korea", "body": "moon", "status": "Orbiting the Moon since 2022"},
+    {"id": "queqiao2", "name": "Queqiao-2", "agency": "China", "body": "moon", "status": "Relays signals from the Moon's far side, since 2024"}
+  ],
+  "lpoint": [
+    {"id": "roman", "name": "Roman", "nasa": true, "lpoint": "L2", "hz_find": "Roman", "hz_name": "Roman", "status": "Arrived at L2 on Dec 11, 2026, getting ready for science"},
+    {"id": "euclid", "name": "Euclid", "agency": "Europe", "lpoint": "L2", "horizons": "-680", "hz_name": "Euclid", "status": "Mapping dark matter and dark energy across the sky"},
+    {"id": "soho", "name": "SOHO", "agency": "Europe and USA", "lpoint": "L1", "horizons": "-21", "hz_name": "SOHO", "status": "Watching the Sun since 1995"},
+    {"id": "ace", "name": "ACE", "nasa": true, "lpoint": "L1", "horizons": "-92", "hz_name": "\\bACE\\b|Advanced Composition", "status": "Sampling the solar wind before it reaches Earth"},
+    {"id": "wind", "name": "Wind", "nasa": true, "lpoint": "L1", "horizons": "-8", "hz_name": "\\bWind\\b", "status": "Measuring the solar wind since 1994"},
+    {"id": "dscovr", "name": "DSCOVR", "agency": "NOAA", "nasa": true, "lpoint": "L1", "hz_find": "DSCOVR", "hz_name": "DSCOVR|Deep Space Climate", "status": "NOAA's space-weather probe and Earth camera"},
+    {"id": "imap", "name": "IMAP", "nasa": true, "lpoint": "L1", "hz_find": "IMAP", "hz_name": "IMAP|Interstellar Mapping", "status": "Mapping the edge of the Sun's bubble from L1"},
+    {"id": "aditya", "name": "Aditya-L1", "agency": "India", "lpoint": "L1", "hz_find": "Aditya", "hz_name": "Aditya", "status": "India's first Sun observatory"},
+    {"id": "solar1", "name": "SOLAR-1", "agency": "NOAA", "nasa": true, "lpoint": "L1", "hz_find": "SWFO", "hz_name": "SWFO|SOLAR", "status": "NOAA's newest space-weather lookout"}
   ],
   "constellations": [
     {"id": "starlink", "name": "Starlink", "owner": "SpaceX, USA", "groups": ["starlink"], "planned": 12000},
