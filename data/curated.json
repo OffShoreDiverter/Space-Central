@@ -95,7 +95,7 @@
     {"id": "tianwen1", "name": "Tianwen-1", "agency": "China", "body": "mars", "launched": "2020-07-23", "status": "Orbiting Mars since 2021", "about": "China's first Mars mission. It landed the Zhurong rover in 2021, and the orbiter keeps mapping the planet.", "events": [], "news_q": "Tianwen-1", "news_match": "Tianwen-1"},
     {"id": "tianwen2", "name": "Tianwen-2", "agency": "China", "horizons": "469219;", "hz_name": "Kamo|2016 HO3", "launched": "2025-05-28", "status": "At asteroid Kamoʻoalewa, collecting samples", "about": "Touched down on Kamoʻoalewa, a small asteroid that travels alongside Earth, on Dec 5, 2026 to grab a sample. The sample is due back on Earth by the end of 2027. Its position here is the asteroid's.", "events": [], "news_q": "Tianwen-2", "news_match": "Tianwen-2"},
     {"id": "lro", "name": "Lunar Reconnaissance Orbiter", "nasa": true, "body": "moon", "status": "Mapping the Moon since 2009"},
-    {"id": "artemisp", "name": "ARTEMIS P1 and P2", "nasa": true, "body": "moon", "status": "Twin probes studying the space around the Moon since 2011"},
+    {"id": "artemisp", "name": "ARTEMIS", "nasa": true, "body": "moon", "status": "Twin probes, P1 and P2, studying the space around the Moon since 2011"},
     {"id": "chandrayaan2", "name": "Chandrayaan-2", "agency": "India", "body": "moon", "status": "Orbiting the Moon since 2019"},
     {"id": "danuri", "name": "Danuri", "agency": "South Korea", "body": "moon", "status": "Orbiting the Moon since 2022"},
     {"id": "queqiao2", "name": "Queqiao-2", "agency": "China", "body": "moon", "status": "Relays signals from the Moon's far side, since 2024"}
