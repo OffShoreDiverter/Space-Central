@@ -28,7 +28,7 @@
      "about": "Flew past Pluto in 2015 and Arrokoth in 2019.",
      "events": [],
      "news_q": "New Horizons", "news_match": "New Horizons"},
-    {"id": "jwst", "name": "James Webb Space Telescope", "icon": "jw", "horizons": "-170", "launched": "2021-12-25", "light": "",
+    {"id": "jwst", "name": "James Webb Space Telescope", "icon": "jw", "horizons": "-170", "hz_name": "Webb|JWST", "lpoint": "L2", "launched": "2021-12-25", "light": "",
      "status": "Healthy, observing",
      "about": "Parked near the Sun-Earth L2 point, 1.5 million km from Earth.",
      "events": [{"label": "5 years since launch", "date": "2026-12-25"}],
@@ -85,6 +85,20 @@
     {"id": "hera", "name": "Hera", "agency": "Europe", "horizons": "-91"},
     {"id": "hayabusa2", "name": "Hayabusa2", "agency": "Japan", "horizons": "-37"},
     {"id": "juice", "name": "JUICE", "agency": "Europe", "horizons": "-28"}
+  ],
+  "probes_more": [
+    {"id": "stereoa", "name": "STEREO-A", "nasa": true, "horizons": "-234", "hz_name": "STEREO.?A|STEREO Ahead"},
+    {"id": "tianwen2", "name": "Tianwen-2", "agency": "China", "hz_find": "Tianwen-2", "hz_name": "Tianwen"}
+  ],
+  "lpoint": [
+    {"id": "roman", "name": "Roman", "nasa": true, "lpoint": "L2", "hz_find": "Roman", "hz_name": "Roman"},
+    {"id": "euclid", "name": "Euclid", "agency": "Europe", "lpoint": "L2", "horizons": "-680", "hz_name": "Euclid"},
+    {"id": "soho", "name": "SOHO", "agency": "Europe and USA", "lpoint": "L1", "horizons": "-21", "hz_name": "SOHO"},
+    {"id": "ace", "name": "ACE", "nasa": true, "lpoint": "L1", "horizons": "-92", "hz_name": "\\bACE\\b|Advanced Composition"},
+    {"id": "wind", "name": "Wind", "nasa": true, "lpoint": "L1", "horizons": "-8", "hz_name": "\\bWind\\b"},
+    {"id": "dscovr", "name": "DSCOVR", "nasa": true, "lpoint": "L1", "hz_find": "DSCOVR", "hz_name": "DSCOVR|Deep Space Climate"},
+    {"id": "imap", "name": "IMAP", "nasa": true, "lpoint": "L1", "hz_find": "IMAP", "hz_name": "IMAP|Interstellar Mapping"},
+    {"id": "aditya", "name": "Aditya-L1", "agency": "India", "lpoint": "L1", "hz_find": "Aditya", "hz_name": "Aditya"}
   ],
   "constellations": [
     {"id": "starlink", "name": "Starlink", "owner": "SpaceX, USA", "groups": ["starlink"], "planned": 12000},
