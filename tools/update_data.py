@@ -263,7 +263,7 @@ def horizons(cmd):
 def t_horizons(hub, curated):
     pos = dict(hub.get("positions") or {})
     errs = []
-    for k, c in list(BODIES.items()) + [(p["id"], p["horizons"]) for p in curated["probes"] if p.get("horizons")]:
+    for k, c in list(BODIES.items()) + [(p["id"], p["horizons"]) for p in curated["probes"] + curated.get("probes_intl", []) if p.get("horizons")]:
         try:
             pos[k] = horizons(c)
         except Exception as e:  # keep last value
@@ -414,7 +414,10 @@ def main():
         time.sleep(1)
 
     for key, hours, fn in [("horizons", 6, t_horizons), ("celestrak", 6, t_celestrak), ("news", 6, t_news)]:
-        if age_h(meta, key) >= hours:
+        missing = key == "horizons" and any(
+            p["id"] not in (hub.get("positions") or {}) and p["id"] not in hub.get("_errors", {}).get("horizons", "")
+            for p in curated["probes"] + curated.get("probes_intl", []) if p.get("horizons"))
+        if age_h(meta, key) >= hours or missing:
             try:
                 fn(hub, curated)
                 meta[key] = NOW.isoformat()
