@@ -473,9 +473,12 @@ for(const [key,n,col,r0] of pl){const o=P[key];if(!o)continue;const [x,y,au]=pt(
 // probes inside this view's edge; ones at L1 and L2 go in the strip below, ones farther out are on the bigger maps
 const all=mapItems(P,cur),bodyN={};
 for(const {p} of all)if(p.body)bodyN[p.body]=(bodyN[p.body]||0)+1;
-const groups=[];
+const groups=[],atBody={};
 for(const {p,intl,o} of all){if(p.lpoint)continue;const v=pt(o);if(v[2]>edge)continue;
-  const gr=groups.find(q=>q.intl===intl&&Math.hypot(q.x-v[0],q.y-v[1])<12),nm=short(p,bodyN);
+  // missions at the same planet share one dot, orange if NASA has one there, and are listed under the map
+  if(p.body&&bodyN[p.body]>1){(atBody[p.body]=atBody[p.body]||[]).push([p,intl]);
+    const gb=groups.find(q=>q.body===p.body);if(gb){gb.intl=gb.intl&&intl;gb.k++;gb.n=[p.body[0].toUpperCase()+p.body.slice(1)+': '+gb.k+' missions']}else groups.push({x:v[0],y:v[1],n:[short(p,bodyN)],intl,body:p.body,k:1});continue}
+  const gr=groups.find(q=>!q.body&&q.intl===intl&&Math.hypot(q.x-v[0],q.y-v[1])<12),nm=short(p,bodyN);
   if(gr){if(!gr.n.includes(nm))gr.n.push(nm)}else groups.push({x:v[0],y:v[1],n:[nm],intl})}
 const hit=b=>boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);
 for(const q of groups){g+=`<circle cx="${q.x}" cy="${q.y}" r="3.2" fill="${pcol(q.intl)}" stroke="#fff" stroke-width="1"/>`;boxes.push([q.x-4,q.y-4,q.x+4,q.y+4])}
@@ -483,8 +486,14 @@ for(const q of groups){const t=q.n.join(', '),w=t.length*(q.intl?6:6.9);let best
   for(const [dx,dy] of [[7,14],[7,-6],[-7,14],[-7,-6],[9,28],[-9,28],[9,-20],[-9,-20],[12,42],[-12,42],[14,-34],[-14,-34],[16,56],[-16,56]]){const x0=dx>0?q.x+dx:q.x+dx-w,b=[x0,q.y+dy-11,x0+w,q.y+dy+2];if(x0<2||x0+w>398||b[1]<2||b[3]>398)continue;if(!hit(b)){best=[dx,dy,b];break}}
   if(!best)best=[7,14,[q.x+7,q.y+3,q.x+7+w,q.y+16]];boxes.push(best[2]);const [dx,dy]=best;
   g+=`${Math.abs(dy)>20?`<line x1="${q.x}" y1="${q.y}" x2="${q.x+dx}" y2="${q.y+dy-4}" stroke="${pcol(q.intl)}" stroke-opacity=".5"/>`:''}<text x="${q.x+dx}" y="${q.y+dy}" text-anchor="${dx>0?'start':'end'}" class="${q.intl?'pi':'pr'}">${esc(t)}</text>`}
-const s=lstrip(P,all,400);
-return {svg:g+s.svg,h:400+s.h};
+let lh=0;
+for(const [b,list] of Object.entries(atBody)){const nm=b[0].toUpperCase()+b.slice(1),by={};
+  for(const [p,intl] of list){const a=intl?(p.agency||'Other'):'NASA';(by[a]=by[a]||[]).push(short(p,{}))}
+  const rows=Object.entries(by).sort((x,y)=>(y[0]==='NASA')-(x[0]==='NASA')).map(([a,n])=>`<tspan class="${a==='NASA'?'pr':'pi'}" style="font-size:11px">${esc(n.join(', '))}</tspan><tspan class="pl"> (${esc(a)})</tspan>`);
+  g+=`<text x="16" y="${408+lh}" class="pl" style="font-weight:600;fill:#cfd8e6">At ${nm}</text>`;lh+=15;
+  rows.forEach(r=>{g+=`<text x="16" y="${408+lh}">${r}</text>`;lh+=15});lh+=6}
+const s=lstrip(P,all,400+lh);
+return {svg:g+s.svg,h:400+lh+s.h};
 }
 // Earth's neighborhood: the Sun is to the left, L1 sits 1.5 million km sunward and L2 1.5 million km beyond Earth.
 function lstrip(P,all,y0){
@@ -517,7 +526,7 @@ let g=`<circle cx="${ax}" cy="20" r="9" fill="#ffd25a"/><circle cx="${ax}" cy="2
 const band=(a,b,t)=>{g+=`<rect x="${ax-5}" y="${y(a)}" width="10" height="${y(b)-y(a)}" rx="3" fill="#9aa7bd" opacity=".25"/>`;return [t,(y(a)+y(b))/2,`${a} to ${b} AU`]};
 const left=[];
 for(const [key,n,col,r0] of [['mercury','Mercury','#a7a29a',3],['venus','Venus','#e8cf96',3.5],['earth','Earth','#4e9bff',4],['mars','Mars','#e0673a',3.5],['jupiter','Jupiter','#d8b48a',6],['saturn','Saturn','#e7d39a',5.5],['uranus','Uranus','#9fe1e6',4.5],['neptune','Neptune','#5a7cf0',4.5]]){const o=P[key];if(!o)continue;const au=dau(o);
-  g+=`<circle cx="${ax}" cy="${y(au)}" r="${r0}" fill="${col}"/>`;left.push([n,y(au),ltS(au)])}
+  g+=`<circle cx="${ax}" cy="${y(au)}" r="${r0}" fill="${col}"/>`;left.push([n,y(au),`${au<10?au.toFixed(1):Math.round(au)} AU · ${ltS(au)}`])}
 left.push(band(2.2,3.3,'Asteroid belt'));left.push(band(30,50,'Kuiper Belt'));
 g+=`<line x1="${ax-8}" y1="${y(121)}" x2="${ax+8}" y2="${y(121)}" stroke="#9aa7bd" stroke-dasharray="2 2"/>`;left.push(["Edge of the Sun's bubble",y(121),'about 120 AU']);
 const LD=CLT*86400/AU;g+=`<line x1="${ax-8}" y1="${y(LD)}" x2="${ax+8}" y2="${y(LD)}" stroke="#ffd25a" stroke-width="1.2"/>`;left.push(['1 light-day',y(LD),Math.round(LD)+' AU']);

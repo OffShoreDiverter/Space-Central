@@ -87,7 +87,12 @@
     {"id": "juice", "name": "JUICE", "agency": "Europe", "horizons": "-28"}
   ],
   "probes_more": [
-    {"id": "stereoa", "name": "STEREO-A", "nasa": true, "horizons": "-234", "hz_name": "STEREO.?A|STEREO Ahead"}
+    {"id": "stereoa", "name": "STEREO-A", "nasa": true, "horizons": "-234", "hz_name": "STEREO.?A|STEREO Ahead"},
+    {"id": "escapade", "name": "ESCAPADE", "nasa": true, "hz_find": "ESCAPADE", "hz_name": "ESCAPADE|Blue|Gold"},
+    {"id": "mex", "name": "Mars Express", "agency": "Europe", "body": "mars"},
+    {"id": "tgo", "name": "Trace Gas Orbiter", "agency": "Europe", "body": "mars"},
+    {"id": "hope", "name": "Hope", "agency": "UAE", "body": "mars"},
+    {"id": "tianwen1", "name": "Tianwen-1", "agency": "China", "body": "mars"}
   ],
   "lpoint": [
     {"id": "roman", "name": "Roman", "nasa": true, "lpoint": "L2", "hz_find": "Roman", "hz_name": "Roman"},
