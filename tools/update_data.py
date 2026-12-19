@@ -240,7 +240,7 @@ def milestone(hub, rk, old, new, first):
 # ---------- JPL Horizons ----------
 
 BODIES = {"mercury": "199", "venus": "299", "earth": "399", "mars": "499", "jupiter": "599",
-          "saturn": "699", "uranus": "799", "neptune": "899"}
+          "saturn": "699", "uranus": "799", "neptune": "899", "moon": "301"}
 
 
 def horizons(cmd):
@@ -404,7 +404,7 @@ def t_news(hub, curated):
     """Latest headline for each probe, matched on its name so a loose search can't pick the wrong story."""
     news = dict(hub.get("news") or {})
     errs = []
-    for p in curated["probes"]:
+    for p in curated["probes"] + curated.get("probes_intl", []) + curated.get("probes_more", []):
         q, pat = p.get("news_q"), p.get("news_match")
         if not q:
             continue

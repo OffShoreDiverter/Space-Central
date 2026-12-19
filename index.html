@@ -26,12 +26,12 @@ header{padding:20px max(16px,env(safe-area-inset-left,0px)) 0;max-width:1100px;m
 header .mock{display:inline-block;font-size:13px;color:#111;background:var(--warn);border-radius:6px;padding:2px 8px;font-weight:600}
 h1{font:700 clamp(34px,7vw,52px)/1.05 var(--hd);margin:10px 0 4px;letter-spacing:.3px}
 header p{margin:0;color:var(--dim);font-size:15px}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:rgba(8,12,24,.96);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);backdrop-filter:blur(8px)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:rgba(8,12,24,.96);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);backdrop-filter:blur(8px)}
 nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;color:var(--dim);text-decoration:none;font-size:12px;font-weight:500;white-space:nowrap}
 nav a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8}
 nav a[aria-current]{color:var(--acc)}
 nav a:focus-visible{outline:2px solid var(--ice);outline-offset:-4px}
-@media(min-width:760px){body{padding-bottom:40px}nav{position:sticky;top:0;bottom:auto;max-width:1100px;margin:16px auto 0;border:0;border-bottom:1px solid var(--line);grid-template-columns:repeat(4,max-content);gap:8px;padding:0 16px;background:var(--bg)}nav a{flex-direction:row;gap:8px;font-size:16px;padding:0 12px}nav a[aria-current]{box-shadow:inset 0 -3px var(--acc)}}
+@media(min-width:760px){body{padding-bottom:40px}nav{position:sticky;top:0;bottom:auto;max-width:1100px;margin:16px auto 0;border:0;border-bottom:1px solid var(--line);grid-template-columns:repeat(5,max-content);gap:8px;padding:0 16px;background:var(--bg)}nav a{flex-direction:row;gap:8px;font-size:16px;padding:0 12px}nav a[aria-current]{box-shadow:inset 0 -3px var(--acc)}}
 main{max-width:1100px;margin:auto;padding:0 16px}
 section{display:none;padding-top:18px}section.on{display:block}
 h2{font:600 30px/1.05 var(--hd);margin:26px 0 4px}
@@ -180,6 +180,12 @@ details.about .news{margin:4px 0 0}
 .latest .src{display:block;font-size:12px;color:var(--dim);margin-top:2px}
 .pcard.feat{border-color:var(--acc)}
 .pick{font-size:13px;color:var(--acc);font-weight:600}
+.sinfo{margin:0 16px 4px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#0b1324}
+.sline{padding:6px 0}.sline+.sline{border-top:1px solid var(--line)}.sline b{font-size:16px}.sline b.cu{color:#fff}.sline b.ci{color:#bfe9ff}.sline .ag{color:var(--dim);font-size:13px;margin-left:6px}.sline p{margin:4px 0;font-size:15px}.sline .dd{color:var(--dim);font-size:13px}.sline .jump{color:var(--acc);font-size:13px;margin-left:8px}
+.cu-h b{display:block;font:600 18px var(--hd)}.cu-h span{display:block;color:var(--dim);font-size:13px}.cu-svg{display:block;width:100%;max-width:420px;margin:6px auto}
+.subh{font:600 22px var(--hd);margin:26px 0 10px}
+.scard{margin-bottom:14px}.scard h3{margin:0 0 6px}.srow{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.srow .ci{color:#bfe9ff}.snote{margin:2px 0 8px;color:var(--dim);font-size:13px}
+details.sall>summary,details.ex>summary{cursor:pointer;color:var(--ice);padding:10px 0;font-size:15px}details.ex{border-bottom:1px solid var(--line)}details.ex>summary{color:var(--ink);list-style:none;display:flex;justify-content:space-between}details.ex>summary::after{content:"+";color:var(--acc)}details.ex[open]>summary::after{content:"−"}details.ex p{margin:0 0 12px;font-size:15px;color:var(--dim)}
 </style>
 </head>
 <body>
@@ -195,6 +201,7 @@ details.about .news{margin:4px 0 0}
   <a href="#satellites" data-t="satellites"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="6" height="6" transform="rotate(45 12 12)"/><path d="M4 4l4 4M16 16l4 4M2 8l6-6M16 22l6-6"/><path d="M17 3a4 4 0 0 1 4 4"/></svg>Satellites</a>
   <a href="#scoreboard" data-t="scoreboard"><svg viewBox="0 0 24 24"><path d="M12 2c3 3 4 7 4 11l-2 4h-4l-2-4c0-4 1-8 4-11z"/><path d="M8 14l-3 3v3l4-2M16 14l3 3v3l-4-2"/></svg>Scoreboard</a>
   <a href="#records" data-t="records"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Records</a>
+  <a href="#science" data-t="science"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>Science</a>
 </nav>
 
 <main>
@@ -222,9 +229,12 @@ details.about .news{margin:4px 0 0}
     <button type="button" data-v="all" aria-pressed="false">Everything</button>
   </div>
   <div class="card map"><svg id="sol" viewBox="0 0 400 400" role="img" aria-label="Top-down map of the solar system with probe positions"></svg>
-    <div class="legend2"><span><i style="background:#ff6b2c"></i>NASA probes</span><span><i style="background:#7fd3ff"></i>Other countries' probes</span></div>
+    <div class="sinfo" id="solinfo" hidden></div>
+    <div class="legend2"><span><i style="background:#ff6b2c"></i>U.S. probes</span><span><i style="background:#7fd3ff"></i>Other countries' probes</span></div>
     <p class="mcap" id="solcap" style="padding-top:0"></p></div>
   <div class="grid" id="probes" style="margin-top:14px"></div>
+  <h3 class="subh" id="probes2h">Other countries' probes</h3>
+  <div class="grid" id="probes2"></div>
 
   <h2>Vehicles at the space stations</h2>
   <p class="sub">Every spacecraft docked to the ISS and China's Tiangong right now, from all countries.</p>
@@ -282,6 +292,20 @@ details.about .news{margin:4px 0 0}
   </div>
   <div class="feed" id="feed"></div>
   <p class="note" style="color:var(--dim)">Hand-picked entries, plus automatic ones when a US rocket reaches a round number of launches.</p>
+</section>
+
+<section id="science">
+  <h2>Science</h2>
+  <p class="sub">Live numbers, worked out from the latest positions each time you open the page, and short explainers to brush up on.</p>
+  <div class="card scard"><h3>Signal time right now</h3><p class="snote">How long a radio message from Earth takes to arrive, one way.</p><div id="sig"></div></div>
+  <div class="card scard"><h3>Today's numbers</h3><div id="today"></div></div>
+  <div class="card scard"><h3>Explainers</h3>
+    <details class="ex"><summary>What is an AU?</summary><p>An astronomical unit is the average distance from Earth to the Sun, about 150 million km (93 million miles). Astronomers use it because kilometers get unwieldy across the solar system. Jupiter is about 5 AU from the Sun, Neptune about 30, and Voyager 1 about 173.</p></details>
+    <details class="ex"><summary>Light-time: why messages lag</summary><p>Radio signals travel at the speed of light, about 300,000 km every second. That's fast, but space is big: crossing 1 AU takes about 8 minutes. A command to Voyager 1 takes about a day to arrive, so engineers wait about two days to hear back, and far-off probes have to look after themselves in between.</p></details>
+    <details class="ex"><summary>Lagrange points L1 and L2</summary><p>There are spots where the pull of the Sun and Earth balances a spacecraft's orbit, so it keeps pace with Earth. L1 is about 1.5 million km toward the Sun, with a clear view of the Sun and the solar wind headed our way. L2 is the same distance on the far side, where a telescope can keep the Sun, Earth and Moon behind its shade. Craft there loop around the point rather than sitting on it.</p></details>
+    <details class="ex"><summary>Gravity assists: borrowing a planet's speed</summary><p>A probe can pick up speed, or bend its path, by swinging close past a planet that is moving around the Sun. The planet gives up a tiny, unmeasurable amount of its own motion, and the probe gets a free boost. Europa Clipper and JUICE both swung past Earth this way in 2026 on their way to Jupiter.</p></details>
+    <details class="ex"><summary>The edge of the Sun's bubble</summary><p>The Sun blows out a wind of charged particles that inflates a huge bubble called the heliosphere. Its edge, the heliopause, is where that wind meets the thin gas between the stars, roughly 120 AU out. Voyager 1 crossed it in 2012 and Voyager 2 in 2018, so both are now in interstellar space.</p></details>
+  </div>
 </section>
 </main>
 <footer>Data: <a href="https://thespacedevs.com/llapi">Launch Library 2</a>, <a href="https://ssd.jpl.nasa.gov/horizons/">NASA JPL Horizons</a>, <a href="https://celestrak.org">CelesTrak</a> and <a href="https://spaceflightnewsapi.net">Spaceflight News API</a>, refreshed hourly.</footer>
@@ -353,6 +377,7 @@ const R={
 
 // probe drawings, 84x84
 const PI={
+ gen:`<rect x="6" y="34" width="22" height="16" fill="#2a56c6"/><rect x="56" y="34" width="22" height="16" fill="#2a56c6"/><path d="M6 42h22M56 42h22M17 34v16M67 34v16" stroke="#13306f"/><rect x="30" y="30" width="24" height="24" rx="3" fill="#cfd5de"/><path d="M42 30v-8" stroke="#9aa3b0" stroke-width="2"/><path d="M32 22a10 6 0 0 0 20 0z" fill="#e8ebf0"/>`,
  voy:`<path d="M42 14a22 9 0 1 0 .1 0z" fill="#e8ebf0"/><path d="M42 14a22 9 0 0 0-22 9h44a22 9 0 0 0-22-9z" fill="#fff"/><rect x="36" y="31" width="12" height="12" fill="#bfa36a"/><path d="M48 37l26 22M36 37L14 52M42 43v28" stroke="#9aa3b0" stroke-width="2"/><circle cx="74" cy="59" r="3" fill="#9aa3b0"/>`,
  nh:`<path d="M24 52l18-30 18 30z" fill="#d9b25c"/><path d="M42 22l18 30H42z" fill="#000" opacity=".2"/><ellipse cx="42" cy="22" rx="18" ry="6" fill="#f2f4f7"/><rect x="58" y="48" width="14" height="6" fill="#3a3f48"/>`,
  jw:`<path d="M10 58l32-10 32 10-32 12z" fill="#7a5ea8" opacity=".55"/><path d="M14 56l28-8 28 8-28 10z" fill="#c9b6e8" opacity=".6"/>${[[42,22],[34,27],[50,27],[34,36],[50,36],[42,41],[42,31]].map(([x,y])=>`<path d="M${x-5} ${y}l2.5-4.3h5l2.5 4.3-2.5 4.3h-5z" fill="#e7b73b" stroke="#a87b16" stroke-width=".6"/>`).join('')}`,
@@ -377,13 +402,14 @@ const LAND='M120.4 170.0L120.1 170.5L119.8 171.0L117.7 170.9L115.5 170.9L114.3 1
 function boot(hub,cur){
 $('upd').textContent='Live data updated '+ago(hub.updated);
 since(hub,cur);
-upnext(hub);missions(hub,cur);deep(hub,cur);sats(hub,cur);board(hub,cur);starship(hub,cur);records(hub,cur);history(cur);
+upnext(hub);missions(hub,cur);deep(hub,cur);science(hub);sats(hub,cur);board(hub,cur);starship(hub,cur);records(hub,cur);history(cur);
 tick();
 }
 
 // ---------- New since last visit ----------
 // The page keeps a small snapshot in this browser. A new visit starts after an hour away;
 // until then the page keeps comparing against the visit before, so the marks don't vanish on refresh.
+let LAST_VISIT=null;
 function since(hub,cur){
 const snap={t:Date.now(),
   launch:(hub.recent||[]).filter(l=>[3,4,7].includes(l.status_id)).map(l=>l.slug),
@@ -393,7 +419,9 @@ const snap={t:Date.now(),
   news:Object.entries(hub.news||{}).filter(([k,v])=>v&&Date.now()-new Date(v.date)<365*864e5).map(([k,v])=>k+'|'+v.url)};
 let st=null;try{st=JSON.parse(localStorage.getItem('sc-visit')||'null')}catch(e){}
 const base=!st||!st.snap?null:Date.now()-st.at>36e5?st.snap:st.base;
-try{localStorage.setItem('sc-visit',JSON.stringify({at:Date.now(),snap,base}))}catch(e){}
+// when the last separate visit began, for numbers like how far Voyager 1 has moved since then
+LAST_VISIT=!st?null:Date.now()-st.at>36e5?st.at:(st.prev||null);
+try{localStorage.setItem('sc-visit',JSON.stringify({at:Date.now(),snap,base,prev:LAST_VISIT}))}catch(e){}
 const el=$('since');
 for(const k in NEW)NEW[k]=new Set();
 for(const a of document.querySelectorAll('nav a'))a.classList.remove('has-new');
@@ -447,128 +475,164 @@ $('veh').innerHTML=veh.map(v=>`<div class="card veh"><span class="dot live" styl
 }
 
 // Solar system map. Inner planets and To Jupiter are top-down maps on a square-root scale, with a strip
-// under them that zooms in on Earth's L1 and L2 points. Everything is a distance scale from the Sun.
+// under them that zooms in on Earth, the Moon and the L1 and L2 points. Everything is a distance scale from the Sun.
+// Tap any dot for a short line about it; tap a planet or the Moon with missions around it for a close-up.
 const VIEWS={
- inner:{au:2.1,cap:'Out to just past Mars, seen from above. Telescopes at the L1 and L2 points sit too close to Earth to tell apart at this size, so the strip underneath zooms in on Earth. Probes farther out are on To Jupiter and Everything. Positions from NASA JPL Horizons.'},
- mid:{au:5.8,cap:'Out to Jupiter, seen from above. Distances are squeezed so the inner planets get room. The strip underneath zooms in on Earth. Probes beyond Jupiter are on Everything. Positions from NASA JPL Horizons.'},
- all:{cap:'How far each probe is from the Sun. Each step down the line is 10 times farther, so the whole solar system fits. Light-time is how long sunlight takes to get there: 8 minutes to Earth and about a day to Voyager 1. Positions from NASA JPL Horizons.'}};
-const CLT=299792.458;
+ inner:{au:2.1,cap:'Out to just past Mars, seen from above. Tap a dot for what it is doing, or a ringed planet to see the missions around it. The strip underneath zooms in on Earth. Positions from NASA JPL Horizons.'},
+ mid:{au:5.8,cap:'Out to Jupiter, seen from above. Distances are squeezed so the inner planets get room. Tap a dot or a ringed planet. Probes beyond Jupiter are on Everything. Positions from NASA JPL Horizons.'},
+ all:{cap:'How far each probe is from the Sun. Each step down the line is 10 times farther, so the whole solar system fits. Light-time is how long sunlight takes to get there. Tap a probe for what it is doing. Positions from NASA JPL Horizons.'}};
+const CLT=299792.458,AU=149597870.7;
 const ltS=au=>{const s=au*AU/CLT;return s<3600?Math.round(s/60)+' light-min':(s/3600<10?(s/3600).toFixed(1):Math.round(s/3600))+' light-hours'};
-const mapItems=(P,cur)=>[...cur.probes.map(p=>[p,false]),...(cur.probes_intl||[]).map(p=>[p,true]),...(cur.probes_more||[]).map(p=>[p,!p.nasa]),...(cur.lpoint||[]).map(p=>[p,!p.nasa])]
-  .map(([p,intl])=>({p,intl,o:P[p.id]||(p.body?P[p.body]:null)})).filter(x=>x.o);
+const PLAN=[['mercury','Mercury','#a7a29a',2.2],['venus','Venus','#e8cf96',3.2],['earth','Earth','#4e9bff',3.6],['mars','Mars','#e0673a',3],['jupiter','Jupiter','#d8b48a',7],['saturn','Saturn','#e7d39a',6],['uranus','Uranus','#9fe1e6',4.5],['neptune','Neptune','#5a7cf0',4.5]];
+const PN=Object.fromEntries(PLAN.map(p=>[p[0],p[1]]));PN.moon='the Moon';
+const cap1=s=>s[0].toUpperCase()+s.slice(1);
 const pcol=i=>i?'#7fd3ff':'#ff6b2c';
-const short=(p,bodyN)=>p.body&&bodyN[p.body]>1?p.body[0].toUpperCase()+p.body.slice(1)+' missions':p.name.replace('James Webb Space Telescope','JWST').replace(' Solar Probe','').replace('Mars Reconnaissance Orbiter','MRO');
+const short=p=>p.name.replace('James Webb Space Telescope','JWST').replace(' Solar Probe','').replace('Mars Reconnaissance Orbiter','MRO');
+// every craft the hub knows, with its position and the planet (or Moon) it belongs to, if any
+let ITEMS=[],IX={};
+function mapItems(P,cur){
+ const raw=[...cur.probes.map(p=>[p,false]),...(cur.probes_more||[]).filter(p=>p.nasa).map(p=>[p,false]),...(cur.probes_intl||[]).map(p=>[p,true]),...(cur.probes_more||[]).filter(p=>!p.nasa).map(p=>[p,true]),...(cur.lpoint||[]).map(p=>[p,!p.nasa])];
+ const out=[];
+ for(const [p,intl] of raw){const o=P[p.id]||(p.body?P[p.body]:null);if(!o)continue;let host=p.body||null;
+  if(!host&&!p.lpoint)for(const [k] of PLAN){const q=P[k];if(q&&k!=='earth'&&Math.hypot(o.x-q.x,o.y-q.y,o.z-q.z)<0.01*AU){host=k;break}}
+  out.push({p,intl,o,host})}
+ return out;
+}
 function solMap(P,cur,view){
-if(view==='all')return ladder(P,cur);
+if(view==='all')return ladder(P);
 const c=200,V=VIEWS[view],k=180/Math.sqrt(V.au),sc=a=>k*Math.sqrt(a),edge=V.au*1.08;
 const pt=o=>{const au=Math.hypot(o.x,o.y,o.z)/AU,r=sc(au),ang=Math.atan2(o.y,o.x);return [c+r*Math.cos(ang),c-r*Math.sin(ang),au,ang]};
-const pl=[['mercury','Mercury','#a7a29a',2.2],['venus','Venus','#e8cf96',3.2],['earth','Earth','#4e9bff',3.6],['mars','Mars','#e0673a',3],['jupiter','Jupiter','#d8b48a',7]];
-const zoom=view==='mid'?1.3:1.8;
-const boxes=[[c-12,c-12,c+12,c+12]];
-let g=`<circle cx="${c}" cy="${c}" r="15" fill="#ffd25a" opacity=".15"/><circle cx="${c}" cy="${c}" r="9" fill="#ffd25a"/>`;
-for(const [key,n,col,r0] of pl){const o=P[key];if(!o)continue;const [x,y,au]=pt(o);if(au>edge)continue;const r=r0*zoom;
+const zoom=view==='mid'?1.3:1.8,boxes=[[c-12,c-12,c+12,c+12]];
+const hosted={};for(const it of ITEMS)if(it.host&&it.host!=='moon')(hosted[it.host]=hosted[it.host]||[]).push(it);
+let g=`<circle cx="${c}" cy="${c}" r="15" fill="#ffd25a" opacity=".15"/><circle cx="${c}" cy="${c}" r="9" fill="#ffd25a"/>`,hits='';
+const lab=[];
+for(const [key,n,col,r0] of PLAN.slice(0,5)){const o=P[key];if(!o)continue;const [x,y,au]=pt(o);if(au>edge)continue;const r=r0*zoom,hs=hosted[key];
   g+=`<circle cx="${c}" cy="${c}" r="${sc(au)}" fill="none" stroke="#2a3a5c" stroke-width=".7"/><circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>`;
   boxes.push([x-r,y-r,x+r,y+r]);
-  const an=x>330?'end':x<70?'start':'middle',w=n.length*5.6,x0=an==='end'?x-w:an==='start'?x:x-w/2;boxes.push([x0,y-r-14,x0+w,y-r-2]);g+=`<text x="${x}" y="${y-r-4}" text-anchor="${an}" class="pl">${n}</text>`}
-// probes inside this view's edge; ones at L1 and L2 go in the strip below, ones farther out are on the bigger maps
-const all=mapItems(P,cur),bodyN={};
-for(const {p} of all)if(p.body)bodyN[p.body]=(bodyN[p.body]||0)+1;
-const groups=[],atBody={};
-for(const {p,intl,o} of all){if(p.lpoint)continue;const v=pt(o);if(v[2]>edge)continue;
-  // missions at the same planet share one dot, orange if NASA has one there, and are listed under the map
-  if(p.body&&bodyN[p.body]>1){(atBody[p.body]=atBody[p.body]||[]).push([p,intl]);
-    const gb=groups.find(q=>q.body===p.body);if(gb){gb.intl=gb.intl&&intl;gb.k++;gb.n=[p.body[0].toUpperCase()+p.body.slice(1)+': '+gb.k+' missions']}else groups.push({x:v[0],y:v[1],n:[short(p,bodyN)],intl,body:p.body,k:1});continue}
-  const gr=groups.find(q=>!q.body&&q.intl===intl&&Math.hypot(q.x-v[0],q.y-v[1])<12),nm=short(p,bodyN);
-  if(gr){if(!gr.n.includes(nm))gr.n.push(nm)}else groups.push({x:v[0],y:v[1],n:[nm],intl})}
+  if(hs){const anyUS=hs.some(h=>!h.intl);g+=`<circle cx="${x}" cy="${y}" r="${r+5}" fill="none" stroke="${pcol(!anyUS)}" stroke-width="1.4" stroke-dasharray="3 2"/>`;boxes.push([x-r-6,y-r-6,x+r+6,y+r+6]);
+    hits+=`<circle cx="${x}" cy="${y}" r="${Math.max(r+8,14)}" fill="transparent" data-host="${key}" style="cursor:pointer"/>`;
+    lab.push({x,y,t:hs.length>1?`${n}: ${hs.length} missions`:short(hs[0].p),intl:!anyUS,r:r+6,host:key})}
+  const an=x>330?'end':x<70?'start':'middle',w=n.length*5.6,x0=an==='end'?x-w:an==='start'?x:x-w/2;
+  if(!hs){boxes.push([x0,y-r-14,x0+w,y-r-2]);g+=`<text x="${x}" y="${y-r-4}" text-anchor="${an}" class="pl">${n}</text>`}}
+// probes inside this view's edge, not tied to a planet; L1/L2 and Moon craft go in the strip below
+const groups=[];
+for(const it of ITEMS){if(it.p.lpoint||it.host)continue;const v=pt(it.o);if(v[2]>edge)continue;
+  const gr=groups.find(q=>q.intl===it.intl&&Math.hypot(q.x-v[0],q.y-v[1])<12);
+  if(gr){gr.n.push(short(it.p));gr.ids.push(it.p.id)}else groups.push({x:v[0],y:v[1],n:[short(it.p)],ids:[it.p.id],intl:it.intl})}
 const hit=b=>boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);
-for(const q of groups){g+=`<circle cx="${q.x}" cy="${q.y}" r="3.2" fill="${pcol(q.intl)}" stroke="#fff" stroke-width="1"/>`;boxes.push([q.x-4,q.y-4,q.x+4,q.y+4])}
-for(const q of groups){const t=q.n.join(', '),w=t.length*(q.intl?6:6.9);let best=null;
-  for(const [dx,dy] of [[7,14],[7,-6],[-7,14],[-7,-6],[9,28],[-9,28],[9,-20],[-9,-20],[12,42],[-12,42],[14,-34],[-14,-34],[16,56],[-16,56]]){const x0=dx>0?q.x+dx:q.x+dx-w,b=[x0,q.y+dy-11,x0+w,q.y+dy+2];if(x0<2||x0+w>398||b[1]<2||b[3]>398)continue;if(!hit(b)){best=[dx,dy,b];break}}
-  if(!best)best=[7,14,[q.x+7,q.y+3,q.x+7+w,q.y+16]];boxes.push(best[2]);const [dx,dy]=best;
-  g+=`${Math.abs(dy)>20?`<line x1="${q.x}" y1="${q.y}" x2="${q.x+dx}" y2="${q.y+dy-4}" stroke="${pcol(q.intl)}" stroke-opacity=".5"/>`:''}<text x="${q.x+dx}" y="${q.y+dy}" text-anchor="${dx>0?'start':'end'}" class="${q.intl?'pi':'pr'}">${esc(t)}</text>`}
-let lh=0;
-for(const [b,list] of Object.entries(atBody)){const nm=b[0].toUpperCase()+b.slice(1),by={};
-  for(const [p,intl] of list){const a=intl?(p.agency||'Other'):'NASA';(by[a]=by[a]||[]).push(short(p,{}))}
-  const rows=Object.entries(by).sort((x,y)=>(y[0]==='NASA')-(x[0]==='NASA')).map(([a,n])=>`<tspan class="${a==='NASA'?'pr':'pi'}" style="font-size:11px">${esc(n.join(', '))}</tspan><tspan class="pl"> (${esc(a)})</tspan>`);
-  g+=`<text x="16" y="${408+lh}" class="pl" style="font-weight:600;fill:#cfd8e6">At ${nm}</text>`;lh+=15;
-  rows.forEach(r=>{g+=`<text x="16" y="${408+lh}">${r}</text>`;lh+=15});lh+=6}
-const s=lstrip(P,all,400+lh);
-return {svg:g+s.svg,h:400+lh+s.h};
+for(const q of groups){g+=`<circle cx="${q.x}" cy="${q.y}" r="3.2" fill="${pcol(q.intl)}" stroke="#fff" stroke-width="1"/>`;boxes.push([q.x-4,q.y-4,q.x+4,q.y+4]);
+  hits+=`<circle cx="${q.x}" cy="${q.y}" r="11" fill="transparent" data-ids="${q.ids.join(',')}" style="cursor:pointer"/>`}
+const place=(x,y,t,intl,rr,ids,host)=>{const w=t.length*(intl?6:6.9);let best=null;
+  for(const [dx,dy] of [[rr,14],[rr,-6],[-rr,14],[-rr,-6],[9,28],[-9,28],[9,-20],[-9,-20],[12,42],[-12,42],[14,-34],[-14,-34],[16,56],[-16,56]]){const x0=dx>0?x+dx:x+dx-w,b=[x0,y+dy-11,x0+w,y+dy+2];if(x0<2||x0+w>398||b[1]<2||b[3]>398)continue;if(!hit(b)){best=[dx,dy,b];break}}
+  if(!best)best=[rr,14,[x+rr,y+3,x+rr+w,y+16]];boxes.push(best[2]);const [dx,dy,b]=best;
+  g+=`${Math.abs(dy)>20?`<line x1="${x}" y1="${y}" x2="${x+dx}" y2="${y+dy-4}" stroke="${pcol(intl)}" stroke-opacity=".5"/>`:''}<text x="${x+dx}" y="${y+dy}" text-anchor="${dx>0?'start':'end'}" class="${intl?'pi':'pr'}">${esc(t)}</text>`;
+  hits+=`<rect x="${b[0]}" y="${b[1]-3}" width="${b[2]-b[0]}" height="${b[3]-b[1]+6}" fill="transparent" ${host?`data-host="${host}"`:`data-ids="${ids.join(',')}"`} style="cursor:pointer"/>`};
+for(const l of lab)place(l.x,l.y,l.t,l.intl,l.r,null,l.host);
+for(const q of groups)place(q.x,q.y,q.n.join(', '),q.intl,7,q.ids);
+const s=lstrip(P,400);
+return {svg:g+s.svg+hits+s.hits,h:400+s.h};
 }
 // Earth's neighborhood: the Sun is to the left, L1 sits 1.5 million km sunward and L2 1.5 million km beyond Earth.
-function lstrip(P,all,y0){
-const E=P.earth,L=all.filter(x=>x.p.lpoint);if(!E||!L.length)return {svg:'',h:0};
-const rows=Math.min(3,Math.max(...['L1','L2'].map(n=>L.filter(q=>q.p.lpoint===n).length))),H=162+(rows-1)*15,cx=200,cy=y0+70,s=150/1.5e6,r=Math.hypot(E.x,E.y),ux=E.x/r,uy=E.y/r;
-let g=`<rect x="4" y="${y0+4}" width="392" height="${H-8}" rx="12" fill="#0b1324" stroke="#22324f"/>
-<text x="16" y="${y0+22}" class="pl" style="font-weight:600;fill:#cfd8e6">Zoomed in on Earth: the L1 and L2 points</text>
+function lstrip(P,y0){
+const E=P.earth,L=ITEMS.filter(x=>x.p.lpoint),M=ITEMS.filter(x=>x.host==='moon');if(!E||(!L.length&&!M.length))return {svg:'',h:0,hits:''};
+const rows=Math.min(3,Math.max(1,...['L1','L2'].map(n=>L.filter(q=>q.p.lpoint===n).length))),H=162+(rows-1)*15,cx=200,cy=y0+70,s=150/1.5e6,r=Math.hypot(E.x,E.y),ux=E.x/r,uy=E.y/r;
+const off=o=>{const dx=o.x-E.x,dy=o.y-E.y;return [dx*ux+dy*uy,-dx*uy+dy*ux]};
+let hits='',g=`<rect x="4" y="${y0+4}" width="392" height="${H-8}" rx="12" fill="#0b1324" stroke="#22324f"/>
+<text x="16" y="${y0+22}" class="pl" style="font-weight:600;fill:#cfd8e6">Zoomed in on Earth: the Moon, L1 and L2</text>
 <line x1="20" y1="${cy}" x2="380" y2="${cy}" stroke="#2a3a5c" stroke-dasharray="3 4"/>
 <path d="M14 ${cy}l7 -4v8z" fill="#ffd25a"/><text x="14" y="${cy+16}" class="pl">To the Sun</text>
-<circle cx="${cx}" cy="${cy}" r="${384400*s}" fill="none" stroke="#2a3a5c"/><text x="${cx+384400*s*.75+4}" y="${cy-384400*s*.75}" class="pl">Moon's orbit</text>
+<circle cx="${cx}" cy="${cy}" r="${384400*s}" fill="none" stroke="#2a3a5c"/>
 <circle cx="${cx}" cy="${cy}" r="5" fill="#4e9bff"/><text x="${cx}" y="${cy+18}" text-anchor="middle" class="pl">Earth</text>`;
+if(P.moon){const [a,b]=off(P.moon),x=cx+a*s,y=cy-b*s,us=M.some(m=>!m.intl);
+  g+=`<circle cx="${x}" cy="${y}" r="4" fill="#c9c6bd"/>${M.length?`<circle cx="${x}" cy="${y}" r="9" fill="none" stroke="${pcol(!us)}" stroke-width="1.3" stroke-dasharray="3 2"/>`:''}<text x="${x+(a>0?12:-12)}" y="${y-8}" text-anchor="${a>0?'start':'end'}" class="${M.length?'pr':'pl'}">${M.length?`Moon: ${M.length} missions`:'Moon'}</text>`;
+  if(M.length)hits+=`<circle cx="${x}" cy="${y}" r="16" fill="transparent" data-host="moon" style="cursor:pointer"/>`}
 const lx={L1:cx-150,L2:cx+150};
 for(const [n,x] of Object.entries(lx))g+=`<path d="M${x-4} ${cy-4}l8 8M${x+4} ${cy-4}l-8 8" stroke="#9aa7bd" stroke-width="1.2"/><text x="${x}" y="${cy-9}" text-anchor="middle" class="pl" style="font-weight:600">${n}</text>`;
-for(const {p,intl,o} of L){const dx=o.x-E.x,dy=o.y-E.y,a=dx*ux+dy*uy,b=-dx*uy+dy*ux;
-  const x=Math.min(Math.max(cx+a*s,10),390),y=Math.min(Math.max(cy-b*s,y0+30),cy+40);
-  g+=`<circle cx="${x}" cy="${y}" r="2.6" fill="${pcol(intl)}" stroke="#fff" stroke-width=".8"/>`}
+for(const {p,intl,o} of L){const [a,b]=off(o),x=Math.min(Math.max(cx+a*s,10),390),y=Math.min(Math.max(cy-b*s,y0+30),cy+40);
+  g+=`<circle cx="${x}" cy="${y}" r="2.6" fill="${pcol(intl)}" stroke="#fff" stroke-width=".8"/>`;hits+=`<circle cx="${x}" cy="${y}" r="8" fill="transparent" data-ids="${p.id}" style="cursor:pointer"/>`}
 // names listed under each point, two columns, since the craft circle their point in loops too small to label one by one
 for(const [n,x] of Object.entries(lx)){const at=L.filter(q=>q.p.lpoint===n);if(!at.length)continue;
   const left=n==='L1',an=left?'start':'end',tx=left?16:384;
   g+=`<text x="${tx}" y="${cy+58}" text-anchor="${an}" class="pl">${left?'L1: 1.5 million km sunward':'L2: 1.5 million km beyond Earth'}</text>`;
-  at.forEach((q,i)=>{const col=Math.floor(i/3),xx=left?tx+col*86:tx-col*86;g+=`<text x="${xx}" y="${cy+75+(i%3)*15}" text-anchor="${an}" class="${q.intl?'pi':'pr'}">${esc(short(q.p,{}))}</text>`})}
-return {svg:g,h:H+4};
+  at.forEach((q,i)=>{const col=Math.floor(i/3),xx=left?tx+col*86:tx-col*86,yy=cy+75+(i%3)*15,w=short(q.p).length*7;
+    g+=`<text x="${xx}" y="${yy}" text-anchor="${an}" class="${q.intl?'pi':'pr'}">${esc(short(q.p))}</text>`;
+    hits+=`<rect x="${left?xx:xx-w}" y="${yy-12}" width="${w}" height="15" fill="transparent" data-ids="${q.p.id}" style="cursor:pointer"/>`})}
+return {svg:g,h:H+4,hits};
 }
 // Everything: one line out from the Sun on a log scale, planets and landmarks on the left, probes on the right.
-function ladder(P,cur){
-const all=mapItems(P,cur),bodyN={},W=400,top=40,bot=560,lo=Math.log10(.3),hi=Math.log10(220),ax=165;
+function ladder(P){
+const W=400,top=40,bot=560,lo=Math.log10(.3),hi=Math.log10(220),ax=165;
 const y=au=>top+(Math.log10(Math.max(au,.3))-lo)/(hi-lo)*(bot-top),dau=o=>Math.hypot(o.x,o.y,o.z)/AU;
-let g=`<circle cx="${ax}" cy="20" r="9" fill="#ffd25a"/><circle cx="${ax}" cy="20" r="15" fill="#ffd25a" opacity=".15"/><text x="${ax-20}" y="24" text-anchor="end" class="pl">Sun</text>
+let hits='',g=`<circle cx="${ax}" cy="20" r="9" fill="#ffd25a"/><circle cx="${ax}" cy="20" r="15" fill="#ffd25a" opacity=".15"/><text x="${ax-20}" y="24" text-anchor="end" class="pl">Sun</text>
 <line x1="${ax}" y1="30" x2="${ax}" y2="${bot+6}" stroke="#2a3a5c" stroke-width="1.4"/>`;
+const fau=au=>au<10?au.toFixed(1):Math.round(au);
 const band=(a,b,t)=>{g+=`<rect x="${ax-5}" y="${y(a)}" width="10" height="${y(b)-y(a)}" rx="3" fill="#9aa7bd" opacity=".25"/>`;return [t,(y(a)+y(b))/2,`${a} to ${b} AU`]};
 const left=[];
-for(const [key,n,col,r0] of [['mercury','Mercury','#a7a29a',3],['venus','Venus','#e8cf96',3.5],['earth','Earth','#4e9bff',4],['mars','Mars','#e0673a',3.5],['jupiter','Jupiter','#d8b48a',6],['saturn','Saturn','#e7d39a',5.5],['uranus','Uranus','#9fe1e6',4.5],['neptune','Neptune','#5a7cf0',4.5]]){const o=P[key];if(!o)continue;const au=dau(o);
-  g+=`<circle cx="${ax}" cy="${y(au)}" r="${r0}" fill="${col}"/>`;left.push([n,y(au),`${au<10?au.toFixed(1):Math.round(au)} AU · ${ltS(au)}`])}
+for(const [key,n,col] of PLAN){const o=P[key];if(!o)continue;const au=dau(o);g+=`<circle cx="${ax}" cy="${y(au)}" r="${key==='jupiter'||key==='saturn'?6:4}" fill="${col}"/>`;left.push([n,y(au),`${fau(au)} AU · ${ltS(au)}`])}
 left.push(band(2.2,3.3,'Asteroid belt'));left.push(band(30,50,'Kuiper Belt'));
 g+=`<line x1="${ax-8}" y1="${y(121)}" x2="${ax+8}" y2="${y(121)}" stroke="#9aa7bd" stroke-dasharray="2 2"/>`;left.push(["Edge of the Sun's bubble",y(121),'about 120 AU']);
 const LD=CLT*86400/AU;g+=`<line x1="${ax-8}" y1="${y(LD)}" x2="${ax+8}" y2="${y(LD)}" stroke="#ffd25a" stroke-width="1.2"/>`;left.push(['1 light-day',y(LD),Math.round(LD)+' AU']);
 // stack labels so none overlap, then draw a thin line back to the spot they belong to
 const stack=(rows,gap)=>{rows.sort((a,b)=>a[1]-b[1]);let last=-1e9;for(const r of rows){r[3]=Math.max(r[1],last+gap);last=r[3]}let lim=bot+20;for(let i=rows.length-1;i>=0;i--){if(rows[i][3]>lim)rows[i][3]=lim;lim=rows[i][3]-gap}return rows};
 for(const [t,ty,sub,ly] of stack(left,26)){g+=`${Math.abs(ly-ty)>2?`<line x1="${ax-10}" y1="${ty}" x2="${ax-18}" y2="${ly-4}" stroke="#2a3a5c"/>`:''}<text x="${ax-20}" y="${ly-2}" text-anchor="end" class="pl" style="fill:#cfd8e6">${esc(t)}</text><text x="${ax-20}" y="${ly+10}" text-anchor="end" class="pl" style="font-size:10px">${esc(sub)}</text>`}
-for(const {p} of all)if(p.body)bodyN[p.body]=(bodyN[p.body]||0)+1;
 const right=[];let near=0;
-for(const {p,intl,o} of all){const au=dau(o);if(au<2){near++;continue}if(p.body&&right.some(r=>r[4]===p.body))continue;
-  g+=`<circle cx="${ax}" cy="${y(au)}" r="3" fill="${pcol(intl)}" stroke="#fff" stroke-width=".8"/>`;
-  right.push([short(p,bodyN),y(au),`${au<10?au.toFixed(1):Math.round(au)} AU · ${ltS(au)}`,0,p.body,intl])}
-if(near)right.push([`${near} more between the Sun and Mars`,y(1),'on the Inner planets map',0,null,false,true]);
-for(const [t,ty,sub,ly,b,intl,nr] of stack(right,28)){g+=`<line x1="${ax+4}" y1="${ty}" x2="${ax+16}" y2="${ly-4}" stroke="${nr?'#2a3a5c':pcol(intl)}" stroke-opacity=".5"/><text x="${ax+20}" y="${ly-2}" class="${nr?'pl':intl?'pi':'pr'}"${nr?' style="fill:#cfd8e6"':''}>${esc(t)}</text><text x="${ax+20}" y="${ly+10}" class="pl" style="font-size:10px">${esc(sub)}</text>`}
+for(const it of ITEMS){const au=dau(it.o);if(au<2){near++;continue}
+  g+=`<circle cx="${ax}" cy="${y(au)}" r="3" fill="${pcol(it.intl)}" stroke="#fff" stroke-width=".8"/>`;
+  right.push([short(it.p),y(au),`${fau(au)} AU · ${ltS(au)}`,0,it.p.id,it.intl])}
+if(near)right.push([`${near} more between the Sun and Mars`,y(1),'on the Inner planets map',0,null,false]);
+for(const [t,ty,sub,ly,id,intl] of stack(right,28)){g+=`<line x1="${ax+4}" y1="${ty}" x2="${ax+16}" y2="${ly-4}" stroke="${id?pcol(intl):'#2a3a5c'}" stroke-opacity=".5"/><text x="${ax+20}" y="${ly-2}" class="${!id?'pl':intl?'pi':'pr'}"${!id?' style="fill:#cfd8e6"':''}>${esc(t)}</text><text x="${ax+20}" y="${ly+10}" class="pl" style="font-size:10px">${esc(sub)}</text>`;
+  if(id)hits+=`<rect x="${ax+2}" y="${ly-16}" width="${W-ax-6}" height="30" fill="transparent" data-ids="${id}" style="cursor:pointer"/>`}
 const v1=P.voyager1?dau(P.voyager1):null;
 if(v1){const x=Math.round(268770/v1/100)*100;g+=`<text x="${W/2}" y="${bot+46}" text-anchor="middle" class="pl">The nearest star, Proxima Centauri, is 4.2 light-years away:</text><text x="${W/2}" y="${bot+60}" text-anchor="middle" class="pl">about ${fmt(x)} times as far as Voyager 1.</text>`}
-return {svg:g,h:bot+70};
+return {svg:g+hits,h:bot+70};
 }
+// what one craft is doing and how far away it is, for the line under the map
+const hasCard=p=>!!p.launched&&!p.lpoint&&p.body!=='moon';
+function farTxt(km){const au=km/AU;return au>=0.1?(au<10?au.toFixed(2):Math.round(au))+' AU':km>=1e6?(km/1e6).toFixed(1)+' million km':fmt(Math.round(km/1000)*1000)+' km'}
+function infoLine(it,E){const p=it.p,o=it.o,au=Math.hypot(o.x,o.y,o.z)/AU,ek=E?Math.hypot(o.x-E.x,o.y-E.y,o.z-E.z):null;
+ const who=it.intl?(p.agency||'Other country'):(p.agency||'NASA');
+ return `<div class="sline"><b class="${it.intl?'ci':'cu'}">${esc(p.name)}</b> <span class="ag">${esc(who)}</span><p>${esc(p.status||'')}</p><span class="dd">${au.toFixed(2)} AU from the Sun${ek!=null&&p.body!=='moon'&&!(it.host&&it.host!=='moon')?' · '+farTxt(ek)+' from Earth':it.host?' · at '+esc(PN[it.host]):''}</span>${hasCard(p)?` <a href="#card-${esc(p.id)}" class="jump">See its card</a>`:''}</div>`}
+function closeUp(host,E){const list=ITEMS.filter(i=>i.host===host).sort((a,b)=>a.intl-b.intl),n=list.length,cx=200,cy=150,R=100;
+ const col=host==='moon'?'#c9c6bd':(PLAN.find(p=>p[0]===host)||[])[2]||'#999';
+ let g=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#2a3a5c" stroke-dasharray="4 4"/><circle cx="${cx}" cy="${cy}" r="40" fill="${col}"/><text x="${cx}" y="${cy+5}" text-anchor="middle" class="pr">${esc(cap1(PN[host]).replace('The ',''))}</text>`;
+ list.forEach((it,i)=>{const a=-Math.PI/2+i*2*Math.PI/n,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a),an=Math.cos(a)>.2?'start':Math.cos(a)<-.2?'end':'middle',lx=x+(an==='start'?12:an==='end'?-12:0),ly=y+(an!=='middle'?4:Math.sin(a)<0?-12:20);
+  g+=`<circle cx="${x}" cy="${y}" r="6" fill="${pcol(it.intl)}" stroke="#fff" stroke-width="1.2"/><text x="${lx}" y="${ly}" text-anchor="${an}" class="${it.intl?'pi':'pr'}">${esc(short(it.p))}</text><circle cx="${x}" cy="${y}" r="16" fill="transparent" data-ids="${it.p.id}" style="cursor:pointer"/>`});
+ return `<div class="cu-h"><b>Around ${esc(PN[host])}</b><span>Spots on the ring are for show, not real positions. Tap one.</span></div><svg viewBox="0 0 400 290" class="cu-svg">${g}</svg><div id="cu-line">${list[0]?infoLine(list[0],E):''}</div>`}
 
 // ---------- Deep space ----------
-const AU=149597870.7;
 function deep(hub,cur){
 const P=hub.positions||{},E=P.earth;
+ITEMS=mapItems(P,cur);IX=Object.fromEntries(ITEMS.map(i=>[i.p.id,i]));
 let view='mid';try{view=localStorage.getItem('sc-solview')||'mid'}catch(e){}
+const info=$('solinfo');
 const draw=v=>{view=VIEWS[v]?v:'mid';try{localStorage.setItem('sc-solview',view)}catch(e){}
   for(const b of $('solv').children)b.setAttribute('aria-pressed',b.dataset.v===view);
-  const m=solMap(P,cur,view);$('sol').setAttribute('viewBox',`0 0 400 ${m.h}`);$('sol').innerHTML=m.svg;$('solcap').textContent=VIEWS[view].cap};
+  const m=solMap(P,cur,view);$('sol').setAttribute('viewBox',`0 0 400 ${m.h}`);$('sol').innerHTML=m.svg;$('solcap').textContent=VIEWS[view].cap;info.hidden=true;info.innerHTML=''};
 $('solv').onclick=e=>{const b=e.target.closest('button');if(b)draw(b.dataset.v)};
+const pick=t=>{if(!t)return;if(t.dataset.host){info.innerHTML=closeUp(t.dataset.host,E);info.hidden=false}
+  else if(t.dataset.ids){const its=t.dataset.ids.split(',').map(i=>IX[i]).filter(Boolean);if(!its.length)return;
+    if(info.contains(t)&&$('cu-line')){$('cu-line').innerHTML=infoLine(its[0],E);return}
+    info.innerHTML=its.map(i=>infoLine(i,E)).join('');info.hidden=false}};
+$('sol').onclick=e=>pick(e.target.closest('[data-ids],[data-host]'));
+info.onclick=e=>pick(e.target.closest('[data-ids],[data-host]'));
 draw(view);
 
-const lt=km=>{const s=km/299792.458;return s<60?s.toFixed(1)+' s':s<3600?(s/60).toFixed(1)+' min':(s/3600).toFixed(1)+' h'};
 const dist=km=>km>=1e9?(km/1e9).toFixed(2)+' billion km':(km/1e6).toFixed(km<1e7?2:0)+' million km';
-$('probes').innerHTML=cur.probes.map(p=>{
-  const o=P[p.horizons?p.id:p.body];let km=null,spd=null;
+const card=(p,intl)=>{
+  const it=IX[p.id],o=it?it.o:null;let km=null,spd=null;
   if(o&&E){km=Math.hypot(o.x-E.x,o.y-E.y,o.z-E.z);spd=o.v}
   let ev=(p.events||[]).filter(e=>days(e.date)>=0)[0];
   if(p.perihelion){const b=D(p.perihelion.base),per=p.perihelion.period*864e5;let t=b.getTime();while(t<today.getTime())t+=per;const d=new Date(t);ev={label:'Next close pass of the Sun',date:`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`,approx:true}}
   if(o&&!p.body){const r=Math.hypot(o.x,o.y,o.z);if(r>4.5e9&&o.v>0){const nxt=Math.ceil(r/1e9+1e-6)*1e9,dd=new Date(Date.now()+(nxt-r)/o.v*1e3);dd.setHours(0,0,0,0);if(!ev||D(ev.date)>dd)ev={label:`${nxt/1e9} billion km from the Sun`,date:ymd(dd),approx:true}}}
   if(!ev){const L=D(p.launched);let y=today.getFullYear();let d=new Date(y,L.getMonth(),L.getDate());if(d<today)d=new Date(++y,L.getMonth(),L.getDate());ev={label:(y-L.getFullYear())+' years since launch',date:`${y}-${L.getMonth()+1}-${L.getDate()}`}}
-  const n=days(ev.date);
-  return `<article class="card pcard"><div class="top">${ico(p.icon)}<div class="nm"><h3>${esc(p.name)}</h3><div class="co">Launched ${fmtd(p.launched)} · ${age(p.launched)}</div></div></div>
-<dl class="dl"><dt>Status</dt><dd><span class="dot ${p.light} ${p.light?'':'live'}"></span>${esc(p.status)}</dd>${km?`<dt>From Earth</dt><dd>${dist(km)}</dd><dt>Signal time</dt><dd>${lt(km)} one way</dd>`:''}${spd&&!p.body?`<dt>Speed around the Sun</dt><dd>${fmt(Math.round(spd*3600))} km/h</dd>`:''}</dl>
-${latest(hub,p)}<details class="about"><summary>About this mission</summary><p class="news">${esc(p.about)}</p></details><div class="cd"><b>${cdTxt(n)}</b><span>${esc(ev.label)}<small>${ev.approx?'About ':''}${fmtd(ev.date)}</small></span></div></article>`}).join('');
+  const n=days(ev.date),au=o?Math.hypot(o.x,o.y,o.z)/AU:null;
+  return `<article class="card pcard" id="card-${esc(p.id)}"><div class="top">${ico(PI[p.icon]?p.icon:'gen')}<div class="nm"><h3>${esc(p.name)}</h3><div class="co">${intl||p.agency?esc(p.agency||'')+' · ':''}Launched ${fmtd(p.launched)} · ${age(p.launched)}</div></div></div>
+<dl class="dl"><dt>Status</dt><dd><span class="dot ${p.light||''} ${p.light?'':'live'}"></span>${esc(p.status)}</dd>${km?`<dt>From Earth</dt><dd>${dist(km)}</dd>`:''}${au!=null?`<dt>From the Sun</dt><dd>${au<10?au.toFixed(2):au.toFixed(1)} AU</dd>`:''}${spd&&!p.body?`<dt>Speed around the Sun</dt><dd>${fmt(Math.round(spd*3600))} km/h</dd>`:''}</dl>
+${latest(hub,p)}<details class="about"><summary>About this mission</summary><p class="news">${esc(p.about||'')}</p></details><div class="cd"><b>${cdTxt(n)}</b><span>${esc(ev.label)}<small>${ev.approx?'About ':''}${fmtd(ev.date)}</small></span></div></article>`};
+const us=[...cur.probes,...(cur.probes_more||[]).filter(p=>p.nasa&&hasCard(p))],other=[...(cur.probes_intl||[]),...(cur.probes_more||[]).filter(p=>!p.nasa&&hasCard(p))].filter(hasCard);
+$('probes').innerHTML=us.map(p=>card(p,false)).join('');
+$('probes2').innerHTML=other.map(p=>card(p,true)).join('');
+$('probes2h').hidden=!other.length;
 }
 
 function latest(hub,p){
@@ -699,8 +763,33 @@ $('hof').innerHTML=hof.map(h=>{const [n,co,a,y,f,ok,p,x,m]=h;return `<article cl
 <div class="bar"><i class="a" style="width:${ok/f*100}%"></i><i class="p" style="width:${p/f*100}%"></i><i class="x" style="width:${x/f*100}%"></i></div><div class="pct"><span>${Math.round(ok/f*1000)/10}% success</span><span>${p} partial, ${x} failed</span></div>
 <p class="moment">${m}</p></article>`}).join('');
 
+// ---------- Science ----------
+// Numbers worked out from the latest positions each time the page opens, plus short explainers.
+function science(hub){
+const P=hub.positions||{},E=P.earth;
+const sig=km=>{const s=km/CLT;if(s<60)return s.toFixed(1)+' s';if(s<3600)return (s/60).toFixed(1)+' min';const h=Math.floor(s/3600),m=Math.round((s-h*3600)/60);return `${h} h ${m} min`};
+const rows=[];
+if(E){const seen={};for(const i of ITEMS){if(i.p.body==='moon')continue;
+    // missions sitting at one planet share a single row
+    if(i.p.body){const n=ITEMS.filter(j=>j.p.body===i.p.body).length;if(seen[i.p.body])continue;seen[i.p.body]=1;if(n>1){rows.push([`${cap1(i.p.body)} and its ${n} missions`,Math.hypot(i.o.x-E.x,i.o.y-E.y,i.o.z-E.z),false]);continue}}
+    const nm=i.host?`${i.p.name} (${PN[i.host]})`:i.p.name;rows.push([nm,Math.hypot(i.o.x-E.x,i.o.y-E.y,i.o.z-E.z),i.intl])}
+  if(P.moon)rows.push(['The Moon and its orbiters',Math.hypot(P.moon.x-E.x,P.moon.y-E.y,P.moon.z-E.z),false]);rows.sort((a,b)=>b[1]-a[1])}
+const row=([n,km,intl])=>`<div class="srow"><span class="${intl?'ci':''}">${esc(n)}</span><b>${sig(km)}</b></div>`;
+$('sig').innerHTML=rows.slice(0,8).map(row).join('')+(rows.length>8?`<details class="sall"><summary>Show all ${rows.length}</summary>${rows.slice(8).map(row).join('')}</details>`:'');
+// today's numbers
+const t=[];
+if(E){const au=Math.hypot(E.x,E.y,E.z)/AU;t.push(['Earth to the Sun',`${au.toFixed(3)} AU · ${(au*AU/1e6).toFixed(1)} million km`,'Closest in early January, farthest in early July.'])}
+const syn=29.530588853,ref=Date.UTC(2000,0,6,18,14),age=(((Date.now()-ref)/864e5)%syn+syn)%syn,ill=Math.round((1-Math.cos(2*Math.PI*age/syn))/2*100);
+const ph=age<1.85?'New moon':age<5.54?'Waxing crescent':age<9.23?'First quarter':age<12.92?'Waxing gibbous':age<16.61?'Full moon':age<20.30?'Waning gibbous':age<23.99?'Last quarter':age<27.68?'Waning crescent':'New moon';
+t.push(['The Moon tonight',`${ph} · ${ill}% lit`,`Next full moon in about ${Math.round(((14.77-age)%syn+syn)%syn)} days.`]);
+const v=P.voyager1;
+if(v&&v.v){if(LAST_VISIT){const km=v.v*(Date.now()-LAST_VISIT)/1e3;t.push(['Voyager 1 since your last visit',`+${km>=1e6?(km/1e6).toFixed(1)+' million':fmt(Math.round(km))} km`,`You were last here ${agoL(LAST_VISIT)}. It moves ${v.v.toFixed(1)} km every second.`])}
+  else t.push(['Voyager 1 since your last visit','Come back later',`It moves ${v.v.toFixed(1)} km every second, so it will be farther next time.`])}
+$('today').innerHTML=t.map(([a,b,c])=>`<div class="srow"><span>${esc(a)}</span><b>${esc(b)}</b></div><p class="snote">${esc(c)}</p>`).join('');
+}
+
 // ---------- Tabs ----------
-const tabs=['missions','satellites','scoreboard','records'];
+const tabs=['missions','satellites','scoreboard','records','science'];
 const show=()=>{let t=location.hash.slice(1);if(t==='hall-of-fame'){t='scoreboard';const h=$('hall-of-fame');h.open=true;setTimeout(()=>h.scrollIntoView(),0)}if(!tabs.includes(t)){try{t=localStorage.getItem('sc-tab')}catch(e){}}if(!tabs.includes(t))t='missions';try{localStorage.setItem('sc-tab',t)}catch(e){}for(const s of document.querySelectorAll('main section'))s.classList.toggle('on',s.id===t);for(const a of document.querySelectorAll('nav a'))a.dataset.t===t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')};
 addEventListener('hashchange',()=>{show();scrollTo(0,0)});
 show();
