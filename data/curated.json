@@ -87,8 +87,7 @@
     {"id": "juice", "name": "JUICE", "agency": "Europe", "horizons": "-28"}
   ],
   "probes_more": [
-    {"id": "stereoa", "name": "STEREO-A", "nasa": true, "horizons": "-234", "hz_name": "STEREO.?A|STEREO Ahead"},
-    {"id": "tianwen2", "name": "Tianwen-2", "agency": "China", "hz_find": "Tianwen-2", "hz_name": "Tianwen"}
+    {"id": "stereoa", "name": "STEREO-A", "nasa": true, "horizons": "-234", "hz_name": "STEREO.?A|STEREO Ahead"}
   ],
   "lpoint": [
     {"id": "roman", "name": "Roman", "nasa": true, "lpoint": "L2", "hz_find": "Roman", "hz_name": "Roman"},
