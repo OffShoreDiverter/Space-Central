@@ -131,7 +131,7 @@ footer{max-width:1100px;margin:30px auto 0;padding:0 16px;color:var(--dim);font-
 .pass h3{margin:0 0 4px;font:600 22px/1.1 var(--hd)}
 .pass .when{font:700 34px/1.05 var(--hd);color:var(--acc)}
 .pass p{margin:6px 0 0;font-size:14px;color:var(--dim)}
-.pl{fill:#9aa7bd;font:11px Inter,sans-serif}.pr{fill:#fff;font:600 12px Inter,sans-serif}.pi{fill:#bfe9ff;font:500 11px Inter,sans-serif}
+.pl{fill:#9aa7bd;font:13px Inter,sans-serif}.lb1{fill:#fff;font:600 14.5px Inter,sans-serif}.lb1.i{fill:#bfe9ff}.lb2{fill:#cfd8e6;font:13px Inter,sans-serif}.lb3{fill:#9aa7bd;font:12px Inter,sans-serif}.pr{fill:#fff;font:600 14.5px Inter,sans-serif}.pi{fill:#bfe9ff;font:600 14.5px Inter,sans-serif}.hd2{fill:#fff;font:600 16px Inter,sans-serif}
 
 header{padding-top:calc(20px + env(safe-area-inset-top,0px))}
 .upd{font-size:13px;color:var(--dim);margin-top:4px}
@@ -181,6 +181,7 @@ details.about .news{margin:4px 0 0}
 .pcard.feat{border-color:var(--acc)}
 .pick{font-size:13px;color:var(--acc);font-weight:600}
 .sinfo{margin:0 16px 4px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#0b1324}
+.skey{padding:2px 12px 12px}.skey h4{margin:4px 4px 0;font:600 20px var(--hd);letter-spacing:.3px}.skey .kh{margin:0 4px 8px;font-size:14px;color:var(--dim)}.skey .kg{margin:12px 4px 6px;font-size:12px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--dim)}.krow{display:grid;grid-template-columns:12px 1fr auto;column-gap:10px;width:100%;text-align:left;background:#0f1a30;border:1px solid transparent;border-radius:12px;padding:10px 12px;margin:0 0 6px;color:var(--ink);font:inherit;cursor:pointer}.krow:focus-visible{outline:2px solid var(--ice)}.krow i{width:10px;height:10px;border-radius:50%;margin-top:7px;border:1px solid #fff}.krow b{font-size:17px;line-height:1.35}.krow b.ci{color:#bfe9ff}.krow .ag{color:var(--dim);font-size:13.5px;align-self:start;padding-top:2px}.krow .st{grid-column:2/4;font-size:15.5px;color:#cfd8e6;line-height:1.4}.krow .ds{grid-column:2/4;font-size:14px;color:var(--dim)}
 .sline{padding:6px 0}.sline+.sline{border-top:1px solid var(--line)}.sline b{font-size:16px}.sline b.cu{color:#fff}.sline b.ci{color:#bfe9ff}.sline .ag{color:var(--dim);font-size:13px;margin-left:6px}.sline p{margin:4px 0;font-size:15px}.sline .dd{color:var(--dim);font-size:13px}.sline .jump{color:var(--acc);font-size:13px;margin-left:8px}
 .cu-h b{display:block;font:600 18px var(--hd)}.cu-h span{display:block;color:var(--dim);font-size:13px}.cu-svg{display:block;width:100%;max-width:420px;margin:6px auto}
 .subh{font:600 22px var(--hd);margin:26px 0 10px}
@@ -231,7 +232,8 @@ details.sall>summary,details.ex>summary{cursor:pointer;color:var(--ice);padding:
   <div class="card map"><svg id="sol" viewBox="0 0 400 400" role="img" aria-label="Top-down map of the solar system with probe positions"></svg>
     <div class="sinfo" id="solinfo" hidden></div>
     <div class="legend2"><span><i style="background:#ff6b2c"></i>U.S. probes</span><span><i style="background:#7fd3ff"></i>Other countries' probes</span></div>
-    <p class="mcap" id="solcap" style="padding-top:0"></p></div>
+    <p class="mcap" id="solcap" style="padding-top:0"></p>
+    <div class="skey" id="solkey" hidden></div></div>
   <div class="grid" id="probes" style="margin-top:14px"></div>
   <h3 class="subh" id="probes2h">Other countries' probes</h3>
   <div class="grid" id="probes2"></div>
@@ -478,8 +480,8 @@ $('veh').innerHTML=veh.map(v=>`<div class="card veh"><span class="dot live" styl
 // under them that zooms in on Earth, the Moon and the L1 and L2 points. Everything is a distance scale from the Sun.
 // Tap any dot for a short line about it; tap a planet or the Moon with missions around it for a close-up.
 const VIEWS={
- inner:{au:2.1,cap:'Out to just past Mars, seen from above. Tap a dot for what it is doing, or a ringed planet to see the missions around it. The strip underneath zooms in on Earth. Positions from NASA JPL Horizons.'},
- mid:{au:5.8,cap:'Out to Jupiter, seen from above. Distances are squeezed so the inner planets get room. Tap a dot or a ringed planet. Probes beyond Jupiter are on Everything. Positions from NASA JPL Horizons.'},
+ inner:{au:2.1,cap:'Out to just past Mars, seen from above. Tap a dot for what it is doing, or a ringed planet to see the missions around it. Earth\'s neighborhood underneath zooms in on L1 and L2. Positions from NASA JPL Horizons.'},
+ mid:{au:5.8,cap:'Out to Jupiter, seen from above. Distances are squeezed so the inner planets get room. The craft inside the blue ring are on Inner planets, and probes beyond Jupiter are on Everything. Positions from NASA JPL Horizons.'},
  all:{cap:'How far each probe is from the Sun. Each step down the line is 10 times farther, so the whole solar system fits. Light-time is how long sunlight takes to get there. Tap a probe for what it is doing. Positions from NASA JPL Horizons.'}};
 const CLT=299792.458,AU=149597870.7;
 const ltS=au=>{const s=au*AU/CLT;return s<3600?Math.round(s/60)+' light-min':(s/3600<10?(s/3600).toFixed(1):Math.round(s/3600))+' light-hours'};
@@ -500,6 +502,7 @@ function mapItems(P,cur){
 }
 function solMap(P,cur,view){
 if(view==='all')return ladder(P);
+if(view==='mid')return midMap(P);
 const c=200,V=VIEWS[view],k=180/Math.sqrt(V.au),sc=a=>k*Math.sqrt(a),edge=V.au*1.08;
 const pt=o=>{const au=Math.hypot(o.x,o.y,o.z)/AU,r=sc(au),ang=Math.atan2(o.y,o.x);return [c+r*Math.cos(ang),c-r*Math.sin(ang),au,ang]};
 const zoom=view==='mid'?1.3:1.8,boxes=[[c-12,c-12,c+12,c+12]];
@@ -515,49 +518,114 @@ for(const [key,n,col,r0] of PLAN.slice(0,5)){const o=P[key];if(!o)continue;const
   const an=x>330?'end':x<70?'start':'middle',w=n.length*5.6,x0=an==='end'?x-w:an==='start'?x:x-w/2;
   if(!hs){boxes.push([x0,y-r-14,x0+w,y-r-2]);g+=`<text x="${x}" y="${y-r-4}" text-anchor="${an}" class="pl">${n}</text>`}}
 // probes inside this view's edge, not tied to a planet; L1/L2 and Moon craft go in the strip below
-const groups=[];
+const groups=[],eP=P.earth?pt(P.earth):null,nearE={x:0,y:0,n:[],ids:[],dots:[]};
 for(const it of ITEMS){if(it.p.lpoint||it.host)continue;const v=pt(it.o);if(v[2]>edge)continue;
+  if(eP&&Math.hypot(v[0]-eP[0],v[1]-eP[1])<20){nearE.n.push(short(it.p));nearE.ids.push(it.p.id);nearE.dots.push([v[0],v[1],it.intl]);continue}
   const gr=groups.find(q=>q.intl===it.intl&&Math.hypot(q.x-v[0],q.y-v[1])<12);
   if(gr){gr.n.push(short(it.p));gr.ids.push(it.p.id)}else groups.push({x:v[0],y:v[1],n:[short(it.p)],ids:[it.p.id],intl:it.intl})}
 const hit=b=>boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);
+for(const [x,y,i] of nearE.dots){g+=`<circle cx="${x}" cy="${y}" r="3" fill="${pcol(i)}" stroke="#fff" stroke-width=".8"/>`;boxes.push([x-4,y-4,x+4,y+4])}
+if(nearE.ids.length){const xs=nearE.dots.map(d=>d[0]),ys=nearE.dots.map(d=>d[1]);nearE.x=(Math.min(...xs)+Math.max(...xs))/2;nearE.y=(Math.min(...ys)+Math.max(...ys))/2;hits+=`<circle cx="${nearE.x}" cy="${nearE.y}" r="18" fill="transparent" data-ids="${nearE.ids.join(',')}" style="cursor:pointer"/>`}
 for(const q of groups){g+=`<circle cx="${q.x}" cy="${q.y}" r="3.2" fill="${pcol(q.intl)}" stroke="#fff" stroke-width="1"/>`;boxes.push([q.x-4,q.y-4,q.x+4,q.y+4]);
   hits+=`<circle cx="${q.x}" cy="${q.y}" r="11" fill="transparent" data-ids="${q.ids.join(',')}" style="cursor:pointer"/>`}
-const place=(x,y,t,intl,rr,ids,host)=>{const w=t.length*(intl?6:6.9);let best=null;
+const place=(x,y,t,intl,rr,ids,host)=>{const w=t.length*8.2;let best=null;
   for(const [dx,dy] of [[rr,14],[rr,-6],[-rr,14],[-rr,-6],[9,28],[-9,28],[9,-20],[-9,-20],[12,42],[-12,42],[14,-34],[-14,-34],[16,56],[-16,56]]){const x0=dx>0?x+dx:x+dx-w,b=[x0,y+dy-11,x0+w,y+dy+2];if(x0<2||x0+w>398||b[1]<2||b[3]>398)continue;if(!hit(b)){best=[dx,dy,b];break}}
   if(!best)best=[rr,14,[x+rr,y+3,x+rr+w,y+16]];boxes.push(best[2]);const [dx,dy,b]=best;
   g+=`${Math.abs(dy)>20?`<line x1="${x}" y1="${y}" x2="${x+dx}" y2="${y+dy-4}" stroke="${pcol(intl)}" stroke-opacity=".5"/>`:''}<text x="${x+dx}" y="${y+dy}" text-anchor="${dx>0?'start':'end'}" class="${intl?'pi':'pr'}">${esc(t)}</text>`;
   hits+=`<rect x="${b[0]}" y="${b[1]-3}" width="${b[2]-b[0]}" height="${b[3]-b[1]+6}" fill="transparent" ${host?`data-host="${host}"`:`data-ids="${ids.join(',')}"`} style="cursor:pointer"/>`};
 for(const l of lab)place(l.x,l.y,l.t,l.intl,l.r,null,l.host);
+if(nearE.ids.length)place(nearE.x,nearE.y,nearE.ids.length>1?`${nearE.ids.length} craft by Earth`:nearE.n[0],false,14,nearE.ids);
 for(const q of groups)place(q.x,q.y,q.n.join(', '),q.intl,7,q.ids);
 const s=lstrip(P,400);
 return {svg:g+s.svg+hits+s.hits,h:400+s.h};
 }
-// Earth's neighborhood: the Sun is to the left, L1 sits 1.5 million km sunward and L2 1.5 million km beyond Earth.
+// To Jupiter: a log scale so Venus, Earth and Mars get room. The crowd near Earth stays on Inner planets,
+// shown here as faint dots behind one tappable note; everything farther out gets a name, what it's doing and its distances.
+const INZ=1.75;
+function midMap(P){
+const c=200,K=178/Math.log10(5.9/0.2),rs=au=>K*Math.max(0,Math.log10(au/0.2)),dau=o=>Math.hypot(o.x,o.y,o.z)/AU,E=P.earth;
+const xy=o=>{const r=rs(dau(o)),a=Math.atan2(o.y,o.x);return [c+r*Math.cos(a),c-r*Math.sin(a)]};
+const hosted={};for(const it of ITEMS)if(it.host&&it.host!=='moon')(hosted[it.host]=hosted[it.host]||[]).push(it);
+const boxes=[[c-14,c-14,c+14,c+14]],hit=b=>boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);
+const b1=rs(2.2),b2=rs(3.3);
+let g=`<circle cx="${c}" cy="${c}" r="${(b1+b2)/2}" fill="none" stroke="#9aa7bd" stroke-opacity=".1" stroke-width="${b2-b1}"/><circle cx="${c}" cy="${c}" r="16" fill="#ffd25a" opacity=".15"/><circle cx="${c}" cy="${c}" r="9" fill="#ffd25a"/>`,hits='';
+g+=`<circle cx="${c}" cy="${c}" r="${rs(INZ)}" fill="#4e9bff" fill-opacity=".07" stroke="#4e9bff" stroke-opacity=".35" stroke-dasharray="4 3"/>`;
+const inner=ITEMS.filter(it=>!it.p.lpoint&&!it.host&&dau(it.o)<INZ),outer=ITEMS.filter(it=>!it.p.lpoint&&!it.host&&dau(it.o)>=INZ&&dau(it.o)<6);
+let nIn=inner.length;
+for(const [key,n,col,r0] of PLAN.slice(0,5)){const o=P[key];if(!o)continue;const au=dau(o),[x,y]=xy(o),inn=au<INZ,r=r0*(inn?1.4:1.7);
+  g+=`<circle cx="${c}" cy="${c}" r="${rs(au)}" fill="none" stroke="#2a3a5c" stroke-width=".8"/><circle cx="${x}" cy="${y}" r="${r}" fill="${col}"${inn?' opacity=".8"':''}/>`;boxes.push([x-r-2,y-r-2,x+r+2,y+r+2]);
+  if(inn)nIn+=(hosted[key]||[]).length}
+for(const it of inner){const [x,y]=xy(it.o);g+=`<circle cx="${x}" cy="${y}" r="2.4" fill="${pcol(it.intl)}" opacity=".75"/>`}
+// the note that opens Inner planets
+const ny=c+34;g+=`<rect x="${c-100}" y="${ny}" width="200" height="42" rx="11" fill="#14213b" stroke="#4e9bff" stroke-opacity=".6"/><text x="${c}" y="${ny+18}" text-anchor="middle" class="lb1" style="font-size:12.5px">${nIn} craft near Venus, Earth and Mars</text><text x="${c}" y="${ny+33}" text-anchor="middle" class="lb3" style="fill:#8fc1ff;font-size:11.5px">Tap to zoom in ›</text>`;
+boxes.push([c-102,ny-2,c+102,ny+44]);hits+=`<rect x="${c-100}" y="${ny}" width="200" height="42" fill="transparent" data-view="inner" style="cursor:pointer"/>`;
+for(const [key,n] of PLAN.slice(0,4)){const o=P[key];if(!o)continue;const [x,y]=xy(o),w=n.length*5.6;
+  for(const [dx,dy,an] of [[0,-10,'middle'],[0,18,'middle'],[9,4,'start'],[-9,4,'end']]){const x0=an==='middle'?x-w/2:an==='start'?x+dx:x+dx-w,b=[x0,y+dy-9,x0+w,y+dy+2];if(!hit(b)){boxes.push(b);g+=`<text x="${x+dx}" y="${y+dy}" text-anchor="${an}" class="pl" style="font-size:10px;opacity:.85">${n}</text>`;break}}}
+g+=`<text x="${c}" y="${c-(b1+b2)/2+3}" text-anchor="middle" class="pl" style="font-size:10px;opacity:.6">Asteroid belt</text>`;
+// everything past the ring: craft, and planets with missions around them
+const rows=outer.map(it=>({it,au:dau(it.o),xy:xy(it.o),col:pcol(it.intl),name:short(it.p),l2:cap1((it.p.status||'').replace(/^Healthy, /,'')||' '),l3:`${dau(it.o).toFixed(2)} AU from the Sun`,ids:it.p.id,intl:it.intl}));
+for(const [key,n,col,r0] of PLAN.slice(4,5)){const hs=hosted[key],o=P[key];if(!hs||!o)continue;const au=dau(o),us=hs.some(h=>!h.intl);
+  rows.push({host:key,au,xy:xy(o),col:pcol(!us),r:r0*1.7,name:hs.length>1?`${n}: ${hs.length} missions`:`${n} · ${short(hs[0].p)}`,l2:hs.length>1?'Tap for a close-up':(hs[0].p.status||''),l3:`${au.toFixed(1)} AU from the Sun · ${ltS(au)}`,intl:!us})}
+for(const q of rows){const [x,y]=q.xy;if(q.host){g+=`<circle cx="${x}" cy="${y}" r="${q.r+5}" fill="none" stroke="${q.col}" stroke-width="1.4" stroke-dasharray="3 2"/>`;hits+=`<circle cx="${x}" cy="${y}" r="${q.r+9}" fill="transparent" data-host="${q.host}" style="cursor:pointer"/>`}
+  else{g+=`<circle cx="${x}" cy="${y}" r="4" fill="${q.col}" stroke="#fff" stroke-width="1.2"/>`;boxes.push([x-5,y-5,x+5,y+5]);hits+=`<circle cx="${x}" cy="${y}" r="12" fill="transparent" data-ids="${q.ids}" style="cursor:pointer"/>`}}
+for(const q of rows.sort((a,b)=>b.au-a.au)){const [x,y]=q.xy,l2=q.l2.length>30?q.l2.slice(0,29)+'…':q.l2,w=Math.max(q.name.length*8.5,l2.length*6.6,q.l3.length*6.1),rr=q.host?q.r+8:9;let best=null;
+  for(let d=rr;d<130&&!best;d+=8)for(const [sx,sy] of [[1,0],[-1,0],[1,1],[-1,1],[1,-1],[-1,-1],[0,1],[0,-1]]){const x0=sx>0?x+d*sx:sx<0?x+d*sx-w:x-w/2,yy=y+d*sy-8,b=[x0-5,yy-15,x0+w+5,yy+35];if(b[0]<3||b[2]>397||b[1]<3||b[3]>397)continue;if(!hit(b)){best=[x0,yy,b,d];break}}
+  if(!best)continue;const [x0,yy,b,d]=best;boxes.push(b);
+  if(d>rr+2)g+=`<line x1="${x}" y1="${y}" x2="${x0<x?b[2]:b[0]}" y2="${yy-4}" stroke="${q.col}" stroke-opacity=".6"/>`;
+  g+=`<rect x="${b[0]}" y="${b[1]}" width="${b[2]-b[0]}" height="${b[3]-b[1]}" rx="7" fill="#0a1120" fill-opacity=".86" stroke="#22324f"/><text x="${x0}" y="${yy}" class="lb1${q.intl?' i':''}">${esc(q.name)}</text><text x="${x0}" y="${yy+15}" class="lb2">${esc(l2)}</text><text x="${x0}" y="${yy+29}" class="lb3">${esc(q.l3)}</text>`;
+  hits+=`<rect x="${b[0]}" y="${b[1]}" width="${b[2]-b[0]}" height="${b[3]-b[1]}" fill="transparent" ${q.host?`data-host="${q.host}"`:`data-ids="${q.ids}"`} style="cursor:pointer"/>`}
+const s=lstrip(P,400);
+return {svg:g+s.svg+hits+s.hits,h:400+s.h};
+}
+// The key under a map: every craft in range with what it's doing and how far away it is, nearest the Sun first.
+function mapKey(P,view){
+if(view!=='mid'&&view!=='inner')return '';const lim=view==='mid'?6:VIEWS.inner.au*1.08;
+const E=P.earth,dau=o=>Math.hypot(o.x,o.y,o.z)/AU,ek=o=>E?Math.hypot(o.x-E.x,o.y-E.y,o.z-E.z):null;
+const hosted={};for(const it of ITEMS)if(it.host&&it.host!=='moon')(hosted[it.host]=hosted[it.host]||[]).push(it);
+const rows=ITEMS.filter(it=>!it.p.lpoint&&!it.host&&dau(it.o)<lim).map(it=>({au:dau(it.o),it}));
+for(const [key,n] of PLAN.slice(0,5)){const hs=hosted[key];if(hs&&P[key]&&dau(P[key])<lim)rows.push({au:dau(P[key]),host:key,n,hs})}
+
+rows.sort((a,b)=>a.au-b.au);
+const row=r=>{if(r.host){const us=r.hs.some(h=>!h.intl),one=r.hs.length===1;
+   return `<button type="button" class="krow" data-host="${r.host}"><i style="background:${pcol(!us)}"></i><b${us?'':' class="ci"'}>${esc(one?`${short(r.hs[0].p)} at ${r.n}`:`${r.n}: ${r.hs.length} missions`)}</b><span class="ag">${esc(one?(r.hs[0].p.agency||(r.hs[0].intl?'':'NASA')):'')}</span><span class="st">${esc(one?(r.hs[0].p.status||''):r.hs.map(h=>short(h.p)).join(', '))}</span><span class="ds">${r.au.toFixed(2)} AU from the Sun · tap for a close-up</span></button>`}
+  const p=r.it.p,k=ek(r.it.o);
+  return `<button type="button" class="krow" data-ids="${esc(p.id)}"><i style="background:${pcol(r.it.intl)}"></i><b${r.it.intl?' class="ci"':''}>${esc(p.name)}</b><span class="ag">${esc(p.agency||(r.it.intl?'':'NASA'))}</span><span class="st">${esc(p.status||'')}</span><span class="ds">${r.au.toFixed(2)} AU from the Sun${k!=null?' · '+farTxt(k)+' from Earth':''}</span></button>`};
+if(view==='inner')return `<h4>What's on the map</h4><p class="kh">Every craft out to just past Mars, nearest the Sun first. Tap one to see more.</p>${rows.map(row).join('')}`;
+const near=rows.filter(r=>r.au<INZ),far=rows.filter(r=>r.au>=INZ);
+return `<h4>What's on the map</h4><p class="kh">Every craft out to Jupiter, nearest the Sun first. Tap one to see more.</p>${far.length?`<div class="kg">Past the blue ring</div>${far.map(row).join('')}`:''}${near.length?`<div class="kg">Inside the blue ring, near Venus, Earth and Mars</div>${near.map(row).join('')}`:''}`;
+}
+// Earth's neighborhood: a line from the Sun past L1, Earth and the Moon to L2, then L1 and L2 each zoomed in
+// on today's real positions so every craft has its name beside it.
 function lstrip(P,y0){
 const E=P.earth,L=ITEMS.filter(x=>x.p.lpoint),M=ITEMS.filter(x=>x.host==='moon');if(!E||(!L.length&&!M.length))return {svg:'',h:0,hits:''};
-const rows=Math.min(3,Math.max(1,...['L1','L2'].map(n=>L.filter(q=>q.p.lpoint===n).length))),H=162+(rows-1)*15,cx=200,cy=y0+70,s=150/1.5e6,r=Math.hypot(E.x,E.y),ux=E.x/r,uy=E.y/r;
-const off=o=>{const dx=o.x-E.x,dy=o.y-E.y;return [dx*ux+dy*uy,-dx*uy+dy*ux]};
-let hits='',g=`<rect x="4" y="${y0+4}" width="392" height="${H-8}" rx="12" fill="#0b1324" stroke="#22324f"/>
-<text x="16" y="${y0+22}" class="pl" style="font-weight:600;fill:#cfd8e6">Zoomed in on Earth: the Moon, L1 and L2</text>
-<line x1="20" y1="${cy}" x2="380" y2="${cy}" stroke="#2a3a5c" stroke-dasharray="3 4"/>
-<path d="M14 ${cy}l7 -4v8z" fill="#ffd25a"/><text x="14" y="${cy+16}" class="pl">To the Sun</text>
-<circle cx="${cx}" cy="${cy}" r="${384400*s}" fill="none" stroke="#2a3a5c"/>
-<circle cx="${cx}" cy="${cy}" r="5" fill="#4e9bff"/><text x="${cx}" y="${cy+18}" text-anchor="middle" class="pl">Earth</text>`;
-if(P.moon){const [a,b]=off(P.moon),x=cx+a*s,y=cy-b*s,us=M.some(m=>!m.intl);
-  g+=`<circle cx="${x}" cy="${y}" r="4" fill="#c9c6bd"/>${M.length?`<circle cx="${x}" cy="${y}" r="9" fill="none" stroke="${pcol(!us)}" stroke-width="1.3" stroke-dasharray="3 2"/>`:''}<text x="${x+(a>0?12:-12)}" y="${y-8}" text-anchor="${a>0?'start':'end'}" class="${M.length?'pr':'pl'}">${M.length?`Moon: ${M.length} missions`:'Moon'}</text>`;
-  if(M.length)hits+=`<circle cx="${x}" cy="${y}" r="16" fill="transparent" data-host="moon" style="cursor:pointer"/>`}
-const lx={L1:cx-150,L2:cx+150};
-for(const [n,x] of Object.entries(lx))g+=`<path d="M${x-4} ${cy-4}l8 8M${x+4} ${cy-4}l-8 8" stroke="#9aa7bd" stroke-width="1.2"/><text x="${x}" y="${cy-9}" text-anchor="middle" class="pl" style="font-weight:600">${n}</text>`;
-for(const {p,intl,o} of L){const [a,b]=off(o),x=Math.min(Math.max(cx+a*s,10),390),y=Math.min(Math.max(cy-b*s,y0+30),cy+40);
-  g+=`<circle cx="${x}" cy="${y}" r="2.6" fill="${pcol(intl)}" stroke="#fff" stroke-width=".8"/>`;hits+=`<circle cx="${x}" cy="${y}" r="8" fill="transparent" data-ids="${p.id}" style="cursor:pointer"/>`}
-// names listed under each point, two columns, since the craft circle their point in loops too small to label one by one
-for(const [n,x] of Object.entries(lx)){const at=L.filter(q=>q.p.lpoint===n);if(!at.length)continue;
-  const left=n==='L1',an=left?'start':'end',tx=left?16:384;
-  g+=`<text x="${tx}" y="${cy+58}" text-anchor="${an}" class="pl">${left?'L1: 1.5 million km sunward':'L2: 1.5 million km beyond Earth'}</text>`;
-  at.forEach((q,i)=>{const col=Math.floor(i/3),xx=left?tx+col*86:tx-col*86,yy=cy+75+(i%3)*15,w=short(q.p).length*7;
-    g+=`<text x="${xx}" y="${yy}" text-anchor="${an}" class="${q.intl?'pi':'pr'}">${esc(short(q.p))}</text>`;
-    hits+=`<rect x="${left?xx:xx-w}" y="${yy-12}" width="${w}" height="15" fill="transparent" data-ids="${q.p.id}" style="cursor:pointer"/>`})}
-return {svg:g,h:H+4,hits};
+const r=Math.hypot(E.x,E.y),ux=E.x/r,uy=E.y/r,off=o=>{const dx=o.x-E.x,dy=o.y-E.y;return [dx*ux+dy*uy,-dx*uy+dy*ux]};
+const cnt=n=>L.filter(q=>q.p.lpoint===n).length,y=y0+36;
+let hits='',g=`<text x="12" y="${y0+22}" class="hd2">Earth's neighborhood</text>
+<rect x="4" y="${y}" width="392" height="88" rx="12" fill="#0b1324" stroke="#22324f"/><line x1="24" y1="${y+46}" x2="376" y2="${y+46}" stroke="#2a3a5c" stroke-dasharray="3 4"/><path d="M12 ${y+46}l8 -5v10z" fill="#ffd25a"/><text x="12" y="${y+34}" class="pl" style="font-size:10.5px">Sun</text>`;
+for(const [n,x] of [['L1',86],['L2',318]])g+=`<path d="M${x-4} ${y+42}l8 8M${x+4} ${y+42}l-8 8" stroke="#9aa7bd" stroke-width="1.3"/><text x="${x}" y="${y+30}" text-anchor="middle" class="pl" style="font-weight:600;fill:#cfd8e6">${n} · ${cnt(n)} craft</text><text x="${x}" y="${y+70}" text-anchor="middle" class="pl" style="font-size:10.5px">1.5 million km</text>`;
+g+=`<circle cx="200" cy="${y+46}" r="24" fill="none" stroke="#2a3a5c"/><circle cx="200" cy="${y+46}" r="5" fill="#4e9bff"/><text x="200" y="${y+16}" text-anchor="middle" class="pl" style="fill:#cfd8e6">Earth</text>`;
+if(P.moon){const [a,b]=off(P.moon),ang=Math.atan2(b,a),x=200+24*Math.cos(ang),yy=y+46-24*Math.sin(ang),us=M.some(m=>!m.intl);
+  g+=`<circle cx="${x}" cy="${yy}" r="3.5" fill="#c9c6bd"/>${M.length?`<circle cx="${x}" cy="${yy}" r="8" fill="none" stroke="${pcol(!us)}" stroke-width="1.3" stroke-dasharray="3 2"/><text x="${x>200?x+12:x-12}" y="${yy+(yy>y+46?12:-4)}" text-anchor="${x>200?'start':'end'}" class="pr" style="font-size:12px">Moon: ${M.length}</text>`:''}`;
+  if(M.length)hits+=`<circle cx="${x}" cy="${yy}" r="18" fill="transparent" data-host="moon" style="cursor:pointer"/>`}
+let yy=y+100;
+const box=(pt,title,sub)=>{const its=L.filter(q=>q.p.lpoint===pt);if(!its.length)return;
+  const ctr=pt==='L1'?-1.43e6:1.45e6,s=110/650000,H=236,cx=200,cy=yy+128,y1=yy;
+  g+=`<rect x="4" y="${y1}" width="392" height="${H}" rx="12" fill="#0b1324" stroke="#22324f"/><text x="16" y="${y1+22}" class="hd2" style="font-size:14px">${title}</text><text x="16" y="${y1+38}" class="pl" style="font-size:11.5px">${sub}</text>`;
+  g+=`<path d="M${cx-5} ${cy-5}l10 10M${cx+5} ${cy-5}l-10 10" stroke="#9aa7bd" stroke-width="1.3"/><text x="${cx-9}" y="${cy-8}" text-anchor="end" class="pl" style="font-weight:600">${pt}</text>`;
+  g+=pt==='L1'?`<path d="M16 ${cy}l8 -5v10z" fill="#ffd25a"/><text x="28" y="${cy+4}" class="pl" style="font-size:11px">Sun</text><path d="M384 ${cy}l-8 -5v10z" fill="#4e9bff"/><text x="372" y="${cy+4}" text-anchor="end" class="pl" style="font-size:11px">Earth</text>`:`<path d="M16 ${cy}l8 -5v10z" fill="#4e9bff"/><text x="28" y="${cy+4}" class="pl" style="font-size:11px">Earth</text>`;
+  const pts=its.map(it=>{const [a,b]=off(it.o);return {it,x:Math.min(Math.max(cx+(a-ctr)*s,14),386),y:Math.min(Math.max(cy-b*s,y1+50),y1+H-24)}});
+  const boxes=[[cx-26,cy-22,cx+8,cy+8]],hit=b=>boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);
+  for(const q of pts){g+=`<circle cx="${q.x}" cy="${q.y}" r="4" fill="${pcol(q.it.intl)}" stroke="#fff" stroke-width="1"/>`;boxes.push([q.x-5,q.y-5,q.x+5,q.y+5]);hits+=`<circle cx="${q.x}" cy="${q.y}" r="12" fill="transparent" data-ids="${q.it.p.id}" style="cursor:pointer"/>`}
+  for(const q of pts.sort((a,b)=>a.y-b.y)){const t=short(q.it.p),w=t.length*8.7;let best=null;
+    for(let d=10;d<90&&!best;d+=6)for(const [sx,sy] of [[1,0],[-1,0],[1,-1],[-1,-1],[1,1],[-1,1],[0,-1],[0,1]]){const x0=sx>0?q.x+d*sx:sx<0?q.x+d*sx-w:q.x-w/2,ty=q.y+d*sy*.6+5,b=[x0-2,ty-13,x0+w+2,ty+4];if(b[0]<8||b[2]>392||b[1]<y1+44||b[3]>y1+H-6)continue;if(!hit(b)){best=[x0,ty,b,d];break}}
+    if(!best)continue;const [x0,ty,b,d]=best;boxes.push(b);
+    if(d>12)g+=`<line x1="${q.x}" y1="${q.y}" x2="${x0<q.x?b[2]:b[0]}" y2="${ty-4}" stroke="${pcol(q.it.intl)}" stroke-opacity=".55"/>`;
+    g+=`<text x="${x0}" y="${ty}" class="${q.it.intl?'pi':'pr'}">${esc(t)}</text>`;hits+=`<rect x="${b[0]}" y="${b[1]-2}" width="${b[2]-b[0]}" height="${b[3]-b[1]+4}" fill="transparent" data-ids="${q.it.p.id}" style="cursor:pointer"/>`}
+  const bx=380-s*250000;g+=`<line x1="${bx}" y1="${y1+H-14}" x2="380" y2="${y1+H-14}" stroke="#9aa7bd"/><text x="${(bx+380)/2}" y="${y1+H-19}" text-anchor="middle" class="pl" style="font-size:10.5px">250,000 km</text>`;
+  yy+=H+10};
+box('L1','L1, toward the Sun','Sun watchers and space-weather lookouts. Tap a name.');
+box('L2','L2, beyond Earth','Telescopes that keep the Sun, Earth and Moon behind them.');
+return {svg:g,h:yy-y0+4,hits};
 }
 // Everything: one line out from the Sun on a log scale, planets and landmarks on the left, probes on the right.
 function ladder(P){
@@ -607,13 +675,15 @@ let view='mid';try{view=localStorage.getItem('sc-solview')||'mid'}catch(e){}
 const info=$('solinfo');
 const draw=v=>{view=VIEWS[v]?v:'mid';try{localStorage.setItem('sc-solview',view)}catch(e){}
   for(const b of $('solv').children)b.setAttribute('aria-pressed',b.dataset.v===view);
-  const m=solMap(P,cur,view);$('sol').setAttribute('viewBox',`0 0 400 ${m.h}`);$('sol').innerHTML=m.svg;$('solcap').textContent=VIEWS[view].cap;info.hidden=true;info.innerHTML=''};
+  const m=solMap(P,cur,view);$('sol').setAttribute('viewBox',`0 0 400 ${m.h}`);$('sol').innerHTML=m.svg;$('solcap').textContent=VIEWS[view].cap;info.hidden=true;info.innerHTML='';const kh=mapKey(P,view);$('solkey').innerHTML=kh;$('solkey').hidden=!kh};
 $('solv').onclick=e=>{const b=e.target.closest('button');if(b)draw(b.dataset.v)};
-const pick=t=>{if(!t)return;if(t.dataset.host){info.innerHTML=closeUp(t.dataset.host,E);info.hidden=false}
+const pick=t=>{if(!t)return;if(t.dataset.view){draw(t.dataset.view);$('solv').scrollIntoView({block:'start',behavior:'smooth'});return}
+  if(t.dataset.host){info.innerHTML=closeUp(t.dataset.host,E);info.hidden=false}
   else if(t.dataset.ids){const its=t.dataset.ids.split(',').map(i=>IX[i]).filter(Boolean);if(!its.length)return;
     if(info.contains(t)&&$('cu-line')){$('cu-line').innerHTML=infoLine(its[0],E);return}
     info.innerHTML=its.map(i=>infoLine(i,E)).join('');info.hidden=false}};
-$('sol').onclick=e=>pick(e.target.closest('[data-ids],[data-host]'));
+$('sol').onclick=e=>pick(e.target.closest('[data-ids],[data-host],[data-view]'));
+$('solkey').onclick=e=>{const t=e.target.closest('[data-ids],[data-host]');pick(t);if(t)info.scrollIntoView({block:'center',behavior:'smooth'})};
 info.onclick=e=>pick(e.target.closest('[data-ids],[data-host]'));
 draw(view);
 
