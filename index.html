@@ -131,7 +131,7 @@ footer{max-width:1100px;margin:30px auto 0;padding:0 16px;color:var(--dim);font-
 .pass h3{margin:0 0 4px;font:600 22px/1.1 var(--hd)}
 .pass .when{font:700 34px/1.05 var(--hd);color:var(--acc)}
 .pass p{margin:6px 0 0;font-size:14px;color:var(--dim)}
-.pl{fill:#9aa7bd;font:12px Inter,sans-serif}.lb1{fill:#fff;font:600 13px Inter,sans-serif}.lb1.i{fill:#bfe9ff}.lb2{fill:#cfd8e6;font:11.5px Inter,sans-serif}.lb3{fill:#9aa7bd;font:10.5px Inter,sans-serif}.pr{fill:#fff;font:600 13px Inter,sans-serif}.pi{fill:#bfe9ff;font:600 13px Inter,sans-serif}.hd2{fill:#fff;font:600 14.5px Inter,sans-serif}
+.pl{fill:#9aa7bd;font:13px Inter,sans-serif}.lb1{fill:#fff;font:600 14.5px Inter,sans-serif}.lb1.i{fill:#bfe9ff}.lb2{fill:#cfd8e6;font:13px Inter,sans-serif}.lb3{fill:#9aa7bd;font:12px Inter,sans-serif}.pr{fill:#fff;font:600 14.5px Inter,sans-serif}.pi{fill:#bfe9ff;font:600 14.5px Inter,sans-serif}.hd2{fill:#fff;font:600 16px Inter,sans-serif}
 
 header{padding-top:calc(20px + env(safe-area-inset-top,0px))}
 .upd{font-size:13px;color:var(--dim);margin-top:4px}
@@ -181,7 +181,7 @@ details.about .news{margin:4px 0 0}
 .pcard.feat{border-color:var(--acc)}
 .pick{font-size:13px;color:var(--acc);font-weight:600}
 .sinfo{margin:0 16px 4px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#0b1324}
-.skey{padding:2px 12px 12px}.skey h4{margin:4px 4px 0;font:600 20px var(--hd);letter-spacing:.3px}.skey .kh{margin:0 4px 8px;font-size:13px;color:var(--dim)}.skey .kg{margin:12px 4px 6px;font-size:12px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--dim)}.krow{display:grid;grid-template-columns:12px 1fr auto;column-gap:10px;width:100%;text-align:left;background:#0f1a30;border:1px solid transparent;border-radius:12px;padding:10px 12px;margin:0 0 6px;color:var(--ink);font:inherit;cursor:pointer}.krow:focus-visible{outline:2px solid var(--ice)}.krow i{width:10px;height:10px;border-radius:50%;margin-top:7px;border:1px solid #fff}.krow b{font-size:15.5px;line-height:1.35}.krow b.ci{color:#bfe9ff}.krow .ag{color:var(--dim);font-size:12.5px;align-self:start;padding-top:2px}.krow .st{grid-column:2/4;font-size:14px;color:#cfd8e6;line-height:1.4}.krow .ds{grid-column:2/4;font-size:12.5px;color:var(--dim)}.krow .nx{grid-column:2/4;font-size:12.5px;color:#ffb27f}
+.skey{padding:2px 12px 12px}.skey h4{margin:4px 4px 0;font:600 20px var(--hd);letter-spacing:.3px}.skey .kh{margin:0 4px 8px;font-size:14px;color:var(--dim)}.skey .kg{margin:12px 4px 6px;font-size:12px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--dim)}.krow{display:grid;grid-template-columns:12px 1fr auto;column-gap:10px;width:100%;text-align:left;background:#0f1a30;border:1px solid transparent;border-radius:12px;padding:10px 12px;margin:0 0 6px;color:var(--ink);font:inherit;cursor:pointer}.krow:focus-visible{outline:2px solid var(--ice)}.krow i{width:10px;height:10px;border-radius:50%;margin-top:7px;border:1px solid #fff}.krow b{font-size:17px;line-height:1.35}.krow b.ci{color:#bfe9ff}.krow .ag{color:var(--dim);font-size:13.5px;align-self:start;padding-top:2px}.krow .st{grid-column:2/4;font-size:15.5px;color:#cfd8e6;line-height:1.4}.krow .ds{grid-column:2/4;font-size:14px;color:var(--dim)}
 .sline{padding:6px 0}.sline+.sline{border-top:1px solid var(--line)}.sline b{font-size:16px}.sline b.cu{color:#fff}.sline b.ci{color:#bfe9ff}.sline .ag{color:var(--dim);font-size:13px;margin-left:6px}.sline p{margin:4px 0;font-size:15px}.sline .dd{color:var(--dim);font-size:13px}.sline .jump{color:var(--acc);font-size:13px;margin-left:8px}
 .cu-h b{display:block;font:600 18px var(--hd)}.cu-h span{display:block;color:var(--dim);font-size:13px}.cu-svg{display:block;width:100%;max-width:420px;margin:6px auto}
 .subh{font:600 22px var(--hd);margin:26px 0 10px}
@@ -528,7 +528,7 @@ for(const [x,y,i] of nearE.dots){g+=`<circle cx="${x}" cy="${y}" r="3" fill="${p
 if(nearE.ids.length){const xs=nearE.dots.map(d=>d[0]),ys=nearE.dots.map(d=>d[1]);nearE.x=(Math.min(...xs)+Math.max(...xs))/2;nearE.y=(Math.min(...ys)+Math.max(...ys))/2;hits+=`<circle cx="${nearE.x}" cy="${nearE.y}" r="18" fill="transparent" data-ids="${nearE.ids.join(',')}" style="cursor:pointer"/>`}
 for(const q of groups){g+=`<circle cx="${q.x}" cy="${q.y}" r="3.2" fill="${pcol(q.intl)}" stroke="#fff" stroke-width="1"/>`;boxes.push([q.x-4,q.y-4,q.x+4,q.y+4]);
   hits+=`<circle cx="${q.x}" cy="${q.y}" r="11" fill="transparent" data-ids="${q.ids.join(',')}" style="cursor:pointer"/>`}
-const place=(x,y,t,intl,rr,ids,host)=>{const w=t.length*7.3;let best=null;
+const place=(x,y,t,intl,rr,ids,host)=>{const w=t.length*8.2;let best=null;
   for(const [dx,dy] of [[rr,14],[rr,-6],[-rr,14],[-rr,-6],[9,28],[-9,28],[9,-20],[-9,-20],[12,42],[-12,42],[14,-34],[-14,-34],[16,56],[-16,56]]){const x0=dx>0?x+dx:x+dx-w,b=[x0,y+dy-11,x0+w,y+dy+2];if(x0<2||x0+w>398||b[1]<2||b[3]>398)continue;if(!hit(b)){best=[dx,dy,b];break}}
   if(!best)best=[rr,14,[x+rr,y+3,x+rr+w,y+16]];boxes.push(best[2]);const [dx,dy,b]=best;
   g+=`${Math.abs(dy)>20?`<line x1="${x}" y1="${y}" x2="${x+dx}" y2="${y+dy-4}" stroke="${pcol(intl)}" stroke-opacity=".5"/>`:''}<text x="${x+dx}" y="${y+dy}" text-anchor="${dx>0?'start':'end'}" class="${intl?'pi':'pr'}">${esc(t)}</text>`;
@@ -568,30 +568,28 @@ for(const [key,n,col,r0] of PLAN.slice(4,5)){const hs=hosted[key],o=P[key];if(!h
   rows.push({host:key,au,xy:xy(o),col:pcol(!us),r:r0*1.7,name:hs.length>1?`${n}: ${hs.length} missions`:`${n} · ${short(hs[0].p)}`,l2:hs.length>1?'Tap for a close-up':(hs[0].p.status||''),l3:`${au.toFixed(1)} AU from the Sun · ${ltS(au)}`,intl:!us})}
 for(const q of rows){const [x,y]=q.xy;if(q.host){g+=`<circle cx="${x}" cy="${y}" r="${q.r+5}" fill="none" stroke="${q.col}" stroke-width="1.4" stroke-dasharray="3 2"/>`;hits+=`<circle cx="${x}" cy="${y}" r="${q.r+9}" fill="transparent" data-host="${q.host}" style="cursor:pointer"/>`}
   else{g+=`<circle cx="${x}" cy="${y}" r="4" fill="${q.col}" stroke="#fff" stroke-width="1.2"/>`;boxes.push([x-5,y-5,x+5,y+5]);hits+=`<circle cx="${x}" cy="${y}" r="12" fill="transparent" data-ids="${q.ids}" style="cursor:pointer"/>`}}
-for(const q of rows.sort((a,b)=>b.au-a.au)){const [x,y]=q.xy,l2=q.l2.length>32?q.l2.slice(0,31)+'…':q.l2,w=Math.max(q.name.length*7.6,l2.length*5.9,q.l3.length*5.4),rr=q.host?q.r+8:9;let best=null;
-  for(let d=rr;d<130&&!best;d+=8)for(const [sx,sy] of [[1,0],[-1,0],[1,1],[-1,1],[1,-1],[-1,-1],[0,1],[0,-1]]){const x0=sx>0?x+d*sx:sx<0?x+d*sx-w:x-w/2,yy=y+d*sy-8,b=[x0-5,yy-14,x0+w+5,yy+31];if(b[0]<3||b[2]>397||b[1]<3||b[3]>397)continue;if(!hit(b)){best=[x0,yy,b,d];break}}
+for(const q of rows.sort((a,b)=>b.au-a.au)){const [x,y]=q.xy,l2=q.l2.length>30?q.l2.slice(0,29)+'…':q.l2,w=Math.max(q.name.length*8.5,l2.length*6.6,q.l3.length*6.1),rr=q.host?q.r+8:9;let best=null;
+  for(let d=rr;d<130&&!best;d+=8)for(const [sx,sy] of [[1,0],[-1,0],[1,1],[-1,1],[1,-1],[-1,-1],[0,1],[0,-1]]){const x0=sx>0?x+d*sx:sx<0?x+d*sx-w:x-w/2,yy=y+d*sy-8,b=[x0-5,yy-15,x0+w+5,yy+35];if(b[0]<3||b[2]>397||b[1]<3||b[3]>397)continue;if(!hit(b)){best=[x0,yy,b,d];break}}
   if(!best)continue;const [x0,yy,b,d]=best;boxes.push(b);
   if(d>rr+2)g+=`<line x1="${x}" y1="${y}" x2="${x0<x?b[2]:b[0]}" y2="${yy-4}" stroke="${q.col}" stroke-opacity=".6"/>`;
-  g+=`<rect x="${b[0]}" y="${b[1]}" width="${b[2]-b[0]}" height="${b[3]-b[1]}" rx="7" fill="#0a1120" fill-opacity=".86" stroke="#22324f"/><text x="${x0}" y="${yy}" class="lb1${q.intl?' i':''}">${esc(q.name)}</text><text x="${x0}" y="${yy+13}" class="lb2">${esc(l2)}</text><text x="${x0}" y="${yy+25}" class="lb3">${esc(q.l3)}</text>`;
+  g+=`<rect x="${b[0]}" y="${b[1]}" width="${b[2]-b[0]}" height="${b[3]-b[1]}" rx="7" fill="#0a1120" fill-opacity=".86" stroke="#22324f"/><text x="${x0}" y="${yy}" class="lb1${q.intl?' i':''}">${esc(q.name)}</text><text x="${x0}" y="${yy+15}" class="lb2">${esc(l2)}</text><text x="${x0}" y="${yy+29}" class="lb3">${esc(q.l3)}</text>`;
   hits+=`<rect x="${b[0]}" y="${b[1]}" width="${b[2]-b[0]}" height="${b[3]-b[1]}" fill="transparent" ${q.host?`data-host="${q.host}"`:`data-ids="${q.ids}"`} style="cursor:pointer"/>`}
 const s=lstrip(P,400);
 return {svg:g+s.svg+hits+s.hits,h:400+s.h};
 }
 // The key under a map: every craft in range with what it's doing and how far away it is, nearest the Sun first.
-function nextEv(p){if(p.perihelion){const b=D(p.perihelion.base),per=p.perihelion.period*864e5;let t=b.getTime();while(t<today.getTime())t+=per;const d=new Date(t);return {label:'Next close pass of the Sun',date:`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`,approx:true}}
- return (p.events||[]).filter(e=>days(e.date)>=0)[0]||null}
 function mapKey(P,view){
 if(view!=='mid'&&view!=='inner')return '';const lim=view==='mid'?6:VIEWS.inner.au*1.08;
 const E=P.earth,dau=o=>Math.hypot(o.x,o.y,o.z)/AU,ek=o=>E?Math.hypot(o.x-E.x,o.y-E.y,o.z-E.z):null;
 const hosted={};for(const it of ITEMS)if(it.host&&it.host!=='moon')(hosted[it.host]=hosted[it.host]||[]).push(it);
 const rows=ITEMS.filter(it=>!it.p.lpoint&&!it.host&&dau(it.o)<lim).map(it=>({au:dau(it.o),it}));
 for(const [key,n] of PLAN.slice(0,5)){const hs=hosted[key];if(hs&&P[key]&&dau(P[key])<lim)rows.push({au:dau(P[key]),host:key,n,hs})}
-const nx=p=>{const e=nextEv(p),bits=[];if(p.launched)bits.push('Launched '+D(p.launched).getFullYear());if(e)bits.push(`Next: ${e.label.replace(/^Next /,'')}, ${e.approx?'about ':''}${MO[D(e.date).getMonth()]} ${D(e.date).getFullYear()}`);return bits.length?`<span class="nx">${esc(bits.join(' · '))}</span>`:''};
+
 rows.sort((a,b)=>a.au-b.au);
 const row=r=>{if(r.host){const us=r.hs.some(h=>!h.intl),one=r.hs.length===1;
-   return `<button type="button" class="krow" data-host="${r.host}"><i style="background:${pcol(!us)}"></i><b${us?'':' class="ci"'}>${esc(one?`${short(r.hs[0].p)} at ${r.n}`:`${r.n}: ${r.hs.length} missions`)}</b><span class="ag">${esc(one?(r.hs[0].p.agency||(r.hs[0].intl?'':'NASA')):'')}</span><span class="st">${esc(one?(r.hs[0].p.status||''):r.hs.map(h=>short(h.p)).join(', '))}</span><span class="ds">${r.au.toFixed(2)} AU from the Sun · tap for a close-up</span>${one?nx(r.hs[0].p):''}</button>`}
+   return `<button type="button" class="krow" data-host="${r.host}"><i style="background:${pcol(!us)}"></i><b${us?'':' class="ci"'}>${esc(one?`${short(r.hs[0].p)} at ${r.n}`:`${r.n}: ${r.hs.length} missions`)}</b><span class="ag">${esc(one?(r.hs[0].p.agency||(r.hs[0].intl?'':'NASA')):'')}</span><span class="st">${esc(one?(r.hs[0].p.status||''):r.hs.map(h=>short(h.p)).join(', '))}</span><span class="ds">${r.au.toFixed(2)} AU from the Sun · tap for a close-up</span></button>`}
   const p=r.it.p,k=ek(r.it.o);
-  return `<button type="button" class="krow" data-ids="${esc(p.id)}"><i style="background:${pcol(r.it.intl)}"></i><b${r.it.intl?' class="ci"':''}>${esc(p.name)}</b><span class="ag">${esc(p.agency||(r.it.intl?'':'NASA'))}</span><span class="st">${esc(p.status||'')}</span><span class="ds">${r.au.toFixed(2)} AU from the Sun${k!=null?' · '+farTxt(k)+' from Earth':''}</span>${nx(p)}</button>`};
+  return `<button type="button" class="krow" data-ids="${esc(p.id)}"><i style="background:${pcol(r.it.intl)}"></i><b${r.it.intl?' class="ci"':''}>${esc(p.name)}</b><span class="ag">${esc(p.agency||(r.it.intl?'':'NASA'))}</span><span class="st">${esc(p.status||'')}</span><span class="ds">${r.au.toFixed(2)} AU from the Sun${k!=null?' · '+farTxt(k)+' from Earth':''}</span></button>`};
 if(view==='inner')return `<h4>What's on the map</h4><p class="kh">Every craft out to just past Mars, nearest the Sun first. Tap one to see more.</p>${rows.map(row).join('')}`;
 const near=rows.filter(r=>r.au<INZ),far=rows.filter(r=>r.au>=INZ);
 return `<h4>What's on the map</h4><p class="kh">Every craft out to Jupiter, nearest the Sun first. Tap one to see more.</p>${far.length?`<div class="kg">Past the blue ring</div>${far.map(row).join('')}`:''}${near.length?`<div class="kg">Inside the blue ring, near Venus, Earth and Mars</div>${near.map(row).join('')}`:''}`;
@@ -618,8 +616,8 @@ const box=(pt,title,sub)=>{const its=L.filter(q=>q.p.lpoint===pt);if(!its.length
   const pts=its.map(it=>{const [a,b]=off(it.o);return {it,x:Math.min(Math.max(cx+(a-ctr)*s,14),386),y:Math.min(Math.max(cy-b*s,y1+50),y1+H-24)}});
   const boxes=[[cx-26,cy-22,cx+8,cy+8]],hit=b=>boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);
   for(const q of pts){g+=`<circle cx="${q.x}" cy="${q.y}" r="4" fill="${pcol(q.it.intl)}" stroke="#fff" stroke-width="1"/>`;boxes.push([q.x-5,q.y-5,q.x+5,q.y+5]);hits+=`<circle cx="${q.x}" cy="${q.y}" r="12" fill="transparent" data-ids="${q.it.p.id}" style="cursor:pointer"/>`}
-  for(const q of pts.sort((a,b)=>a.y-b.y)){const t=short(q.it.p),w=t.length*7.8;let best=null;
-    for(let d=10;d<90&&!best;d+=6)for(const [sx,sy] of [[1,0],[-1,0],[1,-1],[-1,-1],[1,1],[-1,1],[0,-1],[0,1]]){const x0=sx>0?q.x+d*sx:sx<0?q.x+d*sx-w:q.x-w/2,ty=q.y+d*sy*.6+4,b=[x0-2,ty-12,x0+w+2,ty+4];if(b[0]<8||b[2]>392||b[1]<y1+44||b[3]>y1+H-6)continue;if(!hit(b)){best=[x0,ty,b,d];break}}
+  for(const q of pts.sort((a,b)=>a.y-b.y)){const t=short(q.it.p),w=t.length*8.7;let best=null;
+    for(let d=10;d<90&&!best;d+=6)for(const [sx,sy] of [[1,0],[-1,0],[1,-1],[-1,-1],[1,1],[-1,1],[0,-1],[0,1]]){const x0=sx>0?q.x+d*sx:sx<0?q.x+d*sx-w:q.x-w/2,ty=q.y+d*sy*.6+5,b=[x0-2,ty-13,x0+w+2,ty+4];if(b[0]<8||b[2]>392||b[1]<y1+44||b[3]>y1+H-6)continue;if(!hit(b)){best=[x0,ty,b,d];break}}
     if(!best)continue;const [x0,ty,b,d]=best;boxes.push(b);
     if(d>12)g+=`<line x1="${q.x}" y1="${q.y}" x2="${x0<q.x?b[2]:b[0]}" y2="${ty-4}" stroke="${pcol(q.it.intl)}" stroke-opacity=".55"/>`;
     g+=`<text x="${x0}" y="${ty}" class="${q.it.intl?'pi':'pr'}">${esc(t)}</text>`;hits+=`<rect x="${b[0]}" y="${b[1]-2}" width="${b[2]-b[0]}" height="${b[3]-b[1]+4}" fill="transparent" data-ids="${q.it.p.id}" style="cursor:pointer"/>`}
